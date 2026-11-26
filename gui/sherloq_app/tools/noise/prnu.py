@@ -1,6 +1,4 @@
 import os
-import hashlib
-from pathlib import Path
 
 from PySide6.QtCore import QThread, Qt, Signal
 from PySide6.QtGui import QColor, QFont
@@ -22,76 +20,38 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from collections import defaultdict
-from scipy.signal import wiener
 import numpy as np
 import h5py
 import cv2
+from PIL import Image
 
+from gui.sherloq_app.core import prnu
 from gui.sherloq_app.ui.tools import ToolWidget
 
-WIENER_SIZE = 3
-NCC_THRESHOLD = 0.005
 
-
-def parse_camera_label(filename: str) -> str:
-    stem = Path(filename).stem
-    parts = stem.split("_")
-    return "_".join(parts[:-1]) if len(parts) >= 3 else stem
-
-
-def scan_dataset(path: str) -> dict:
-    """Only cameras with at least 2 images are included in the result,
-    since a single image is not enough to build a reliable PRNU fingerprint.
-    """
-
-    camera_imgs = defaultdict(list)
-    ext = {".jpg", ".jpeg", ".JPG", ".JPEG"}
-    for dirpath, _, files in os.walk(path):
-        for f in files:
-            if Path(f).suffix in ext:
-                label = parse_camera_label(f)
-                camera_imgs[label].append(os.path.join(dirpath, f))
-    return {k: v for k, v in camera_imgs.items() if len(v) >= 2}
-
-
-def extract_residual(image: np.ndarray) -> np.ndarray:
-    residual= image - wiener(image, mysize=WIENER_SIZE)
-    residual = np.nan_to_num(residual, nan=0.0, posinf=0.0, neginf=0.0)
-
-    # zero-pads at the border internally, which biases the local mean/variance estimate for edge pixels. Crop that border out
-    pad = (WIENER_SIZE - 1) // 2
-    if pad > 0:
-        residual = residual[pad:-pad, pad:-pad]
-    return residual
-
-def load_image_gray(path: str) -> np.ndarray:
-    img = cv2.imread(path, cv2.IMREAD_COLOR)
+def load_sensor_gray(path: str) -> np.ndarray:
+    """Read an image as luminance in sensor orientation (EXIF rotation ignored)."""
+    img = cv2.imread(path, cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION)
     if img is None:
         raise IOError(f"Cannot read: {path}")
-    return cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float64) / 255.0
+    return prnu.to_gray(img)
 
 
-def get_folder_hash(paths: list) -> str:
-    entries = [f"{os.path.basename(p)}:{os.path.getsize(p)}" for p in sorted(paths)]
-    return hashlib.md5("\n".join(entries).encode()).hexdigest()
-
-
-def ncc(a: np.ndarray, b: np.ndarray) -> float:
-    h = min(a.shape[0], b.shape[0])
-    w = min(a.shape[1], b.shape[1])
-    a, b = a[:h, :w], b[:h, :w]
-    a = a - a.mean()
-    b = b - b.mean()
-    denom = np.sqrt((a**2).sum() * (b**2).sum())
-    return float(np.sum(a * b) / denom) if denom > 1e-10 else 0.0
+def image_shape(path: str):
+    """(rows, cols) from the file header without decoding pixels."""
+    try:
+        with Image.open(path) as im:
+            w, h = im.size
+        return h, w
+    except Exception:
+        return None
 
 
 class PrnuWorker(QThread):
-    """Runs PRNU work off the UI thread."""
+    """Builds or updates fingerprints and matches the query image, off the UI thread."""
 
     progress = Signal(int, str)
-    finished = Signal(list)
+    result_ready = Signal(list)
     error = Signal(str)
     cancelled = Signal()
 
@@ -108,129 +68,112 @@ class PrnuWorker(QThread):
         """Safe to call from any thread. Stops at the next image boundary."""
         self.cancel_flag = True
 
+    def _build(self) -> bool:
+        """Add new or changed cameras from the dataset to the HDF5 file.
+
+        Returns False if cancelled or nothing usable was found.
+        """
+        self.progress.emit(2, "Scanning dataset folder")
+        camera_images = prnu.scan_dataset(self.dataset_dir)
+        if not camera_images:
+            self.error.emit(
+                f"No usable images found in:\n{self.dataset_dir}\n\n"
+                "Expected names like <camera>_<index>.jpg, "
+                "at least 2 images per camera."
+            )
+            return False
+
+        os.makedirs(os.path.dirname(os.path.abspath(self.hdf5_path)), exist_ok=True)
+        n_cams = len(camera_images)
+        for cam_idx, (cam, paths) in enumerate(camera_images.items()):
+            cam_start = 5 + int(60 * cam_idx / n_cams)
+            cam_end = 5 + int(60 * (cam_idx + 1) / n_cams)
+            tag = f"[{cam_idx + 1}/{n_cams}] {cam}"
+
+            new_hash = prnu.folder_hash(paths)
+            with h5py.File(self.hdf5_path, "a") as f:
+                if (
+                    cam in f
+                    and f[cam].attrs.get("folder_hash", "") == new_hash
+                    and f[cam].attrs.get("method", "") == prnu.METHOD_ID
+                ):
+                    self.progress.emit(cam_end, f"{tag} unchanged, skipped")
+                    continue
+
+            shapes = {p: image_shape(p) for p in paths}
+            ref = prnu.dominant_shape([s for s in shapes.values() if s])
+            usable = [p for p in paths if shapes[p] == ref]
+            acc = prnu.FingerprintAccumulator()
+            for img_idx, path in enumerate(usable):
+                if self.cancel_flag:
+                    self.cancelled.emit()
+                    return False
+                pct = cam_start + int((cam_end - cam_start) * (img_idx + 1) / len(usable))
+                self.progress.emit(pct, f"{tag} image {img_idx + 1}/{len(usable)}")
+                try:
+                    acc.add(load_sensor_gray(path))
+                except Exception as e:
+                    print(f"PRNU: skipped {path}: {e}")
+
+            fp = acc.result()
+            if fp is None:
+                continue
+            with h5py.File(self.hdf5_path, "a") as f:
+                if cam in f:
+                    del f[cam]
+                grp = f.create_group(cam)
+                grp.create_dataset(
+                    "fingerprint", data=fp, dtype=np.float32,
+                    compression="gzip", compression_opts=4,
+                )
+                grp.attrs["n_images"] = len(paths)
+                grp.attrs["n_used"] = acc.count
+                grp.attrs["shape"] = list(fp.shape)
+                grp.attrs["folder_hash"] = new_hash
+                grp.attrs["method"] = prnu.METHOD_ID
+            self.progress.emit(
+                cam_end, f"{tag} saved ({acc.count}/{len(paths)} images used)"
+            )
+        return True
+
     def run(self):
         try:
-            fingerprints = {}
-            if os.path.exists(self.hdf5_path):
-                self.progress.emit(5, "Loading fingerprints from HDF5")
-                with h5py.File(self.hdf5_path, "r") as f:
-                    cams = list(f.keys())
-                    if not cams:
-                        self.error.emit("HDF5 file is empty")
-                        return
-                    n = len(cams)
-                    for i, cam in enumerate(cams):
-                        self.progress.emit(5 + int(30 * (i + 1) / n), f"Loading: {cam}")
-                        fingerprints[cam] = f[cam]["fingerprint"][:]
+            if self.dataset_dir and not self._build():
+                return
+            if not os.path.exists(self.hdf5_path):
+                self.error.emit("No fingerprints file and no dataset folder.")
+                return
 
-            else:
-                if not self.dataset_dir:
-                    self.error.emit("No dataset folder provided.")
-                    return
+            self.progress.emit(66, "Extracting noise residual from query image")
+            gray = prnu.to_gray(self.image)
 
-                self.progress.emit(2, "Scanning dataset folder")
-                camera_images = scan_dataset(self.dataset_dir)
-                if not camera_images:
-                    self.error.emit(
-                        f"No valid images found in:\n{self.dataset_dir}\n\n"
-                    )
-                    return
-
-                n_cams = len(camera_images)
-                self.progress.emit(
-                    5, f"Found {n_cams} camera(s). Building fingerprints ..."
-                )
-
-                for cam_idx, (cam, paths) in enumerate(camera_images.items()):
-                    cam_start = 5 + int(60 * cam_idx / n_cams)
-                    cam_end = 5 + int(60 * (cam_idx + 1) / n_cams)
-                    mean_fp = None
-                    n_used = 0
-
-                    for img_idx, path in enumerate(paths):
-                        if self.cancel_flag:
-                            self.cancelled.emit()
-                            return
-
-                        pct = cam_start + int(
-                            (cam_end - cam_start) * (img_idx + 1) / len(paths)
-                        )
-                        self.progress.emit(
-                            pct,
-                            f"[{cam_idx+1}/{n_cams}] {cam}  "
-                            f"image {img_idx+1}/{len(paths)} ...",
-                        )
-                        try:
-                            residual = extract_residual(load_image_gray(path))
-                            if mean_fp is None:
-                                mean_fp = residual.copy()
-                                n_used = 1
-                            else:
-                                h = min(residual.shape[0], mean_fp.shape[0])
-                                w = min(residual.shape[1], mean_fp.shape[1])
-                                mean_fp = mean_fp[:h, :w]
-                                n_used += 1
-                                mean_fp += (residual[:h, :w] - mean_fp) / n_used
-                        except Exception:
-                            continue
-
+            results, skipped = [], []
+            with h5py.File(self.hdf5_path, "r") as f:
+                cams = list(f.keys())
+                for i, cam in enumerate(cams):
                     if self.cancel_flag:
                         self.cancelled.emit()
                         return
+                    self.progress.emit(70 + int(28 * (i + 1) / max(len(cams), 1)), f"Matching: {cam}")
+                    if f[cam].attrs.get("method", "") != prnu.METHOD_ID:
+                        skipped.append(f"{cam} (old format, rebuild from dataset)")
+                        continue
+                    score = prnu.match(gray, f[cam]["fingerprint"][:])
+                    if score is None:
+                        skipped.append(f"{cam} (resolution differs)")
+                    else:
+                        results.append((cam, score))
 
-                    if mean_fp is not None:
-                        fingerprints[cam] = mean_fp
-                        self.progress.emit(
-                            cam_end, f"[{cam_idx+1}/{n_cams}] {cam} - saving to HDF5"
-                        )
-                        with h5py.File(self.hdf5_path, "a") as f:
-                            new_hash = get_folder_hash(paths)
-                            if cam in f:
-                                old_hash = f[cam].attrs.get("folder_hash", "")
-                                if old_hash == new_hash:
-                                    continue
-                                del f[cam]
-                            grp = f.create_group(cam)
-                            grp.create_dataset(
-                                "fingerprint",
-                                data=mean_fp,
-                                dtype=np.float64,
-                                compression="gzip",
-                                compression_opts=4,
-                            )
-                            grp.attrs["n_images"] = len(paths)
-                            grp.attrs["n_used"] = n_used
-                            grp.attrs["shape"] = list(mean_fp.shape)
-                            grp.attrs["folder_hash"] = get_folder_hash(paths)
-                        self.progress.emit(
-                            cam_end,
-                            f"[{cam_idx+1}/{n_cams}] {cam} - saved"
-                            f"({n_used}/{len(paths)} images)",
-                        )
-
-                self.progress.emit(
-                    65, f"All {len(fingerprints)} fingerprint(s) saved to HDF5"
-                )
-
-            if not fingerprints:
-                self.error.emit("No fingerprints available.")
+            if not results:
+                msg = "No comparable fingerprints."
+                if skipped:
+                    msg += "\n\nSkipped:\n" + "\n".join(skipped)
+                self.error.emit(msg)
                 return
-
-            self.progress.emit(68, "Extracting PRNU residual from query image")
-            gray = (
-                cv2.cvtColor(self.image, cv2.COLOR_BGR2GRAY).astype(np.float64) / 255.0
-            )
-            residual = extract_residual(gray)
-
-            results = []
-            n = len(fingerprints)
-            for i, (cam, fp) in enumerate(fingerprints.items()):
-                self.progress.emit(70 + int(28 * (i + 1) / n), f"Matching: {cam}")
-                results.append((cam, ncc(residual, fp)))
-
             results.sort(key=lambda x: x[1], reverse=True)
-            self.progress.emit(100, "Identification complete.")
-            self.finished.emit(results)
+            note = f" ({len(skipped)} skipped: {', '.join(skipped)})" if skipped else ""
+            self.progress.emit(100, "Identification complete." + note)
+            self.result_ready.emit(results)
 
         except Exception as e:
             self.error.emit(str(e))
@@ -246,6 +189,7 @@ class PrnuWidget(ToolWidget):
         )
         self.dataset_dir = None
         self.worker = None
+        self._h5_existed = False
         self._on_start()
         self._check_hdf5()
 
@@ -284,8 +228,16 @@ class PrnuWidget(ToolWidget):
         self.identify_button.setFixedHeight(34)
         self.identify_button.clicked.connect(self._identify)
 
+        self.update_button = QPushButton("Add Or Update Cameras From Dataset")
+        self.update_button.setToolTip(
+            "Select a dataset folder. New or changed cameras are added to the "
+            "fingerprints file, unchanged ones are skipped, then identification runs."
+        )
+        self.update_button.clicked.connect(self._update_from_dataset)
+
         found_layout.addWidget(self.found_label)
         found_layout.addWidget(self.identify_button)
+        found_layout.addWidget(self.update_button)
 
         # index 1 (there is no h5)
         not_found_widget = QWidget()
@@ -344,7 +296,7 @@ class PrnuWidget(ToolWidget):
         res_layout = QVBoxLayout(res_box)
         self.table = QTableWidget(0, 4)
         self.table.setHorizontalHeaderLabels(
-            ["Rank", "Camera", "NCC Score", "Confidence"]
+            ["Rank", "Camera", "PCE", "Confidence"]
         )
         self.table.horizontalHeader().setSectionResizeMode(
             1, QHeaderView.ResizeMode.Stretch
@@ -423,9 +375,10 @@ class PrnuWidget(ToolWidget):
         self.progress.setValue(0)
         self.info_message.emit("PRNU identification is running ...")
 
+        self._h5_existed = os.path.exists(self.hdf5_path)
         self.worker = PrnuWorker(self.image, self.hdf5_path, self.dataset_dir)
         self.worker.progress.connect(self._on_progress)
-        self.worker.finished.connect(self._on_finished)
+        self.worker.result_ready.connect(self._on_finished)
         self.worker.error.connect(self._on_error)
         self.worker.cancelled.connect(self._on_cancelled)
         self.worker.start()
@@ -433,11 +386,11 @@ class PrnuWidget(ToolWidget):
     def _set_busy(self, busy: bool):
         """Toggle buttons correctly for running vs idle state"""
         self.identify_button.setEnabled(not busy)
+        self.update_button.setEnabled(not busy)
         self.gen_fp_button.setEnabled(not busy and bool(self.dataset_dir))
-        generating = busy and not os.path.exists(self.hdf5_path)
-        self.cancel_button.setEnabled(generating)
+        self.cancel_button.setEnabled(busy)
 
-    def _browse_dataset(self):
+    def _browse_dataset(self) -> bool:
         folder = QFileDialog.getExistingDirectory(
             self, "Select Camera Image Dataset Folder", os.path.expanduser("~")
         )
@@ -446,12 +399,17 @@ class PrnuWidget(ToolWidget):
             self.dataset_label.setText(folder)
             self.dataset_label.setToolTip(folder)
             self.gen_fp_button.setEnabled(True)
+        return bool(folder)
+
+    def _update_from_dataset(self):
+        if self._browse_dataset():
+            self._identify()
 
     def _cancel(self):
         """Request cancellation, worker stops at next image boundary."""
         if self.worker and self.worker.isRunning():
             self.cancel_button.setEnabled(False)
-            self.status_label.setText("Cancelling... finishing current image...")
+            self.status_label.setText("Cancelling, finishing current image ...")
             self.worker.request_cancel()
 
     def _on_progress(self, pct, msg):
@@ -470,26 +428,30 @@ class PrnuWidget(ToolWidget):
 
         top = res[0][1]
         sec = res[1][1] if len(res) > 1 else 0.0
-        margin = top - sec
+        # a match far above the runner up is unambiguous
+        strong = top >= prnu.PCE_THRESHOLD and top >= 10 * max(sec, prnu.PCE_THRESHOLD)
 
         self.table.setRowCount(len(res))
         for row, (cam, score) in enumerate(res):
-            conf = ("Strong" if margin > 0.01 else "Weak") if row == 0 else ""
+            if score >= prnu.PCE_THRESHOLD:
+                conf = "Strong" if (row == 0 and strong) else "Match"
+            else:
+                conf = "No match"
             items = [
                 QTableWidgetItem(str(row + 1)),
                 QTableWidgetItem(cam),
-                QTableWidgetItem(f"{score:.5f}"),
+                QTableWidgetItem(f"{score:.1f}"),
                 QTableWidgetItem(conf),
             ]
             for item in items:
                 item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
-            if row == 0:
+            if row == 0 and score >= prnu.PCE_THRESHOLD:
                 for item in items:
                     item.setBackground(QColor(200, 255, 200))
             for col, item in enumerate(items):
                 self.table.setItem(row, col, item)
 
-        if top < NCC_THRESHOLD:
+        if top < prnu.PCE_THRESHOLD:
             self.verdict.setText("Camera is not found in database")
             self.verdict.setStyleSheet("color: #8e44ad; font-weight: bold;")
             self.status_label.setText(
@@ -500,16 +462,17 @@ class PrnuWidget(ToolWidget):
 
         self.verdict.setText(f"Predicted source camera:  {res[0][0]}   ")
         self.verdict.setStyleSheet(
-            "color: #1a7f1a;" if margin > 0.01 else "color: #c47a00;"
+            "color: #1a7f1a;" if strong else "color: #c47a00;"
         )
-        self.status_label.setText(f"Matched {len(res)} camera(s)")
         self.info_message.emit(f"PRNU: predicted camera -> {res[0][0]}")
 
     def _on_cancelled(self):
         if self.worker:
             self.worker.wait()
 
-        if os.path.exists(self.hdf5_path):
+        # only discard a file this run created; an existing database keeps
+        # every camera that was completed before the cancel
+        if not self._h5_existed and os.path.exists(self.hdf5_path):
             try:
                 os.remove(self.hdf5_path)
             except Exception:

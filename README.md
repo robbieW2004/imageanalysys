@@ -77,7 +77,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Min/Max Deviation__: highlight pixels deviating from block-based min/max statistics
 - __Bit Planes Values__: show individual bit planes to find inconsistent noise patterns
 - __Wavelet Blocking__: shows averaged noise levels in an image to find noise inconsistencies
-- __PRNU Identification__: exploit sensor pattern noise introduced by different cameras
+- __PRNU Identification__: exploit sensor pattern noise introduced by different cameras (wavelet residuals, ML fingerprint estimate, PCE matching)
 
 ### JPEG
 - __Quality Estimation__: extract quantization tables and estimate last saved JPEG quality
@@ -192,6 +192,13 @@ You can also use the repository-root compatibility launcher:
 
 ```console
 $ python sherloq.py
+```
+
+## Running tests
+
+```console
+$ uv pip install pytest
+$ python -m pytest tests
 ```
 
 NOTE for Linux users: if this error is displayed:
