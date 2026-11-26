@@ -1,8 +1,6 @@
-astor==0.8.*
 concurrent-iterator==0.2.*
 h5py==3.*
 joblib==1.*
-keras-applications==1.0.*
 lxml==6.1.*
 matplotlib==3.8.*
 opencv-contrib-python-headless==4.*
@@ -15,5 +13,5 @@ rawpy==0.19.*
 scikit-learn==1.5.*
 scipy==1.*
 sewar==0.4.*
-tensorflow==2.16.*
+torch==2.8.*
 xgboost==2.0.*

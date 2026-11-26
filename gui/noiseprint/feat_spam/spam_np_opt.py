@@ -13,7 +13,7 @@
 import numpy as np
 from .residue import getFiltersResidue
 from . import mapping as spam_m
-from scipy.ndimage.filters import uniform_filter
+from scipy.ndimage import uniform_filter
 
 
 def quantizerScalarEncoder(x, values):

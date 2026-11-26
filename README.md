@@ -164,6 +164,12 @@ The repository also includes a `.python-version` file, so future `uv` commands u
 $ uv pip install -r gui/requirements.txt
 ```
 
+Noiseprint (used by Composite Splicing) runs on PyTorch. On Linux the default PyTorch wheel also downloads several GB of CUDA libraries; if you have no NVIDIA GPU, install the CPU build first:
+
+```console
+$ uv pip install torch==2.8.* --index-url https://download.pytorch.org/whl/cpu
+```
+
 Some experimental AI-backed tools need additional packages. Install them only if you plan to use those tools:
 
 ```console

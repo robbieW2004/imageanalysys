@@ -15,7 +15,7 @@
 
 import numpy as np
 import numpy.linalg as numpyl
-from scipy.ndimage.filters import uniform_filter, maximum_filter
+from scipy.ndimage import uniform_filter, maximum_filter
 import cv2 as cv
 
 from .feat_spam.spam_np_opt import getSpamRes
