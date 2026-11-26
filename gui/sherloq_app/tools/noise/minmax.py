@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.core.utility import elapsed_time, norm_mat
 from gui.sherloq_app.ui.viewer import ImageViewer
+from gui.sherloq_app.core import forensics
 
 
 class MinMaxWidget(ToolWidget):
@@ -82,16 +83,6 @@ class MinMaxWidget(ToolWidget):
         self.setLayout(main_layout)
 
     @staticmethod
-    def minmax_dev(patch, mask):
-        c = patch[1, 1]
-        minimum, maximum, _, _ = cv.minMaxLoc(patch, mask)
-        if c < minimum:
-            return -1
-        if c > maximum:
-            return +1
-        return 0
-
-    @staticmethod
     def blk_filter(img, radius):
         result = np.zeros_like(img, np.float32)
         rows, cols = result.shape
@@ -122,36 +113,7 @@ class MinMaxWidget(ToolWidget):
             img = cv.sqrt(cv.pow(b, 2) + cv.pow(g, 2) + cv.pow(r, 2))
         else:
             img = self.image[:, :, 3 - channel]
-        kernel = 3
-        border = kernel // 2
-        shape = (img.shape[0] - kernel + 1, img.shape[1] - kernel + 1, kernel, kernel)
-        strides = 2 * img.strides
-        patches = np.lib.stride_tricks.as_strided(img, shape=shape, strides=strides)
-        patches = patches.reshape((-1, kernel, kernel))
-        mask = np.full((kernel, kernel), 255, dtype=np.uint8)
-        mask[border, border] = 0
-        progress = QProgressDialog(
-            self.tr("Computing deviation..."),
-            self.tr("Cancel"),
-            0,
-            shape[0] * shape[1] - 1,
-            self,
-        )
-        progress.canceled.connect(self.cancel)
-        progress.setWindowModality(Qt.WindowModal)
-        blocks = [0] * shape[0] * shape[1]
-        for i, patch in enumerate(patches):
-            blocks[i] = self.minmax_dev(patch, mask)
-            progress.setValue(i)
-            if self.stopped:
-                self.stopped = False
-                return
-        output = np.array(blocks).reshape(shape[:-2])
-        output = cv.copyMakeBorder(
-            output, border, border, border, border, cv.BORDER_CONSTANT
-        )
-        self.low = output == -1
-        self.high = output == +1
+        self.low, self.high = forensics.minmax_extrema(img)
         self.min_combo.setEnabled(True)
         self.max_combo.setEnabled(True)
         self.filter_spin.setEnabled(True)

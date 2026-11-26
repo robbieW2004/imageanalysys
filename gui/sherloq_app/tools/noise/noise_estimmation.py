@@ -11,6 +11,7 @@ noise in the image was the one added by the researchers for testing purposes.
 from PySide6.QtWidgets import QVBoxLayout, QHBoxLayout, QLabel, QSpinBox, QPushButton
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.ui.viewer import ImageViewer
+from gui.sherloq_app.core import forensics
 
 #algorithm necessary imports
 import numpy as np
@@ -60,22 +61,8 @@ class NoiseWaveletBlockingWidget(ToolWidget):
 
         im = cv2.imread(self.filename, cv2.IMREAD_GRAYSCALE)
 
-        y = np.double(im)
-        #3.1 wavelet transform
-        cA1, (cH, cV, cD) = pywt.dwt2(y, 'db8')
-
-        cD = cD[:cD.shape[0] // blocksize * blocksize, :cD.shape[1] // blocksize * blocksize]
-
-        #3.2 non overlapping blocks
-        block = np.zeros((cD.shape[0] // blocksize, cD.shape[1] // blocksize, blocksize ** 2))
-
-        for ii in range(0, cD.shape[0] - blocksize + 1, blocksize):
-            for jj in range(0, cD.shape[1] - blocksize + 1, blocksize):
-                block_elements = cD[ii:ii+blocksize, jj:jj+blocksize]
-                block[ii // blocksize, jj // blocksize, :] = block_elements.flatten()
-
-        #3.3 noise level estimation
-        noise_map = np.median(np.abs(block), axis=2) / 0.6745
+        # wavelet transform, non overlapping blocks, MAD noise level estimate
+        noise_map = forensics.wavelet_noise_map(im, blocksize)
         #3.4 blocks merging - 
         #not included, merging results for real images were dissatisfactory, merging works better in lab conditions
 

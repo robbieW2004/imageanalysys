@@ -19,6 +19,7 @@ import math
 import numpy as np
 import cv2
 import os
+from gui.sherloq_app.core import forensics
 
 
 class GhostmapWidget(ToolWidget):
@@ -185,53 +186,14 @@ class GhostmapWidget(ToolWidget):
         original = np.double(cv2.imread(self.filename))
         ydim, xdim, zdim = original.shape
 
-        # construct ghostmaps with possible shift
-        nQ = int((Qmax - Qmin) / Qstep) + 1
-
-        i = 0
-        ghostmap = np.zeros((ydim, xdim, nQ))
-        for quality in range(Qmin, Qmax + 1, Qstep):
-            # Shift the image because:
-            # misalignment of JPEG block lattice may destroy the JPEG ghost since new spatial frequencies will be introduced
-            # by shifting we can search for the correct alignment, if there is one
-            shifted_original = np.roll(original, shift_x, axis=1)
-            shifted_original = np.roll(shifted_original, shift_y, axis=0)
-            # compute difference original and re-compressed versions of original
-            # store recompressed image as variable so we're not writing to disk:
-            tempvar1 = cv2.imencode(
-                ".jpg", shifted_original, [int(cv2.IMWRITE_JPEG_QUALITY), quality]
-            )[1].tobytes()
-            tempcar2 = np.frombuffer(tempvar1, np.byte)
-            tmpResave = np.double(cv2.imdecode(tempcar2, cv2.IMREAD_ANYCOLOR))
-
-            # compute difference and average over RGB
-            for z in range(zdim):
-                ghostmap[:, :, i] += np.square(
-                    shifted_original[:, :, z].astype(np.double) - tmpResave[:, :, z]
-                )
-
-            ghostmap[:, :, i] /= zdim
-            i += 1
-
-        # compute average over larger area to counter complicating factor, as explained in paper
-        blkE = np.zeros(
-            (int((ydim) / averagingBlock), int((xdim) / averagingBlock), nQ)
+        # Shift the image to search for the JPEG grid alignment (a misaligned
+        # grid destroys the ghost), recompress at every quality, average the
+        # squared difference over blocks and normalize per block.
+        qualities = list(range(Qmin, Qmax + 1, Qstep))
+        nQ = len(qualities)
+        blkE = forensics.ghost_blocks(
+            original, qualities, shift_x, shift_y, averagingBlock
         )
-        for c in range(nQ):
-            cy = 0
-            for y in range(0, ydim - averagingBlock, averagingBlock):
-                cx = 0
-                for x in range(0, xdim - averagingBlock, averagingBlock):
-                    bE = ghostmap[y : y + averagingBlock, x : x + averagingBlock, c]
-                    blkE[cy, cx, c] = np.mean(bE)
-                    cx += 1
-                cy += 1
-
-        # normalize difference
-        minval = np.min(blkE, axis=2)
-        maxval = np.max(blkE, axis=2)
-        for c in range(nQ):
-            blkE[:, :, c] = (blkE[:, :, c] - minval) / (maxval - minval)
 
         # change plotsize (inches)
         self.plt.figure(figsize=(12, 8))

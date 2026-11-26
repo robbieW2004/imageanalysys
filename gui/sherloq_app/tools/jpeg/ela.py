@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from gui.sherloq_app.core.jpeg import compress_jpg
+from gui.sherloq_app.core import forensics
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.core.utility import elapsed_time, desaturate, create_lut
 from gui.sherloq_app.ui.viewer import ImageViewer
@@ -82,10 +83,8 @@ class ElaWidget(ToolWidget):
         linear = self.linear_check.isChecked()
         grayscale = self.gray_check.isChecked()
         if not linear:
-            difference = cv.absdiff(
-                self.original, self.compressed.astype(np.float32) / 255
-            )
-            ela = cv.convertScaleAbs(cv.sqrt(difference) * 255, None, scale / 20)
+            difference = forensics.ela_sqrt_difference(self.image, self.compressed)
+            ela = cv.convertScaleAbs(difference * 255, None, scale / 20)
         else:
             ela = cv.convertScaleAbs(
                 cv.subtract(self.compressed, self.image), None, scale
