@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.core.utility import elapsed_time, modify_font, load_image
 from gui.sherloq_app.ui.viewer import ImageViewer
+from gui.sherloq_app.core import forensics
 
 
 class CloningWidget(ToolWidget):
@@ -187,22 +188,12 @@ class CloningWidget(ToolWidget):
         QCoreApplication.processEvents()
 
         if self.kpts is None:
-            if algorithm == 0:
-                detector = cv.BRISK_create()
-            elif algorithm == 1:
-                detector = cv.ORB_create()
-            elif algorithm == 2:
-                detector = cv.AKAZE_create()
-            else:
+            if algorithm not in (0, 1, 2):
                 return
             mask = self.mask if self.onoff_button.isChecked() else None
-            self.kpts, self.desc = detector.detectAndCompute(self.gray, mask)
-            self.total = len(self.kpts)
-            responses = np.array([k.response for k in self.kpts])
-            strongest = (
-                cv.normalize(responses, None, 0, 100, cv.NORM_MINMAX) >= response
-            ).flatten()
-            self.kpts = list(compress(self.kpts, strongest))
+            self.kpts, self.desc, self.total = forensics.detect_keypoints(
+                self.gray, algorithm, response, mask
+            )
             if len(self.kpts) > 30000:
                 QMessageBox.warning(
                     self,
@@ -215,84 +206,42 @@ class CloningWidget(ToolWidget):
                 self.total = 0
                 self.status_label.setText("")
                 return
-            self.desc = self.desc[strongest]
 
         if self.matches is None:
-            matcher = cv.BFMatcher_create(cv.NORM_HAMMING, True)
-            self.matches = matcher.radiusMatch(self.desc, self.desc, matching)
-            if self.matches is None:
+            self.matches = forensics.match_keypoints(self.desc, matching)
+            if not self.matches:
                 self.status_label.setText(
                     self.tr("No keypoint match found with current settings")
                 )
                 modify_font(self.status_label, italic=False, bold=True)
                 return
-            self.matches = [item for sublist in self.matches for item in sublist]
-            self.matches = [m for m in self.matches if m.queryIdx != m.trainIdx]
 
         if not self.matches:
             self.clusters = []
         elif self.clusters is None:
-            self.clusters = []
-            min_dist = distance * np.min(self.gray.shape) / 2
-            kpts_a = np.array([p.pt for p in self.kpts])
-            ds = np.linalg.norm(
-                [kpts_a[m.queryIdx] - kpts_a[m.trainIdx] for m in self.matches], axis=1
-            )
-            self.matches = [m for i, m in enumerate(self.matches) if ds[i] > min_dist]
-
-            total = len(self.matches)
             progress = QProgressDialog(
-                self.tr("Clustering matches..."), self.tr("Cancel"), 0, total, self
+                self.tr("Clustering matches..."),
+                self.tr("Cancel"),
+                0,
+                len(self.matches),
+                self,
             )
             progress.canceled.connect(self.cancel)
             progress.setWindowModality(Qt.WindowModal)
-            for i in range(total):
-                match0 = self.matches[i]
-                d0 = ds[i]
-                query0 = match0.queryIdx
-                train0 = match0.trainIdx
-                group = [match0]
-
-                for j in range(i + 1, total):
-                    match1 = self.matches[j]
-                    query1 = match1.queryIdx
-                    train1 = match1.trainIdx
-                    if query1 == train0 and train1 == query0:
-                        continue
-                    d1 = ds[j]
-                    if np.abs(d0 - d1) > min_dist:
-                        continue
-
-                    a0 = np.array(self.kpts[query0].pt)
-                    b0 = np.array(self.kpts[train0].pt)
-                    a1 = np.array(self.kpts[query1].pt)
-                    b1 = np.array(self.kpts[train1].pt)
-
-                    aa = np.linalg.norm(a0 - a1)
-                    bb = np.linalg.norm(b0 - b1)
-                    ab = np.linalg.norm(a0 - b1)
-                    ba = np.linalg.norm(b0 - a1)
-
-                    if not (
-                        0 < aa < min_dist
-                        and 0 < bb < min_dist
-                        or 0 < ab < min_dist
-                        and 0 < ba < min_dist
-                    ):
-                        continue
-                    for g in group:
-                        if g.queryIdx == train1 and g.trainIdx == query1:
-                            break
-                    else:
-                        group.append(match1)
-
-                if len(group) >= cluster:
-                    self.clusters.append(group)
-                progress.setValue(i)
-                if self.canceled:
-                    self.update_detector()
-                    return
+            result = forensics.cluster_matches(
+                self.kpts,
+                self.matches,
+                self.gray.shape,
+                distance,
+                cluster,
+                progress=progress.setValue,
+                cancelled=lambda: self.canceled,
+            )
             progress.close()
+            if result is None:
+                self.update_detector()
+                return
+            self.matches, self.clusters = result
 
         output = np.copy(self.image)
         hsv = np.zeros((1, 1, 3))

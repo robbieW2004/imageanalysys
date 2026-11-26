@@ -1,0 +1,428 @@
+"""Interactive shadow and perspective consistency checks.
+
+The user marks cast shadows (shadow point, then the object point casting it)
+and line segments that are parallel in the scene. The tool reports whether a
+single light source explains every shadow and whether each set of lines meets
+at one vanishing point. The math lives in ``gui.sherloq_app.core.geometry``.
+"""
+
+from __future__ import annotations
+
+import json
+
+import numpy as np
+from PySide6.QtCore import QPointF, Qt, Signal
+from PySide6.QtGui import QBrush, QColor, QPen, QPolygonF
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QFileDialog,
+    QGraphicsEllipseItem,
+    QGraphicsLineItem,
+    QGraphicsPolygonItem,
+    QGraphicsSimpleTextItem,
+    QGroupBox,
+    QHBoxLayout,
+    QLabel,
+    QListWidget,
+    QPushButton,
+    QSpinBox,
+    QVBoxLayout,
+    QWidget,
+)
+
+from gui.sherloq_app.core import geometry as geo
+from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.viewer import DynamicView
+
+SET_COLORS = [QColor(0, 200, 255), QColor(255, 120, 255), QColor(255, 200, 0)]
+SHADOW_COLOR = QColor(255, 230, 0)
+BAD_COLOR = QColor(255, 40, 40)
+FRONT_FILL = QColor(0, 220, 0, 60)
+BEHIND_FILL = QColor(60, 120, 255, 60)
+
+
+class AnnotationView(DynamicView):
+    """Image view that emits clicks in image coordinates; dragging still pans."""
+
+    clicked = Signal(float, float)
+
+    def __init__(self, image, parent=None):
+        super().__init__(image, parent)
+        self._press = None
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self._press = event.position()
+        super().mousePressEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.LeftButton and self._press is not None:
+            moved = event.position() - self._press
+            if abs(moved.x()) + abs(moved.y()) < 4:
+                p = self.mapToScene(event.position().toPoint())
+                self.clicked.emit(p.x(), p.y())
+            self._press = None
+        super().mouseReleaseEvent(event)
+
+
+def _pen(color, width=2.0, dashed=False):
+    pen = QPen(color, width)
+    pen.setCosmetic(True)  # constant width at any zoom
+    if dashed:
+        pen.setStyle(Qt.DashLine)
+    return pen
+
+
+class GeometryWidget(ToolWidget):
+    def __init__(self, image, parent=None):
+        super().__init__(parent)
+        self.image = image
+        self.height, self.width = image.shape[:2]
+        self.shadows: list[geo.ShadowConstraint] = []
+        self.segments: dict[int, list[geo.Segment]] = {0: [], 1: [], 2: []}
+        self.pending = None  # first click of the constraint being placed
+        self.overlay = []
+        self.last_list = None  # list the user clicked last, for Delete Selected
+
+        self.view = AnnotationView(image)
+        self.view.clicked.connect(self._on_click)
+
+        # shadows panel
+        shadow_box = QGroupBox("Cast shadows")
+        self.add_shadow = QPushButton("Add Shadow")
+        self.add_shadow.setCheckable(True)
+        self.add_shadow.setToolTip("Click a shadow point, then the object point that casts it.")
+        self.add_shadow.toggled.connect(lambda on: self._mode_changed(self.add_shadow, on))
+        self.shadow_tol = QSpinBox()
+        self.shadow_tol.setRange(1, 100)
+        self.shadow_tol.setValue(5)
+        self.shadow_tol.setSuffix(" px")
+        self.shadow_tol.setToolTip("How far off the object point may be (sets the wedge width).")
+        self.shadow_tol.valueChanged.connect(self._tolerance_changed)
+        self.show_region = QCheckBox("Show possible light positions")
+        self.show_region.setChecked(True)
+        self.show_region.toggled.connect(self.redraw)
+        self.shadow_list = QListWidget()
+        self.shadow_list.itemClicked.connect(lambda _: setattr(self, "last_list", "shadow"))
+        self.shadow_result = QLabel()
+        self.shadow_result.setWordWrap(True)
+        row = QHBoxLayout()
+        row.addWidget(self.add_shadow)
+        row.addWidget(QLabel("Tolerance:"))
+        row.addWidget(self.shadow_tol)
+        sl = QVBoxLayout(shadow_box)
+        sl.addLayout(row)
+        sl.addWidget(self.show_region)
+        sl.addWidget(self.shadow_list)
+        sl.addWidget(self.shadow_result)
+
+        # vanishing lines panel
+        line_box = QGroupBox("Parallel lines (vanishing points)")
+        self.add_line = QPushButton("Add Line")
+        self.add_line.setCheckable(True)
+        self.add_line.setToolTip("Click both ends of an edge that is parallel to the other edges of the set.")
+        self.add_line.toggled.connect(lambda on: self._mode_changed(self.add_line, on))
+        self.set_combo = QComboBox()
+        self.set_combo.addItems(["Set 1", "Set 2", "Set 3"])
+        self.set_combo.setToolTip("Edges parallel in the scene belong to the same set.")
+        self.set_combo.currentIndexChanged.connect(self._refresh_lists)
+        self.line_tol = QSpinBox()
+        self.line_tol.setRange(1, 50)
+        self.line_tol.setValue(2)
+        self.line_tol.setSuffix(" px")
+        self.line_tol.setToolTip("How far off each endpoint may be.")
+        self.line_tol.valueChanged.connect(self._tolerance_changed)
+        self.line_list = QListWidget()
+        self.line_list.itemClicked.connect(lambda _: setattr(self, "last_list", "line"))
+        self.line_result = QLabel()
+        self.line_result.setWordWrap(True)
+        row = QHBoxLayout()
+        row.addWidget(self.add_line)
+        row.addWidget(self.set_combo)
+        row.addWidget(QLabel("Tolerance:"))
+        row.addWidget(self.line_tol)
+        ll = QVBoxLayout(line_box)
+        ll.addLayout(row)
+        ll.addWidget(self.line_list)
+        ll.addWidget(self.line_result)
+
+        delete = QPushButton("Delete Selected")
+        delete.clicked.connect(self._delete_selected)
+        clear = QPushButton("Clear All")
+        clear.clicked.connect(self._clear)
+        save = QPushButton("Save...")
+        save.clicked.connect(self._save)
+        load = QPushButton("Load...")
+        load.clicked.connect(self._load)
+        buttons = QHBoxLayout()
+        for b in (delete, clear, save, load):
+            buttons.addWidget(b)
+
+        help_label = QLabel(
+            "Drag to pan, wheel to zoom. Only use real cast shadows on a flat or known "
+            "surface and edges that are truly parallel in the scene."
+        )
+        help_label.setWordWrap(True)
+
+        panel = QVBoxLayout()
+        panel.addWidget(shadow_box, 1)
+        panel.addWidget(line_box, 1)
+        panel.addLayout(buttons)
+        panel.addWidget(help_label)
+        side = QWidget()
+        side.setLayout(panel)
+        side.setMaximumWidth(380)
+
+        main = QHBoxLayout(self)
+        main.addWidget(self.view, 1)
+        main.addWidget(side)
+        self.update_results()
+
+    # interaction -------------------------------------------------------------
+
+    def _mode_changed(self, button, on):
+        other = self.add_line if button is self.add_shadow else self.add_shadow
+        if on and other.isChecked():
+            other.setChecked(False)
+        self.pending = None
+        self.redraw()
+
+    def _on_click(self, x, y):
+        if not (self.add_shadow.isChecked() or self.add_line.isChecked()):
+            return
+        if self.pending is None:
+            self.pending = (x, y)
+            self.redraw()
+            return
+        first, self.pending = self.pending, None
+        if self.add_shadow.isChecked():
+            self.shadows.append(geo.ShadowConstraint(first, (x, y), self.shadow_tol.value()))
+        else:
+            self.current_set().append(geo.Segment(first, (x, y), self.line_tol.value()))
+        self.update_results()
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Escape:
+            self.pending = None
+            self.redraw()
+        super().keyPressEvent(event)
+
+    def current_set(self) -> list[geo.Segment]:
+        return self.segments[self.set_combo.currentIndex()]
+
+    def _tolerance_changed(self):
+        for c in self.shadows:
+            c.tolerance = self.shadow_tol.value()
+        for segs in self.segments.values():
+            for s in segs:
+                s.tolerance = self.line_tol.value()
+        self.update_results()
+
+    def _delete_selected(self):
+        if self.last_list == "shadow":
+            row = self.shadow_list.currentRow()
+            if 0 <= row < len(self.shadows):
+                del self.shadows[row]
+        elif self.last_list == "line":
+            row = self.line_list.currentRow()
+            if 0 <= row < len(self.current_set()):
+                del self.current_set()[row]
+        self.last_list = None
+        self.update_results()
+
+    def _clear(self):
+        self.shadows.clear()
+        for segs in self.segments.values():
+            segs.clear()
+        self.pending = None
+        self.update_results()
+
+    def to_dict(self) -> dict:
+        return {
+            "image_size": [self.width, self.height],
+            "shadows": [{"shadow": list(c.shadow), "object": list(c.obj), "tolerance": c.tolerance} for c in self.shadows],
+            "lines": {
+                str(k + 1): [{"a": list(s.a), "b": list(s.b), "tolerance": s.tolerance} for s in segs]
+                for k, segs in self.segments.items()
+            },
+        }
+
+    def from_dict(self, data: dict):
+        self.shadows = [
+            geo.ShadowConstraint(tuple(d["shadow"]), tuple(d["object"]), d.get("tolerance", 5)) for d in data.get("shadows", [])
+        ]
+        for k in self.segments:
+            self.segments[k] = [
+                geo.Segment(tuple(d["a"]), tuple(d["b"]), d.get("tolerance", 2))
+                for d in data.get("lines", {}).get(str(k + 1), [])
+            ]
+        self.update_results()
+
+    def _save(self):
+        path, _ = QFileDialog.getSaveFileName(self, "Save Annotations", "geometry.json", "JSON (*.json)")
+        if path:
+            with open(path, "w") as f:
+                json.dump(self.to_dict(), f, indent=1)
+
+    def _load(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Load Annotations", "", "JSON (*.json)")
+        if path:
+            with open(path) as f:
+                self.from_dict(json.load(f))
+
+    # analysis ------------------------------------------------------------------
+
+    def update_results(self):
+        self.shadow_check = geo.check_shadows(self.shadows, self.width, self.height) if self.shadows else None
+        self.line_checks = {k: geo.check_vanishing(s) for k, s in self.segments.items() if s}
+        self._refresh_lists()
+        self._write_summary()
+        self.redraw()
+
+    def _refresh_lists(self):
+        bad_shadows = set(self.shadow_check.suspects) if self.shadow_check else set()
+        if self.shadow_check and not self.shadow_check.consistent:
+            bad_shadows |= {i for pair in self.shadow_check.conflicts for i in pair}
+        self.shadow_list.clear()
+        for i, c in enumerate(self.shadows):
+            mark = "  <- suspect" if i in bad_shadows else ""
+            self.shadow_list.addItem(f"#{i + 1}  shadow ({c.shadow[0]:.0f}, {c.shadow[1]:.0f})  wedge ±{np.degrees(c.half_angle):.1f}°{mark}")
+        k = self.set_combo.currentIndex()
+        self.line_list.clear()
+        res = self.line_checks.get(k)
+        for i, s in enumerate(self.segments[k]):
+            text = f"#{i + 1}  length {s.length:.0f} px"
+            if res and res.enough:
+                ang, dist = res.deviations[i]
+                text += f"  off by {dist:.1f} px ({ang:.2f}°)"
+                if i in res.flagged:
+                    text += "  <- inconsistent"
+            self.line_list.addItem(text)
+        self.redraw()
+
+    def _write_summary(self):
+        c = self.shadow_check
+        if c is None:
+            self.shadow_result.setText("No shadows marked.")
+        elif len(self.shadows) == 1:
+            self.shadow_result.setText("1 shadow: add at least one more to test consistency.")
+        elif c.consistent:
+            where = []
+            if len(c.front):
+                where.append("in front of the camera (green)")
+            if len(c.behind):
+                where.append("behind the camera (blue)")
+            self.shadow_result.setText(
+                f"<b>Consistent</b>: one light source can explain all {len(self.shadows)} shadows, "
+                f"with the light {' or '.join(where)}."
+            )
+        else:
+            text = f"<b style='color:#d00'>Inconsistent</b>: no single light source explains all {len(self.shadows)} shadows."
+            if c.suspects:
+                text += " Removing any one of " + ", ".join(f"#{i + 1}" for i in c.suspects) + " restores consistency."
+            if c.conflicts:
+                text += " Pairs that contradict each other: " + ", ".join(f"#{i + 1}/#{j + 1}" for i, j in c.conflicts) + "."
+            self.shadow_result.setText(text)
+        self.shadow_result.setTextFormat(Qt.RichText)
+
+        parts = []
+        for k, res in self.line_checks.items():
+            n = len(self.segments[k])
+            if not res.enough:
+                parts.append(f"Set {k + 1}: {n} line(s), need at least 3 (any two lines meet).")
+            elif res.flagged:
+                parts.append(
+                    f"Set {k + 1}: <b style='color:#d00'>inconsistent</b>, line(s) "
+                    + ", ".join(f"#{i + 1}" for i in res.flagged)
+                    + " do not meet the others' vanishing point."
+                )
+            else:
+                worst = max(d for _, d in res.deviations)
+                parts.append(f"Set {k + 1}: <b>consistent</b>, {n} lines, worst endpoint {worst:.1f} px off.")
+        self.line_result.setText("<br>".join(parts) if parts else "No lines marked.")
+        self.line_result.setTextFormat(Qt.RichText)
+        if self.shadow_check and len(self.shadows) > 1:
+            state = "consistent" if self.shadow_check.consistent else "INCONSISTENT"
+            self.info_message.emit(f"Shadows: {state} ({len(self.shadows)} constraints)")
+
+    # drawing -------------------------------------------------------------------
+
+    def _add(self, item, z=1):
+        item.setZValue(z)
+        self.view.scene.addItem(item)
+        self.overlay.append(item)
+
+    def _point(self, x, y, color, filled=True, r=4.0):
+        item = QGraphicsEllipseItem(-r, -r, 2 * r, 2 * r)
+        item.setPos(x, y)
+        item.setFlag(QGraphicsEllipseItem.ItemIgnoresTransformations)
+        item.setPen(_pen(color, 1.5))
+        if filled:
+            item.setBrush(QBrush(color))
+        self._add(item, 3)
+
+    def _label(self, x, y, text, color):
+        item = QGraphicsSimpleTextItem(text)
+        item.setBrush(QBrush(color))
+        item.setPos(x + 6, y + 6)
+        item.setFlag(QGraphicsSimpleTextItem.ItemIgnoresTransformations)
+        self._add(item, 4)
+
+    def _line(self, a, b, color, width=2.0, dashed=False, z=2):
+        item = QGraphicsLineItem(a[0], a[1], b[0], b[1])
+        item.setPen(_pen(color, width, dashed))
+        self._add(item, z)
+
+    def _polygon(self, poly, fill):
+        item = QGraphicsPolygonItem(QPolygonF([QPointF(float(x), float(y)) for x, y in poly]))
+        item.setBrush(QBrush(fill))
+        item.setPen(_pen(fill.lighter(), 1.0))
+        self._add(item, 1)
+
+    def redraw(self):
+        for item in self.overlay:
+            self.view.scene.removeItem(item)
+        self.overlay = []
+        diag = float(np.hypot(self.width, self.height))
+        c = self.shadow_check
+        bad = set()
+        if c and not c.consistent:
+            bad = set(c.suspects) | {i for pair in c.conflicts for i in pair}
+        if c and c.consistent and self.show_region.isChecked() and len(self.shadows) > 1:
+            if len(c.front):
+                self._polygon(c.front, FRONT_FILL)
+            if len(c.behind):
+                self._polygon(c.behind, BEHIND_FILL)
+        for i, s in enumerate(self.shadows):
+            color = BAD_COLOR if i in bad else SHADOW_COLOR
+            behind = bool(c and c.consistent and not len(c.front) and len(c.behind))
+            for ray in s.boundary_rays(behind):
+                end = np.asarray(s.shadow) + ray * 3 * diag
+                self._line(s.shadow, end, color, 1.0, dashed=True)
+            self._line(s.shadow, s.obj, color, 2.5)
+            self._point(*s.shadow, color, True)
+            self._point(*s.obj, color, False)
+            self._label(*s.shadow, f"#{i + 1}", color)
+        for k, segs in self.segments.items():
+            res = self.line_checks.get(k)
+            base = SET_COLORS[k]
+            vp = None
+            if res is not None and res.vanishing_point is not None and abs(res.vanishing_point[2]) > 1e-9:
+                vp = res.vanishing_point[:2] / res.vanishing_point[2]
+                if np.hypot(*(vp - [self.width / 2, self.height / 2])) > 20 * diag:
+                    vp = None
+            for i, s in enumerate(segs):
+                color = BAD_COLOR if res and i in res.flagged else base
+                if vp is not None:
+                    self._line(s.b if np.hypot(*(np.asarray(s.b) - vp)) < np.hypot(*(np.asarray(s.a) - vp)) else s.a,
+                               vp, base, 1.0, dashed=True, z=1)
+                self._line(s.a, s.b, color, 2.5)
+                self._point(*s.a, color, True, 3)
+                self._point(*s.b, color, True, 3)
+                self._label(*s.b, f"{k + 1}.{i + 1}", color)
+            if vp is not None:
+                self._point(float(vp[0]), float(vp[1]), base, False, 7)
+        if self.pending is not None:
+            color = SHADOW_COLOR if self.add_shadow.isChecked() else SET_COLORS[self.set_combo.currentIndex()]
+            self._point(*self.pending, color, True, 5)

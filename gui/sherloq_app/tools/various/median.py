@@ -18,77 +18,7 @@ from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.core.utility import modify_font, pad_image
 from gui.sherloq_app.paths import model_path
 from gui.sherloq_app.ui.viewer import ImageViewer
-
-
-def ssim(a, b, maximum=255):
-    c1 = (0.01 * maximum) ** 2
-    c2 = (0.03 * maximum) ** 2
-    k = (11, 11)
-    s = 1.5
-    a2 = a ** 2
-    b2 = b ** 2
-    ab = a * b
-    mu_a = cv.GaussianBlur(a, k, s)
-    mu_b = cv.GaussianBlur(b, k, s)
-    mu_a2 = mu_a ** 2
-    mu_b2 = mu_b ** 2
-    mu_ab = mu_a * mu_b
-    s_a2 = cv.GaussianBlur(a2, k, s) - mu_a2
-    s_b2 = cv.GaussianBlur(b2, k, s) - mu_b2
-    s_ab = cv.GaussianBlur(ab, k, s) - mu_ab
-    t1 = 2 * mu_ab + c1
-    t2 = 2 * s_ab + c2
-    t3 = t1 * t2
-    t1 = mu_a2 + mu_b2 + c1
-    t2 = s_a2 + s_b2 + c2
-    t1 *= t2
-    s_map = cv.divide(t3, t1)
-    return cv.mean(s_map)[0]
-
-
-def get_metrics(pristine, distorted):
-    # Matrix precomputation
-    x0 = pristine.astype(np.float64)
-    y0 = distorted.astype(np.float64)
-    x2 = np.sum(np.square(x0))
-    y2 = np.sum(np.square(y0))
-    xs = np.sum(x0)
-    e = x0 - y0
-    maximum = 255
-    # Feature vector initialization
-    m = np.zeros(8)
-    # Mean Square Error (MSE)
-    m[0] = np.mean(np.square(e))
-    # Peak to Signal Noise Ratio (PSNR)
-    m[1] = 20 * np.log10(maximum / np.sqrt(m[0])) if m[0] > 0 else -1
-    # Normalized Cross-Correlation (NCC)
-    m[2] = np.sum(x0 * y0) / x2 if x2 > 0 else -1
-    # Average Difference (AD)
-    m[3] = np.mean(e)
-    # Structural Content (SC)
-    m[4] = x2 / y2 if y2 > 0 else -1
-    # Maximum Difference (MD)
-    m[5] = np.max(e)
-    # Normalized Absolute Error (NAE)
-    m[6] = np.sum(np.abs(e)) / xs if xs > 0 else -1
-    # Structural Similarity (SSIM)
-    m[7] = ssim(x0, y0, maximum)
-    return m
-
-
-def get_features(image, windows, levels):
-    metrics = 8
-    f = np.zeros(windows * levels * metrics)
-    index = 0
-    for w in range(windows):
-        k = 2 * (w + 1) + 1
-        previous = image
-        for _ in range(levels):
-            filtered = cv.medianBlur(previous, k)
-            f[index : index + metrics] = get_metrics(previous, filtered)
-            index += metrics
-            previous = filtered
-    return f
+from gui.sherloq_app.core import forensics
 
 
 class MedianWidget(ToolWidget):
@@ -146,23 +76,10 @@ class MedianWidget(ToolWidget):
             QMessageBox.critical(
                 self,
                 self.tr("Error"),
-                self.tr(f'Unable to load model ("{modelfile}")!'),
+                self.tr(f'Unable to load model ("{self.modelfile}")!'),
             )
             return
-        columns = booster.num_features()
-        if columns == 8:
-            levels = 1
-            windows = 1
-        elif columns == 24:
-            levels = 3
-            windows = 1
-        elif columns == 96:
-            levels = 3
-            windows = 4
-        elif columns == 128:
-            levels = 4
-            windows = 4
-        else:
+        if booster.num_features() not in forensics.MEDIAN_LAYOUTS:
             QMessageBox.critical(
                 self, self.tr("Error"), self.tr("Unknown model format!")
             )
@@ -170,36 +87,28 @@ class MedianWidget(ToolWidget):
 
         padded = pad_image(self.gray, self.block)
         rows, cols = padded.shape
-        self.prob = np.zeros(((rows // self.block) + 1, (cols // self.block) + 1))
-        self.var = np.zeros_like(self.prob)
         progress = QProgressDialog(
             self.tr("Detecting median filter..."),
             self.tr("Cancel"),
             0,
-            self.prob.size,
+            ((rows // self.block) + 1) * ((cols // self.block) + 1),
             self,
         )
         progress.canceled.connect(self.cancel)
         progress.setWindowModality(Qt.WindowModal)
-        k = 0
         self.canceled = False
-        for i in range(0, rows, self.block):
-            for j in range(0, cols, self.block):
-                roi = padded[i : i + self.block, j : j + self.block]
-                x = xgb.DMatrix(
-                    np.reshape(get_features(roi, levels, windows), (1, columns))
-                )
-                y = booster.predict(x)[0]
-                ib = i // self.block
-                jb = j // self.block
-                self.var[ib, jb] = np.var(roi)
-                self.prob[ib, jb] = y
-                if self.canceled:
-                    self.prob = self.var = None
-                    progress.close()
-                    return
-                progress.setValue(k)
-                k += 1
+        result = forensics.median_probability(
+            self.gray,
+            booster,
+            self.block,
+            progress=progress.setValue,
+            cancelled=lambda: self.canceled,
+        )
+        if result is None:
+            self.prob = self.var = None
+            progress.close()
+            return
+        self.prob, self.var = result
         progress.close()
         self.process()
 

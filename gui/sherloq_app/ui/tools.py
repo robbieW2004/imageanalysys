@@ -253,6 +253,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Illuminant Map"),
                 self.tr("Dead/Hot Pixels"),
                 self.tr("Stereogram Decoder"),
+                self.tr("Shadows & Perspective"),
             ]
         )
         tool_infos.append(
@@ -267,9 +268,12 @@ class ToolTree(QTreeWidget):
                 self.tr(
                     "Decode 3D images concealed inside crossed-eye autostereograms"
                 ),
+                self.tr(
+                    "Check that cast shadows share one light source and parallel edges one vanishing point"
+                ),
             ]
         )
-        tool_progress.extend([2, 0, 0, 3])
+        tool_progress.extend([2, 0, 0, 3, 3])
 
         count = 0
         for i, group in enumerate(group_names):

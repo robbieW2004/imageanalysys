@@ -170,14 +170,11 @@ class QualityWidget(ToolWidget):
             modelfile = model_path("jpeg_qf.mdl")
             try:
                 model = load(modelfile)
-                limit = (
-                    model.best_ntree_limit
-                    if hasattr(model, "best_ntree_limit")
-                    else None
-                )
-                # f = self.get_features(image)
-                # p = model.predict_proba(f, ntree_limit=limit)[0, 0]
-                qp = model.predict(np.reshape(y, (1, len(y))), ntree_limit=limit)[0]
+                # xgboost 2 removed ntree_limit; iteration_range=(0, n) uses
+                # the same first n trees (one tree per boosting round here)
+                limit = getattr(model, "best_ntree_limit", None)
+                kwargs = {"iteration_range": (0, int(limit))} if limit else {}
+                qp = model.predict(np.reshape(y, (1, len(y))), **kwargs)[0]
                 # if p > 0.5:
                 #     p = 2 * (p - 0.5) * 100
                 #     output = self.tr('Uncompressed image (p = {:.2f}%)'.format(p))

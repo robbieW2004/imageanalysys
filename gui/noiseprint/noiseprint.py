@@ -12,73 +12,70 @@
 @author: davide.cozzolino
 """
 
-import numpy as np
-import tensorflow.compat.v1 as tf
-
-tf.disable_v2_behavior()
 import os.path
+from functools import lru_cache
+
+import numpy as np
+import torch
+
 from .network import FullConvNet
 
 slide = 1024  # 3072
 largeLimit = 1050000  # 9437184
 overlap = 34
 
-chkpt_folder = os.path.join(os.path.dirname(__file__), "./nets/%s_jpg%d/model")
-tf.reset_default_graph()
-x_data = tf.placeholder(tf.float32, [1, None, None, 1], name="x_data")
-net = FullConvNet(x_data, 0.9, tf.constant(False), num_levels=17)
-saver = tf.train.Saver(net.variables_list)
+weights_file = os.path.join(os.path.dirname(__file__), "nets", "%s_jpg%d.npz")
 
-configSess = tf.ConfigProto()
-configSess.gpu_options.allow_growth = True
-# configSess = tf.ConfigProto(gpu_options=tf.GPUOptions(per_process_gpu_memory_fraction=0.95))
+# Models exist for JPEG quality 51..100, plus 101 for uncompressed images.
+MIN_QF, MAX_QF = 51, 101
+
+
+@lru_cache(maxsize=4)
+def _load_net(model_name: str, qf: int) -> FullConvNet:
+    return FullConvNet.from_npz(weights_file % (model_name, qf))
+
+
+def _run(net: FullConvNet, img: np.ndarray) -> np.ndarray:
+    with torch.inference_mode():
+        x = torch.from_numpy(np.ascontiguousarray(img, dtype=np.float32))[None, None]
+        return net(x)[0, 0].numpy()
 
 
 def genNoiseprint(img, QF=101, model_name="net"):
-    if QF > 100:
-        QF = 101
-    chkpt_fname = chkpt_folder % (model_name, QF)
+    """Noiseprint of a gray float image in [0, 1], same shape as the input.
 
-    with tf.Session(config=configSess) as sess:
-        saver.restore(sess, chkpt_fname)
+    QF above 100 selects the model for uncompressed images; QF below 51 uses
+    the lowest quality model available.
+    """
+    QF = int(min(max(QF, MIN_QF), MAX_QF))
+    net = _load_net(model_name, QF)
 
-        if img.shape[0] * img.shape[1] > largeLimit:
-            # print(' %dx%d large %3d' % (img.shape[0], img.shape[1], QF))
-            # for large image the network is executed windows with partial overlapping
-            res = np.zeros((img.shape[0], img.shape[1]), np.float32)
-            for index0 in range(0, img.shape[0], slide):
-                index0start = index0 - overlap
-                index0end = index0 + slide + overlap
+    if img.shape[0] * img.shape[1] > largeLimit:
+        # for large image the network is executed windows with partial overlapping
+        res = np.zeros((img.shape[0], img.shape[1]), np.float32)
+        for index0 in range(0, img.shape[0], slide):
+            index0start = index0 - overlap
+            index0end = index0 + slide + overlap
 
-                for index1 in range(0, img.shape[1], slide):
-                    index1start = index1 - overlap
-                    index1end = index1 + slide + overlap
-                    clip = img[
-                        max(index0start, 0) : min(index0end, img.shape[0]),
-                        max(index1start, 0) : min(index1end, img.shape[1]),
-                    ]
-                    resB = sess.run(
-                        net.output,
-                        feed_dict={x_data: clip[np.newaxis, :, :, np.newaxis]},
-                    )
-                    resB = np.squeeze(resB)
+            for index1 in range(0, img.shape[1], slide):
+                index1start = index1 - overlap
+                index1end = index1 + slide + overlap
+                clip = img[
+                    max(index0start, 0) : min(index0end, img.shape[0]),
+                    max(index1start, 0) : min(index1end, img.shape[1]),
+                ]
+                resB = _run(net, clip)
 
-                    if index0 > 0:
-                        resB = resB[overlap:, :]
-                    if index1 > 0:
-                        resB = resB[:, overlap:]
-                    resB = resB[
-                        : min(slide, resB.shape[0]), : min(slide, resB.shape[1])
-                    ]
+                if index0 > 0:
+                    resB = resB[overlap:, :]
+                if index1 > 0:
+                    resB = resB[:, overlap:]
+                resB = resB[: min(slide, resB.shape[0]), : min(slide, resB.shape[1])]
 
-                    res[
-                        index0 : min(index0 + slide, res.shape[0]),
-                        index1 : min(index1 + slide, res.shape[1]),
-                    ] = resB
-        else:
-            # print(' %dx%d small %3d' % (img.shape[0], img.shape[1], QF))
-            res = sess.run(
-                net.output, feed_dict={x_data: img[np.newaxis, :, :, np.newaxis]}
-            )
-            res = np.squeeze(res)
+                res[
+                    index0 : min(index0 + slide, res.shape[0]),
+                    index1 : min(index1 + slide, res.shape[1]),
+                ] = resB
+    else:
+        res = _run(net, img)
     return res
