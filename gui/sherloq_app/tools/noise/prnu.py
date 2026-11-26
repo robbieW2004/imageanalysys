@@ -26,7 +26,9 @@ import cv2
 from PIL import Image
 
 from gui.sherloq_app.core import prnu
+from gui.sherloq_app.core.utility import norm_mat
 from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.viewer import ImageViewer
 
 
 def load_sensor_gray(path: str) -> np.ndarray:
@@ -179,6 +181,40 @@ class PrnuWorker(QThread):
             self.error.emit(str(e))
 
 
+class LocalizeWorker(QThread):
+    """Computes the PRNU tampering map for one camera off the UI thread."""
+
+    result_ready = Signal(object)
+    error = Signal(str)
+
+    def __init__(self, image: np.ndarray, hdf5_path: str, camera: str) -> None:
+        super().__init__()
+        self.image = image
+        self.hdf5_path = hdf5_path
+        self.camera = camera
+
+    def run(self):
+        try:
+            with h5py.File(self.hdf5_path, "r") as f:
+                fp = f[self.camera]["fingerprint"][:]
+            gray = prnu.to_gray(self.image)
+            out = prnu.localization_map(gray, fp)
+            if out is None:
+                self.error.emit("Image and fingerprint resolutions differ.")
+                return
+            rho, reliable, score = out
+            self.result_ready.emit((prnu.tamper_score(rho, reliable), reliable, score))
+        except Exception as e:
+            self.error.emit(str(e))
+
+
+def render_tamper_map(tamper: np.ndarray, reliable: np.ndarray) -> np.ndarray:
+    """Colour map: blue = camera pattern present, red = absent, gray = unreliable."""
+    heat = cv2.applyColorMap((tamper * 255).astype(np.uint8), cv2.COLORMAP_JET)
+    heat[~reliable] = 127
+    return heat
+
+
 class PrnuWidget(ToolWidget):
     def __init__(self, filename: str, image: np.ndarray, parent=None):
         super().__init__(parent)
@@ -189,6 +225,7 @@ class PrnuWidget(ToolWidget):
         )
         self.dataset_dir = None
         self.worker = None
+        self.loc_worker = None
         self._h5_existed = False
         self._on_start()
         self._check_hdf5()
@@ -327,6 +364,60 @@ class PrnuWidget(ToolWidget):
         main_layout.addWidget(self.status_label)
         main_layout.addWidget(res_box)
         main_layout.addWidget(self.verdict)
+        main_layout.addWidget(self._localization_box(), 1)
+
+    def _localization_box(self) -> QGroupBox:
+        box = QGroupBox("Tampering Localization")
+        layout = QVBoxLayout(box)
+        self.localize_button = QPushButton("Show Tampering Map For Selected Camera")
+        self.localize_button.setToolTip(
+            "Sliding window (up to 128x128) correlation between the image noise and the "
+            "selected camera fingerprint.\n"
+            "Blue: camera pattern present. Red: pattern absent (possible splicing "
+            "or retouching).\n"
+            "Gray: too dark or saturated to judge. Strong texture also lowers the "
+            "correlation, so red areas are leads to inspect, not proof."
+        )
+        self.localize_button.setEnabled(False)
+        self.localize_button.clicked.connect(self._localize)
+        self.loc_viewer = ImageViewer(
+            self.image, np.full_like(self.image, 127), "PRNU tampering map", export=True
+        )
+        layout.addWidget(self.localize_button)
+        layout.addWidget(self.loc_viewer)
+        return box
+
+    def _selected_camera(self) -> str | None:
+        row = self.table.currentRow()
+        row = 0 if row < 0 else row
+        item = self.table.item(row, 1)
+        return item.text() if item else None
+
+    def _localize(self):
+        cam = self._selected_camera()
+        if not cam:
+            return
+        self.localize_button.setEnabled(False)
+        self.status_label.setText(f"Computing tampering map for {cam} ...")
+        self.loc_worker = LocalizeWorker(self.image, self.hdf5_path, cam)
+        self.loc_worker.result_ready.connect(lambda r: self._on_localized(cam, r))
+        self.loc_worker.error.connect(self._on_localize_error)
+        self.loc_worker.start()
+
+    def _on_localized(self, cam, res):
+        tamper, reliable, score = res
+        self.loc_viewer.update_processed(render_tamper_map(tamper, reliable))
+        self.localize_button.setEnabled(True)
+        note = "" if score >= prnu.PCE_THRESHOLD else (
+            "  Warning: PCE below threshold, this camera probably did not take "
+            "the image, so the map is meaningless."
+        )
+        self.status_label.setText(f"Tampering map for {cam} (PCE {score:.1f}).{note}")
+        self.info_message.emit(f"PRNU: tampering map computed for {cam}")
+
+    def _on_localize_error(self, msg):
+        self.localize_button.setEnabled(True)
+        self.status_label.setText(f"Localization error: {msg}")
 
     def _browse_hdf5(self):
         path, _ = QFileDialog.getOpenFileName(
@@ -387,6 +478,7 @@ class PrnuWidget(ToolWidget):
         """Toggle buttons correctly for running vs idle state"""
         self.identify_button.setEnabled(not busy)
         self.update_button.setEnabled(not busy)
+        self.localize_button.setEnabled(not busy and self.table.rowCount() > 0)
         self.gen_fp_button.setEnabled(not busy and bool(self.dataset_dir))
         self.cancel_button.setEnabled(busy)
 
@@ -432,6 +524,7 @@ class PrnuWidget(ToolWidget):
         strong = top >= prnu.PCE_THRESHOLD and top >= 10 * max(sec, prnu.PCE_THRESHOLD)
 
         self.table.setRowCount(len(res))
+        self.localize_button.setEnabled(True)
         for row, (cam, score) in enumerate(res):
             if score >= prnu.PCE_THRESHOLD:
                 conf = "Strong" if (row == 0 and strong) else "Match"

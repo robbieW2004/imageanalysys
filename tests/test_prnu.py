@@ -95,3 +95,43 @@ def test_scan_dataset_and_hash(tmp_path):
     h1 = prnu.folder_hash(found["Cam_A"])
     (tmp_path / "Cam_A_2.JPG").write_bytes(b"xy")
     assert prnu.folder_hash(found["Cam_A"]) != h1
+
+
+def _spliced(seed=7):
+    """Camera A shot with a 96x96 block pasted from a camera B shot."""
+    ka, kb = _camera(10), _camera(20)
+    rng = np.random.default_rng(seed)
+    img = _shot(rng, ka)
+    donor = _shot(rng, kb)
+    img[80:176, 120:216] = donor[80:176, 120:216]
+    return img
+
+
+def test_localization_flags_pasted_block():
+    fa = _fingerprint(_camera(10), 12, 100)
+    rho, reliable, score = prnu.localization_map(_spliced(), fa, window=32)
+    assert rho.shape == SHAPE and reliable.all()
+    assert score > prnu.PCE_THRESHOLD
+    inside = rho[100:156, 140:196].mean()
+    outside = np.concatenate([rho[:60].ravel(), rho[200:].ravel()]).mean()
+    assert inside < 0.3 * outside
+    t = prnu.tamper_score(rho, reliable)
+    assert t[100:156, 140:196].mean() > 0.6
+    assert t[:60].mean() < 0.3
+
+
+def test_localization_rotated_and_mismatch():
+    fa = _fingerprint(_camera(10), 12, 100)
+    rot = np.rot90(_spliced(), 1)
+    rho, _, score = prnu.localization_map(rot, fa, window=32)
+    assert rho.shape == rot.shape and score > prnu.PCE_THRESHOLD
+    assert prnu.localization_map(np.zeros((50, 50), np.float32), fa) is None
+
+
+def test_localization_marks_saturated_unreliable():
+    fa = _fingerprint(_camera(10), 12, 100)
+    img = _shot(np.random.default_rng(3), _camera(10))
+    img[:, :100] = 255
+    _, reliable, _ = prnu.localization_map(img, fa, window=32)
+    assert not reliable[:, :60].any()
+    assert reliable[:, 200:].all()

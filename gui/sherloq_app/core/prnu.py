@@ -18,6 +18,8 @@ Pipeline:
 4. Detection uses Peak to Correlation Energy (PCE) between the residual of
    the query image and I * K. PCE above ~60 is the customary decision
    threshold.
+5. Localization computes the same correlation in a sliding window; areas
+   where the camera pattern is missing are candidates for tampering.
 
 This module has no Qt dependency so it can be unit tested on its own.
 """
@@ -218,19 +220,89 @@ def pce(x: np.ndarray, y: np.ndarray) -> float:
     return float(np.sign(peak) * peak * peak / energy)
 
 
+def _orientations(shape: tuple[int, int], fingerprint: np.ndarray) -> list[np.ndarray]:
+    """Fingerprint orientations that fit an image of ``shape``."""
+    if fingerprint.shape == tuple(shape):
+        return [fingerprint, np.rot90(fingerprint, 2)]
+    if fingerprint.shape == tuple(shape)[::-1]:
+        return [np.rot90(fingerprint, 1), np.rot90(fingerprint, 3)]
+    return []
+
+
+def _best(gray: np.ndarray, residual: np.ndarray, fingerprint: np.ndarray):
+    """(pce, oriented fingerprint) for the best orientation, or None."""
+    scored = [(pce(residual, gray * k), k) for k in _orientations(gray.shape, fingerprint)]
+    return max(scored, key=lambda t: t[0]) if scored else None
+
+
 def match(gray: np.ndarray, fingerprint: np.ndarray) -> float | None:
     """PCE between a query image and a fingerprint.
 
-    Tries the fingerprint as stored and, for portrait/landscape swaps, rotated
-    by 90 degrees both ways. Returns None if the sizes are incompatible.
+    Tries the fingerprint as stored, rotated 180 degrees and, for
+    portrait/landscape swaps, rotated 90 degrees both ways. Returns None if
+    the sizes are incompatible.
     """
     gray = np.asarray(gray, np.float32)
-    candidates = []
-    if fingerprint.shape == gray.shape:
-        candidates = [fingerprint, np.rot90(fingerprint, 2)]
-    elif fingerprint.shape == gray.shape[::-1]:
-        candidates = [np.rot90(fingerprint, 1), np.rot90(fingerprint, 3)]
-    if not candidates:
+    if not _orientations(gray.shape, fingerprint):
         return None
-    w = noise_residual(gray)
-    return max(pce(w, gray * k) for k in candidates)
+    best = _best(gray, noise_residual(gray), fingerprint)
+    return best[0]
+
+
+def localization_map(
+    gray: np.ndarray, fingerprint: np.ndarray, window: int | None = None
+) -> tuple[np.ndarray, np.ndarray, float] | None:
+    """Local correlation between the image residual and the expected PRNU.
+
+    For every pixel, the normalized correlation between the noise residual W
+    and I * K is computed over a ``window`` x ``window`` neighbourhood (Chen
+    et al. 2008 use 128x128). By default the window is 128, reduced for
+    images smaller than 1024 pixels on the short side (minimum 32). Regions where the camera pattern is missing,
+    for example pasted from another source or heavily retouched, show low
+    correlation.
+
+    Returns ``(rho, reliable, pce)``:
+
+    * ``rho``: float32 map, same shape as ``gray``.
+    * ``reliable``: bool map, False where at least half the window is very
+      dark or saturated (PRNU is weak or absent there, so low values mean
+      nothing).
+    * ``pce``: global PCE for the orientation used.
+
+    Returns None if the sizes are incompatible. Textured regions also lower
+    the correlation, so low values are evidence to inspect, not proof.
+    """
+    gray = np.asarray(gray, np.float32)
+    if not _orientations(gray.shape, fingerprint):
+        return None
+    if window is None:
+        # 128 for normal photos, smaller for small images so the map stays sharp
+        window = int(np.clip(min(gray.shape) // 8, 32, 128))
+    w = noise_residual(gray).astype(np.float64)
+    score, k = _best(gray, w, fingerprint)
+    y = gray.astype(np.float64) * k
+    y -= y.mean()
+
+    def box(a):
+        return uniform_filter(a, size=window, mode="reflect")
+
+    mw, my = box(w), box(y)
+    cov = box(w * y) - mw * my
+    vw = np.maximum(box(w * w) - mw * mw, 0.0)
+    vy = np.maximum(box(y * y) - my * my, 0.0)
+    rho = cov / np.sqrt(vw * vy + 1e-12)
+    clipped = ((gray <= 15) | (gray >= _SATURATION)).astype(np.float64)
+    reliable = box(clipped) < 0.5
+    return rho.astype(np.float32), reliable, float(score)
+
+
+def tamper_score(rho: np.ndarray, reliable: np.ndarray) -> np.ndarray:
+    """Map local correlation to 0..1, where 1 means the camera pattern is absent.
+
+    Values are relative to the median correlation of reliable areas, which is
+    taken as what an untouched region of this image looks like.
+    """
+    ref = np.median(rho[reliable]) if reliable.any() else np.median(rho)
+    if ref <= 0:
+        return np.ones_like(rho)
+    return np.clip(1.0 - rho / ref, 0.0, 1.0).astype(np.float32)
