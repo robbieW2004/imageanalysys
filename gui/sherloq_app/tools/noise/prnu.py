@@ -19,13 +19,18 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
     QVBoxLayout,
     QWidget,
+    QDoubleSpinBox,
+    QSpinBox,
+    QTabWidget,
 )
+import csv
 import numpy as np
 import h5py
 import cv2
 from PIL import Image
 
 from gui.sherloq_app.core import prnu
+from gui.sherloq_app.core import prnu_cluster
 from gui.sherloq_app.core.utility import norm_mat
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.ui.viewer import ImageViewer
@@ -215,6 +220,232 @@ def render_tamper_map(tamper: np.ndarray, reliable: np.ndarray) -> np.ndarray:
     return heat
 
 
+def list_images(folder: str) -> list[str]:
+    out = []
+    for dirpath, _, files in os.walk(folder):
+        for f in files:
+            if os.path.splitext(f)[1].lower() in prnu.IMAGE_EXTENSIONS:
+                out.append(os.path.join(dirpath, f))
+    return sorted(out)
+
+
+class ClusterWorker(QThread):
+    """Groups the images of a folder by source camera, off the UI thread."""
+
+    progress = Signal(int, str)
+    result_ready = Signal(object)
+    error = Signal(str)
+    cancelled = Signal()
+
+    def __init__(self, paths: list[str], threshold: float, crop: int) -> None:
+        super().__init__()
+        self.paths = paths
+        self.threshold = threshold
+        self.crop = crop
+        self.cancel_flag = False
+
+    def request_cancel(self):
+        self.cancel_flag = True
+
+    def run(self):
+        try:
+            res = prnu_cluster.cluster_images(
+                lambda i: load_sensor_gray(self.paths[i]),
+                len(self.paths),
+                threshold=self.threshold,
+                crop=self.crop,
+                progress=self.progress.emit,
+                cancelled=lambda: self.cancel_flag,
+            )
+            if res is None:
+                self.cancelled.emit()
+            else:
+                self.result_ready.emit(res)
+        except Exception as e:
+            self.error.emit(str(e))
+
+
+class ClusterPage(QWidget):
+    """Blind grouping of a folder of images by source camera."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.folder = None
+        self.paths: list[str] = []
+        self.result = None
+        self.worker = None
+
+        layout = QVBoxLayout(self)
+        intro = QLabel(
+            "Groups the images of a folder by the camera sensor that took them, "
+            "without any labels. Images are compared only with images of the same "
+            "resolution (or rotated by 90 degrees)."
+        )
+        intro.setWordWrap(True)
+
+        folder_row = QHBoxLayout()
+        self.folder_label = QLabel("No folder selected")
+        self.folder_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        browse = QPushButton("Select Folder")
+        browse.clicked.connect(self._browse)
+        folder_row.addWidget(QLabel("Folder:"))
+        folder_row.addWidget(self.folder_label)
+        folder_row.addWidget(browse)
+
+        params = QHBoxLayout()
+        self.threshold = QDoubleSpinBox()
+        self.threshold.setRange(1, 100000)
+        self.threshold.setDecimals(0)
+        self.threshold.setValue(prnu.PCE_THRESHOLD)
+        self.threshold.setToolTip(
+            "Two groups merge when the mean PCE between all their images exceeds this value."
+        )
+        self.crop = QSpinBox()
+        self.crop.setRange(128, 4096)
+        self.crop.setSingleStep(128)
+        self.crop.setValue(prnu_cluster.DEFAULT_CROP)
+        self.crop.setSuffix(" px")
+        self.crop.setToolTip(
+            "Side of the centred square used from every image. Larger is more "
+            "reliable but slower (pair cost grows with the square of this value)."
+        )
+        params.addWidget(QLabel("PCE threshold:"))
+        params.addWidget(self.threshold)
+        params.addWidget(QLabel("Centre crop:"))
+        params.addWidget(self.crop)
+        params.addStretch()
+
+        buttons = QHBoxLayout()
+        self.run_button = QPushButton("Group Images")
+        self.run_button.setEnabled(False)
+        self.run_button.clicked.connect(self._run)
+        self.cancel_button = QPushButton("Cancel")
+        self.cancel_button.setEnabled(False)
+        self.cancel_button.clicked.connect(self._cancel)
+        self.export_button = QPushButton("Export CSV")
+        self.export_button.setEnabled(False)
+        self.export_button.clicked.connect(self._export)
+        buttons.addWidget(self.run_button)
+        buttons.addWidget(self.cancel_button)
+        buttons.addWidget(self.export_button)
+
+        self.progress = QProgressBar()
+        self.progress.setRange(0, 100)
+        self.status = QLabel("Ready.")
+
+        self.table = QTableWidget(0, 5)
+        self.table.setHorizontalHeaderLabels(["Group", "Images", "Mean PCE", "Min PCE", "Files"])
+        header = self.table.horizontalHeader()
+        for col in range(4):
+            header.setSectionResizeMode(col, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.table.setAlternatingRowColors(True)
+        self.table.verticalHeader().setVisible(False)
+
+        layout.addWidget(intro)
+        layout.addLayout(folder_row)
+        layout.addLayout(params)
+        layout.addLayout(buttons)
+        layout.addWidget(self.progress)
+        layout.addWidget(self.status)
+        layout.addWidget(self.table, 1)
+
+    def _browse(self):
+        folder = QFileDialog.getExistingDirectory(self, "Select Image Folder", os.path.expanduser("~"))
+        if folder:
+            self.set_folder(folder)
+
+    def set_folder(self, folder: str):
+        self.folder = folder
+        self.paths = list_images(folder)
+        self.folder_label.setText(f"{folder}  ({len(self.paths)} images)")
+        self.folder_label.setToolTip(folder)
+        self.run_button.setEnabled(len(self.paths) >= 2)
+
+    def _run(self):
+        n = len(self.paths)
+        self.run_button.setEnabled(False)
+        self.cancel_button.setEnabled(True)
+        self.export_button.setEnabled(False)
+        self.table.setRowCount(0)
+        self.status.setText(f"Processing {n} images, {n * (n - 1) // 2} pairs ...")
+        self.worker = ClusterWorker(self.paths, self.threshold.value(), self.crop.value())
+        self.worker.progress.connect(self._on_progress)
+        self.worker.result_ready.connect(self._on_result)
+        self.worker.error.connect(self._on_error)
+        self.worker.cancelled.connect(self._on_cancelled)
+        self.worker.start()
+
+    def _cancel(self):
+        if self.worker and self.worker.isRunning():
+            self.worker.request_cancel()
+            self.cancel_button.setEnabled(False)
+
+    def _idle(self):
+        self.run_button.setEnabled(len(self.paths) >= 2)
+        self.cancel_button.setEnabled(False)
+
+    def _on_progress(self, pct, msg):
+        self.progress.setValue(pct)
+        self.status.setText(msg)
+
+    def _on_cancelled(self):
+        self._idle()
+        self.progress.setValue(0)
+        self.status.setText("Cancelled.")
+
+    def _on_error(self, msg):
+        self._idle()
+        self.status.setText(f"Error: {msg}")
+
+    def _on_result(self, res):
+        self._idle()
+        self.result = res
+        self.export_button.setEnabled(True)
+        self.table.setRowCount(len(res.clusters))
+        for row, members in enumerate(res.clusters):
+            mean, low = res.cluster_stats(members)
+            names = [os.path.relpath(self.paths[i], self.folder) for i in members]
+            cells = [
+                str(row + 1),
+                str(len(members)),
+                "" if np.isnan(mean) else f"{mean:.1f}",
+                "" if np.isnan(low) else f"{low:.1f}",
+                ", ".join(names),
+            ]
+            for col, text in enumerate(cells):
+                item = QTableWidgetItem(text)
+                if col < 4:
+                    item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                if col == 4:
+                    item.setToolTip("\n".join(names))
+                self.table.setItem(row, col, item)
+        multi = sum(1 for c in res.clusters if len(c) > 1)
+        msg = f"{multi} group(s) with 2 or more images, {len(res.clusters) - multi} single image(s)"
+        if res.errors:
+            msg += f", {len(res.errors)} unreadable file(s)"
+        self.status.setText(msg + ".")
+
+    def _export(self):
+        if not self.result:
+            return
+        path, _ = QFileDialog.getSaveFileName(self, "Export Groups", "camera_groups.csv", "CSV Files (*.csv)")
+        if path:
+            write_cluster_csv(path, self.paths, self.result)
+            self.status.setText(f"Exported to {path}")
+
+
+def write_cluster_csv(path: str, paths: list[str], res) -> None:
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["file", "group", "group_size", "error"])
+        for i, p in enumerate(paths):
+            label = res.labels[i]
+            size = len(res.clusters[label]) if label >= 0 else 0
+            w.writerow([p, label + 1 if label >= 0 else "", size, res.errors.get(i, "")])
+
+
 class PrnuWidget(ToolWidget):
     def __init__(self, filename: str, image: np.ndarray, parent=None):
         super().__init__(parent)
@@ -231,7 +462,12 @@ class PrnuWidget(ToolWidget):
         self._check_hdf5()
 
     def _on_start(self):
-        main_layout = QVBoxLayout(self)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(4, 4, 4, 4)
+        tabs = QTabWidget()
+        outer.addWidget(tabs)
+        identify_page = QWidget()
+        main_layout = QVBoxLayout(identify_page)
         main_layout.setContentsMargins(8, 8, 8, 8)
         main_layout.setSpacing(6)
 
@@ -365,6 +601,9 @@ class PrnuWidget(ToolWidget):
         main_layout.addWidget(res_box)
         main_layout.addWidget(self.verdict)
         main_layout.addWidget(self._localization_box(), 1)
+
+        tabs.addTab(identify_page, "Identify Camera")
+        tabs.addTab(ClusterPage(), "Group Folder By Camera")
 
     def _localization_box(self) -> QGroupBox:
         box = QGroupBox("Tampering Localization")
