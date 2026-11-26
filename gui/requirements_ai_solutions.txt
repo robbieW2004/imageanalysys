@@ -1,4 +1,3 @@
-argparse
 timm==1.0.*
 tqdm
 yacs>=0.1.8

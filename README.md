@@ -77,7 +77,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Min/Max Deviation__: highlight pixels deviating from block-based min/max statistics
 - __Bit Planes Values__: show individual bit planes to find inconsistent noise patterns
 - __Wavelet Blocking__: shows averaged noise levels in an image to find noise inconsistencies
-- __PRNU Identification__: exploit sensor pattern noise introduced by different cameras (wavelet residuals, ML fingerprint estimate, PCE matching)
+- __PRNU Identification__: exploit sensor pattern noise introduced by different cameras (wavelet residuals, ML fingerprint estimate, PCE matching), map regions where the camera pattern is missing, and group an unlabeled folder of photos by source camera
 
 ### JPEG
 - __Quality Estimation__: extract quantization tables and estimate last saved JPEG quality
@@ -97,6 +97,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Illuminant Map__: estimate scene local light direction on estimated 3D surfaces
 - __Dead/Hot Pixels__: detect and fix dead/hot pixels caused by sensor imperfections
 - __Stereogram Decoder__: decode 3D images concealed in crossed-eye autostereograms
+- __Shadows & Perspective__: mark cast shadows and parallel edges, then check that one light source explains every shadow and each set of edges meets at one vanishing point
 
 
 # Screenshots
@@ -148,7 +149,7 @@ Clone the current repository into a local folder and change current directory to
 
 ## [2/4] Create virtual environment
 
-Sherloq uses Python 3.11. The recommended setup uses [uv](https://docs.astral.sh/uv/) because it provides the same workflow on Linux, macOS and Windows, can install Python when needed, and keeps the project environment in the local `.venv` folder.
+Sherloq runs on Python 3.11, 3.12, 3.13 and 3.14 (3.11 is the default). The recommended setup uses [uv](https://docs.astral.sh/uv/) because it provides the same workflow on Linux, macOS and Windows, can install Python when needed, and keeps the project environment in the local `.venv` folder.
 
 Install `uv` following the [official installation guide](https://docs.astral.sh/uv/getting-started/installation/), then create the environment from the Sherloq root folder:
 
@@ -156,7 +157,7 @@ Install `uv` following the [official installation guide](https://docs.astral.sh/
 $ uv venv --python 3.11
 ```
 
-The repository also includes a `.python-version` file, so future `uv` commands use Python 3.11 by default.
+The repository also includes a `.python-version` file, so future `uv` commands use Python 3.11 by default. Plain `pip` ignores that file and uses whichever Python is active; any version from 3.11 to 3.14 works.
 
 ## [3/4] Install dependencies
 
@@ -167,7 +168,7 @@ $ uv pip install -r gui/requirements.txt
 Noiseprint (used by Composite Splicing) runs on PyTorch. On Linux the default PyTorch wheel also downloads several GB of CUDA libraries; if you have no NVIDIA GPU, install the CPU build first:
 
 ```console
-$ uv pip install torch==2.8.* --index-url https://download.pytorch.org/whl/cpu
+$ uv pip install torch --index-url https://download.pytorch.org/whl/cpu
 ```
 
 Some experimental AI-backed tools need additional packages. Install them only if you plan to use those tools:
@@ -200,13 +201,6 @@ You can also use the repository-root compatibility launcher:
 $ python sherloq.py
 ```
 
-## Running tests
-
-```console
-$ uv pip install pytest
-$ python -m pytest tests
-```
-
 NOTE for Linux users: if this error is displayed:
 ```
 qt.qpa.plugin: From 6.5.0, xcb-cursor0 or libxcb-cursor0 is needed to load the Qt xcb platform plugin.
@@ -214,6 +208,25 @@ qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it 
 This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 ```
 Run this command from the terminal: `sudo apt install -y libxcb-cursor-dev` 
+
+## Running tests
+
+```console
+$ uv pip install pytest
+$ python -m pytest tests
+```
+
+# Benchmarking the tools
+
+Sherloq can measure how well its own tools find edits. The benchmark makes forgeries with exact ground truth masks from your own clean photos (splicing, copy-move, resampling, median filtering, contrast, added noise, double JPEG), runs the tools on them with their default settings, and reports pixel level AUC, best F1 and image level AUC per forgery type and per final JPEG quality.
+
+```console
+$ python -m gui.sherloq_app.bench generate path/to/clean_photos bench_data
+$ python -m gui.sherloq_app.bench run bench_data
+$ python -m gui.sherloq_app.bench list
+```
+
+`run` writes `bench_data/results/results.csv` and `summary.md`; add `--detectors ela,noiseprint` to test a subset and `--save-maps` to keep every score map. Use photos straight from a camera: images that were already edited or recompressed make the "pristine" baseline less clean.
 
 # Project Structure
 

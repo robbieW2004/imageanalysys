@@ -11,6 +11,11 @@ gui/
     main.py                 QApplication entry point and main window
     paths.py                Centralized paths for icons, models and bundled tools
     core/                   Shared image-processing and utility helpers
+      forensics.py          Tool algorithms shared by widgets and the benchmark
+      prnu.py               Sensor noise fingerprints, PCE matching, localization
+      prnu_cluster.py       Blind grouping of images by source camera
+      geometry.py           Shadow and vanishing point consistency checks
+    bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
     tools/                  Feature widgets grouped by toolbox category
       general/
@@ -29,6 +34,7 @@ gui/
   butteraugli/              Bundled Butteraugli helper
   ssimulacra/               Bundled SSIMULACRA helper
   TruFor_main/              Optional TruFor checkout and weights
+tests/                      pytest suite (python -m pytest tests)
 ```
 
 Prefer absolute package imports rooted at `gui.sherloq_app` for Sherloq code.

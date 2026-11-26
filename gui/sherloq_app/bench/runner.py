@@ -168,7 +168,8 @@ def markdown(summary: dict) -> str:
     lines.extend(["## Detectors", "", "| Detector | Tool | Score rule | Mean seconds per image |", "|---|---|---|---|"])
     for d in dets:
         sec = summary["seconds"][d][0]
-        lines.append(f"| {d} | {D[d].tool} | {D[d].rule} | {sec:.2f} |")
+        rule = D[d].rule.replace("|", "\\|")  # keep the table intact
+        lines.append(f"| {d} | {D[d].tool} | {rule} | {sec:.2f} |")
     if summary["errors"]:
         lines.extend(["", f"## Errors ({len(summary['errors'])})", ""])
         for r in summary["errors"][:20]:
