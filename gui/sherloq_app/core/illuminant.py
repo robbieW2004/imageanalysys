@@ -19,7 +19,9 @@ angle differs from its surroundings with similar content.
 
 from __future__ import annotations
 
+import os
 import warnings
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 import cv2 as cv
@@ -27,6 +29,7 @@ import numpy as np
 
 SATURATED = 250  # pixels at or above this in any channel are clipped
 DARK = 12  # pixels whose brightest channel is below this carry only noise
+STRIP = 256  # rows per parallel strip
 
 
 @dataclass
@@ -101,12 +104,34 @@ def greyness(image: np.ndarray, sigma: float = 1.0) -> np.ndarray:
     the light. The index is the spread of the three log contrasts relative to
     their mean (Yang, Gao and Li, "Efficient illuminant estimation for color
     constancy using grey pixels", CVPR 2015); it is unchanged by a colour cast."""
-    f = cv.log(image.astype(np.float32) + 1.0)
-    c0, c1, c2 = cv.split(np.abs(cv.GaussianBlur(cv.Laplacian(f, cv.CV_32F, ksize=3), (0, 0), sigma)))
-    mean = (c0 + c1 + c2) / 3
-    var = ((c0 - mean) ** 2 + (c1 - mean) ** 2 + (c2 - mean) ** 2) / 3
-    gi = np.sqrt(var) / (mean + 1e-6)
-    gi[mean < 0.02] = np.inf  # no local contrast: no information
+    h = image.shape[0]
+    chans = image.shape[2] if image.ndim == 3 else 1
+    # log(v + 1) of 8 bit input is a 256 entry table (the same values cv.log gives)
+    log_lut = cv.log(np.arange(256, dtype=np.float32).reshape(1, 256) + 1.0) if image.dtype == np.uint8 else None
+    # the Laplacian and the blur reach 1 + 4 * sigma rows: strips overlap by
+    # more than that and keep only their own rows, so the result is the same
+    # as filtering the whole image at once
+    margin = 2 + int(np.ceil(4 * sigma))
+    gi = np.empty(image.shape[:2], np.float32)
+    third = np.full((1, chans), 1 / chans, np.float32)
+
+    def strip(y0: int) -> None:
+        # whole pipeline per row strip on all cores (OpenCV and NumPy release
+        # the GIL): a 48 MP photo otherwise takes seconds and 2 GB
+        a, b = max(y0 - margin, 0), min(y0 + STRIP + margin, h)
+        part = image[a:b]
+        f = cv.LUT(part, log_lut) if log_lut is not None else cv.log(part.astype(np.float32) + 1.0)
+        c = cv.GaussianBlur(cv.Laplacian(f, cv.CV_32F, ksize=3), (0, 0), sigma)
+        s = np.abs(c[y0 - a : y0 - a + min(STRIP, h - y0)]).reshape(-1, image.shape[1], chans)
+        mean = cv.transform(s, third).reshape(s.shape[:2])
+        d = s - mean[..., None]
+        var = cv.transform(d * d, third).reshape(s.shape[:2])
+        g = np.sqrt(var) / (mean + 1e-6)
+        g[mean < 0.02] = np.inf  # no local contrast: no information
+        gi[y0 : y0 + STRIP] = g
+
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+        list(pool.map(strip, range(0, h, STRIP)))
     return gi
 
 
@@ -135,12 +160,11 @@ def _grey_map(image: np.ndarray, cell: int, min_usable: float, grey_share: float
     ok = usable(image)
     gi = greyness(image)
     gi[~ok] = np.inf
-    rgb = image[..., ::-1].astype(np.float64)
     finite = np.isfinite(gi)
     if finite.sum() > 100:
         thr = np.percentile(gi[finite], 100 * grey_share)
         sel = finite & (gi <= thr)
-        g = rgb[sel].mean(axis=0)
+        g = image[sel].mean(axis=0, dtype=np.float64)[::-1]  # RGB
     else:
         g = np.ones(3)
     g = g / np.linalg.norm(g)

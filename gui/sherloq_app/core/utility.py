@@ -282,6 +282,28 @@ def desaturate(image):
     return cv.cvtColor(cv.cvtColor(image, cv.COLOR_BGR2GRAY), cv.COLOR_GRAY2BGR)
 
 
+def by_rows(func, src, rows=256):
+    """``func`` applied to strips of ``rows`` rows of ``src`` on all cores.
+
+    For per pixel operations that OpenCV runs on one core (cv.transform,
+    arithmetic): OpenCV releases the GIL, so the strips run in parallel."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    h = src.shape[0]
+    first = func(src[:rows])
+    if h <= rows:
+        return first
+    out = np.empty((h,) + first.shape[1:], first.dtype)
+    out[: len(first)] = first
+
+    def one(y):
+        out[y : y + rows] = func(src[y : y + rows])
+
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+        list(pool.map(one, range(rows, h, rows)))
+    return out
+
+
 def norm_mat(matrix, to_bgr=False):
     norm = cv.normalize(matrix, None, 0, 255, cv.NORM_MINMAX).astype(np.uint8)
     if not to_bgr:

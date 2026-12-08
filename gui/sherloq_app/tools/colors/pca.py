@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
 )
 
 from gui.sherloq_app.ui.tools import ToolWidget
-from gui.sherloq_app.core.utility import norm_mat, modify_font, norm_img, equalize_img
+from gui.sherloq_app.core.utility import by_rows, norm_mat, modify_font, norm_img, equalize_img
 from gui.sherloq_app.ui.viewer import ImageViewer
 
 
@@ -49,11 +49,12 @@ class PcaWidget(ToolWidget):
             np.reshape(image, (rows * cols, chans)), None, cv.COVAR_NORMAL | cv.COVAR_ROWS | cv.COVAR_SCALE, cv.CV_64F
         )
         _, ew, ev = cv.eigen(cov)
-        centred = image.astype(np.float32) - mu.astype(np.float32).ravel()
-        p = cv.transform(centred, ev.astype(np.float32))  # projection on the components
-        self.x0 = cv.split(centred)
+        # every view is linear in the centred pixel x - mu: one cv.transform
+        # with an affine 3x4 matrix each, from a single float32 copy
+        self.pixels = image.astype(np.float32)
+        self.mu = mu.ravel()
         self.ev = ev
-        self.p = p
+        self.p = self._affine(ev)  # projection on the components
         self.output = {}  # views are computed when first shown
 
         table_data = [
@@ -110,21 +111,29 @@ class PcaWidget(ToolWidget):
         main_layout.addLayout(bottom_layout)
         self.setLayout(main_layout)
 
+    def _affine(self, m):
+        """``m @ (x - mu)`` for every pixel, as float32."""
+        m = np.asarray(m, np.float64)
+        affine = np.hstack([m, -(m @ self.mu)[:, None]]).astype(np.float32)
+        return by_rows(lambda part: cv.transform(part, affine), self.pixels)
+
     def view(self, component, kind):
         """0 = distance from the component axis, 1 = projection on it, 2 = cross product."""
         key = (component, kind)
         if key not in self.output:
-            v = self.ev[component].astype(np.float32)
+            v = self.ev[component]
             if kind == 1:
                 self.output[key] = norm_mat(self.p[:, :, component], to_bgr=True)
             else:
-                x0, x1, x2 = self.x0
-                cross = cv.merge([x1 * v[2] - x2 * v[1], x2 * v[0] - x0 * v[2], x0 * v[1] - x1 * v[0]])
+                # x cross v = K x, with K the cross product matrix of -v
+                k = np.array([[0, v[2], -v[1]], [-v[2], 0, v[0]], [v[1], -v[0], 0]])
+                cross = self._affine(k)
                 if kind == 2:
                     self.output[key] = norm_img(cross)
                 else:
-                    c0, c1, c2 = cv.split(cross)
-                    distance = cv.sqrt(c0 * c0 + c1 * c1 + c2 * c2) / np.linalg.norm(v)
+                    ones = np.ones((1, 3), np.float32)
+                    length = by_rows(lambda part: cv.sqrt(cv.transform(cv.multiply(part, part), ones)), cross)
+                    distance = length.reshape(cross.shape[:2]) / float(np.linalg.norm(v))
                     self.output[key] = norm_mat(distance, to_bgr=True)
         return self.output[key]
 
