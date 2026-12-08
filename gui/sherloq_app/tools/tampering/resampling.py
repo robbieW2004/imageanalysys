@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.mplimage import LargeImage
 
 # resampling necessary imports
 import numpy as np
@@ -53,12 +54,17 @@ class ResamplingWidget(ToolWidget):
             main_layout.addWidget(error_label)
             self.setLayout(main_layout)
             return
-        self.imagegray = self.imagegray - self.imagegray.min()
-        self.imagegray = self.imagegray / self.imagegray.max()
+        # float32 in [0, 1]; the copies below are shared until a selection is drawn
+        # (every drawing starts from a fresh copy): a 48 MP photo is 192 MB per copy
+        self.imagegray = self.imagegray.astype(np.float32)
+        self.imagegray -= self.imagegray.min()
+        peak = float(self.imagegray.max())
+        if peak > 0:
+            self.imagegray /= peak
 
-        self.imagegray_nomalized_copy = self.imagegray.copy()
-        self.imagegray_copy_for_probabilitymaps = self.imagegray.copy()
-        self.userfourplot = self.imagegray.copy()
+        self.imagegray_nomalized_copy = self.imagegray
+        self.imagegray_copy_for_probabilitymaps = self.imagegray
+        self.userfourplot = None
 
         self.selected_points_probability = []
         self.selected_points_fourier = []
@@ -203,10 +209,10 @@ class ResamplingWidget(ToolWidget):
         figure_prob = Figure()
         self.canvas = FigureCanvas(figure_prob)
         self.axes = self.canvas.figure.subplots()
-        # imshow creates an object, so the object is saved here so it can be updated in the future to show new content
-        # repeatedly using imshow without clearing data will result in increased memory and subsequently slower performance
-        self.probability_image_canvas_object = self.axes.imshow(
-            self.imagegray, cmap="gray"
+        # one image object, updated with set_data; it hands matplotlib only the
+        # visible region at screen resolution (see ui/mplimage.py)
+        self.probability_image_canvas_object = LargeImage(
+            self.axes, self.imagegray, cmap="gray", vmin=0, vmax=1
         )
         self.canvas.mpl_connect("button_press_event", self.click_on_canvas)
         self.canvas.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
@@ -387,12 +393,12 @@ class ResamplingWidget(ToolWidget):
                 and len(self.selected_points_probability) == 0
             ):
                 self.fourier_maps.append(self.calculate_fourier_map(prob_map))
-                self.axes_fourier_maps[i, 0].imshow(
-                    prob_map, cmap="gray", vmin=0, vmax=1
+                LargeImage(
+                    self.axes_fourier_maps[i, 0], prob_map, cmap="gray", vmin=0, vmax=1
                 )
                 self.axes_fourier_maps[i, 0].axis("off")
-                self.axes_fourier_maps[i, 1].imshow(
-                    self.fourier_maps[i], cmap="gray", vmin=0, vmax=1
+                LargeImage(
+                    self.axes_fourier_maps[i, 1], self.fourier_maps[i], cmap="gray", vmin=0, vmax=1
                 )
                 self.axes_fourier_maps[i, 1].axis("off")
                 i = i + 1
@@ -435,12 +441,12 @@ class ResamplingWidget(ToolWidget):
                     ],
                     min(x1, x2) : max(x1, x2) + 1,
                 ] = 0  # x-stripes
-                self.axes_fourier_maps[i, 0].imshow(
-                    self.userfourplot, cmap="gray", vmin=0, vmax=1
+                LargeImage(
+                    self.axes_fourier_maps[i, 0], self.userfourplot, cmap="gray", vmin=0, vmax=1
                 )
                 self.axes_fourier_maps[i, 0].axis("off")
-                self.axes_fourier_maps[i, 1].imshow(
-                    self.fourier_maps[i], cmap="gray", vmin=0, vmax=1
+                LargeImage(
+                    self.axes_fourier_maps[i, 1], self.fourier_maps[i], cmap="gray", vmin=0, vmax=1
                 )
                 self.axes_fourier_maps[i, 1].axis("off")
                 i = i + 1
@@ -487,12 +493,12 @@ class ResamplingWidget(ToolWidget):
                     ],
                     min(x1, x2) : max(x1, x2) + 1,
                 ] = 0  # x-stripes
-                self.axes_fourier_maps[i, 0].imshow(
-                    self.userfourplot, cmap="gray", vmin=0, vmax=1
+                LargeImage(
+                    self.axes_fourier_maps[i, 0], self.userfourplot, cmap="gray", vmin=0, vmax=1
                 )
                 self.axes_fourier_maps[i, 0].axis("off")
-                self.axes_fourier_maps[i, 1].imshow(
-                    self.fourier_maps[i], cmap="gray", vmin=0, vmax=1
+                LargeImage(
+                    self.axes_fourier_maps[i, 1], self.fourier_maps[i], cmap="gray", vmin=0, vmax=1
                 )
                 self.axes_fourier_maps[i, 1].axis("off")
                 i = i + 1

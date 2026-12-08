@@ -32,6 +32,7 @@ gui/
       claims.py             Claims versus evidence report
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
+      mplimage.py           Large images on matplotlib axes (visible region only)
     tools/                  Feature widgets grouped by toolbox category
       general/
       metadata/
