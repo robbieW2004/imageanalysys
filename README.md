@@ -102,6 +102,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 ### Evidence
 - __Region Test__: outline the area you suspect; every selected tool runs once and the region's mean score is ranked against the same shape placed everywhere else in the image, giving one p value per tool and a combined (Bonferroni) verdict
 - __Blind Spots__: plants small synthetic edits of a chosen kind across the image, reruns the tools and colours every cell green where the edit would have stood out and red where the tools are blind, so a clean map can be read as evidence only where it is green
+- __Calibrated Scores__: point it at clean photos from the same camera or app; each tool's score for the questioned photo becomes a conformal p value (the share of clean photos scoring at least as high), with an exact false alarm guarantee when the references are comparable, plus warnings when size or JPEG quality differ
 
 
 # Screenshots
@@ -231,6 +232,12 @@ $ python -m gui.sherloq_app.bench list
 ```
 
 `run` writes `bench_data/results/results.csv` and `summary.md`; add `--detectors ela,noiseprint` to test a subset and `--save-maps` to keep every score map. Use photos straight from a camera: images that were already edited or recompressed make the "pristine" baseline less clean.
+
+The same calibration runs from the command line:
+
+```bash
+python -m gui.sherloq_app.bench calibrate path/to/clean_photos questioned.jpg
+```
 
 # Project Structure
 

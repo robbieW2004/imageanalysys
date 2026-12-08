@@ -17,6 +17,7 @@ gui/
       geometry.py           Shadow and vanishing point consistency checks
       region_test.py        Location p values for a suspected region
       detectability.py      Blind spot maps from planted synthetic edits
+      calibration.py        Conformal p values against clean reference photos
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
     tools/                  Feature widgets grouped by toolbox category

@@ -281,15 +281,17 @@ class ToolTree(QTreeWidget):
             [
                 self.tr("Region Test"),
                 self.tr("Blind Spots"),
+                self.tr("Calibrated Scores"),
             ]
         )
         tool_infos.append(
             [
                 self.tr("Test whether a region you outline scores higher than the rest of the image"),
                 self.tr("Map where each tool could have caught an edit, so clean areas can be trusted"),
+                self.tr("Turn tool scores into p values against clean photos from the same camera or app"),
             ]
         )
-        tool_progress.extend([3, 3])
+        tool_progress.extend([3, 3, 3])
 
         count = 0
         for i, group in enumerate(group_names):

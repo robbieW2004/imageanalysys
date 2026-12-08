@@ -4,6 +4,7 @@
   run DATA           run detectors and write results.csv and summary.md
   report CSV         rebuild summary.md from an existing results.csv
   list               show available forgery types and detectors
+  calibrate REF IMG  p values of photos against clean reference photos
 """
 
 from __future__ import annotations
@@ -58,7 +59,42 @@ def main(argv=None):
     rep.add_argument("csv")
 
     sub.add_parser("list", help="list forgery types and detectors")
+
+    c = sub.add_parser("calibrate", help="p values against clean photos from the same source")
+    c.add_argument("reference", help="folder of clean photos from the same camera or app")
+    c.add_argument("images", nargs="+", help="questioned photos")
+    c.add_argument("--detectors", default="ela,wavelet_noise,minmax,jpeg_ghost,noiseprint",
+                   help="comma separated detector names")
     a = p.parse_args(argv)
+
+    if a.cmd == "calibrate":
+        import cv2 as cv
+
+        from gui.sherloq_app.core import calibration as cal
+
+        names = _names(a.detectors, list(DETECTORS), "detector")
+
+        def progress(i, n, msg):
+            print(f"\rreferences [{i}/{n}] {msg:50.50s}", end="", file=sys.stderr, flush=True)
+
+        ref = cal.score_references(a.reference, names, progress)
+        print(file=sys.stderr)
+        if ref.n == 0:
+            sys.exit(f"no readable images in {a.reference}")
+        print(f"{ref.n} clean references, smallest possible p {cal.smallest_possible_p(ref.n):.3g}")
+        for path in a.images:
+            img = cv.imread(path, cv.IMREAD_COLOR)
+            if img is None:
+                print(f"{path}: unreadable")
+                continue
+            res = cal.calibrate(img, ref, names)
+            combined = cal.combined_p({r.detector: r.score for r in res}, ref, names)
+            print(f"\n{path}: combined p = {combined:.3g}")
+            for r in res:
+                print(f"  {r.detector:14s} score {r.score:8.3g}  clean median {r.reference_median:8.3g}  p {r.p_value:.3g}")
+            for w in cal.comparability(cal.describe(img, path), ref):
+                print(f"  warning: {w}")
+        return
 
     if a.cmd == "list":
         print("Forgery types:")

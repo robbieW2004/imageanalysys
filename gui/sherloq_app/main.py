@@ -49,6 +49,7 @@ from gui.sherloq_app.tools.various.median import MedianWidget
 from gui.sherloq_app.tools.various.geometry import GeometryWidget
 from gui.sherloq_app.tools.evidence.region import RegionTestWidget
 from gui.sherloq_app.tools.evidence.blind import BlindSpotWidget
+from gui.sherloq_app.tools.evidence.calibrated import CalibratedWidget
 from gui.sherloq_app.tools.various.stereogram import StereoWidget
 from gui.sherloq_app.tools.various.trufor import TruForWidget
 from gui.sherloq_app.ui.icons import themed_icon
@@ -446,6 +447,8 @@ class MainWindow(QMainWindow):
                 tool_widget = RegionTestWidget(self.image)
             elif tool == 1:
                 tool_widget = BlindSpotWidget(self.image)
+            elif tool == 2:
+                tool_widget = CalibratedWidget(self.filename, self.image)
             else:
                 return
         else:
