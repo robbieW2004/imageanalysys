@@ -47,6 +47,7 @@ from gui.sherloq_app.tools.tampering.resampling import ResamplingWidget
 from gui.sherloq_app.tools.tampering.splicing import SplicingWidget
 from gui.sherloq_app.tools.various.median import MedianWidget
 from gui.sherloq_app.tools.various.geometry import GeometryWidget
+from gui.sherloq_app.tools.evidence.region import RegionTestWidget
 from gui.sherloq_app.tools.various.stereogram import StereoWidget
 from gui.sherloq_app.tools.various.trufor import TruForWidget
 from gui.sherloq_app.ui.icons import themed_icon
@@ -437,6 +438,11 @@ class MainWindow(QMainWindow):
                 tool_widget = StereoWidget(self.image)
             elif tool == 4:
                 tool_widget = GeometryWidget(self.image)
+            else:
+                return
+        elif group == 10:
+            if tool == 0:
+                tool_widget = RegionTestWidget(self.image)
             else:
                 return
         else:

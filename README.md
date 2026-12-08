@@ -99,6 +99,9 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Stereogram Decoder__: decode 3D images concealed in crossed-eye autostereograms
 - __Shadows & Perspective__: mark cast shadows and parallel edges, then check that one light source explains every shadow and each set of edges meets at one vanishing point
 
+### Evidence
+- __Region Test__: outline the area you suspect; every selected tool runs once and the region's mean score is ranked against the same shape placed everywhere else in the image, giving one p value per tool and a combined (Bonferroni) verdict
+
 
 # Screenshots
 <p align="center">

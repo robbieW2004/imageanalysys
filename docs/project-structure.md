@@ -15,6 +15,7 @@ gui/
       prnu.py               Sensor noise fingerprints, PCE matching, localization
       prnu_cluster.py       Blind grouping of images by source camera
       geometry.py           Shadow and vanishing point consistency checks
+      region_test.py        Location p values for a suspected region
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
     tools/                  Feature widgets grouped by toolbox category
@@ -27,6 +28,7 @@ gui/
       jpeg/
       tampering/
       various/
+      evidence/             Statistical tools that turn tool output into p values
   icons/                    Qt icons and static image assets
   models/                   Lightweight bundled ML models
   noiseprint/               Bundled Noiseprint implementation and weights

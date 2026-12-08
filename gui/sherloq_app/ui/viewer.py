@@ -51,10 +51,13 @@ class DynamicView(QGraphicsView):
             raise TypeError(
                 self.tr(f"DynamicView.set_image: Unsupported type: {type(image)}")
             )
-        if not self.scene.items():
-            self.scene.addPixmap(pixmap)
+        # keep a handle: scene.items() is ordered by stacking, so with overlays
+        # drawn on top the first item is not the image
+        if getattr(self, "pixmap_item", None) is None:
+            self.pixmap_item = self.scene.addPixmap(pixmap)
+            self.pixmap_item.setZValue(-1)
         else:
-            self.scene.items()[0].setPixmap(pixmap)
+            self.pixmap_item.setPixmap(pixmap)
         self.scene.setSceneRect(QRectF(pixmap.rect()))
 
     def zoom_full(self):

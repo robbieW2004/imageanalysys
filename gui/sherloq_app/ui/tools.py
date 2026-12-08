@@ -275,6 +275,20 @@ class ToolTree(QTreeWidget):
         )
         tool_progress.extend([2, 0, 0, 3, 3])
 
+        # [10]
+        group_names.append(self.tr("[Evidence]"))
+        tool_names.append(
+            [
+                self.tr("Region Test"),
+            ]
+        )
+        tool_infos.append(
+            [
+                self.tr("Test whether a region you outline scores higher than the rest of the image"),
+            ]
+        )
+        tool_progress.extend([3])
+
         count = 0
         for i, group in enumerate(group_names):
             group_item = QTreeWidgetItem()
