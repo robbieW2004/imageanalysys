@@ -70,6 +70,11 @@ TOOLS = {
     (10, 4): ("gui.sherloq_app.tools.evidence.encoder", "EncoderWidget", ('filename',)),
     (10, 5): ("gui.sherloq_app.tools.evidence.claims", "ClaimsWidget", ('filename', 'image')),
     (10, 6): ("gui.sherloq_app.tools.evidence.credentials", "CredentialsWidget", ('filename',)),
+    (11, 0): ("gui.sherloq_app.tools.stego.hidden_data", "HiddenDataWidget", ('filename',)),
+    (11, 1): ("gui.sherloq_app.tools.stego.hidden_content", "HiddenContentWidget", ('filename', 'image')),
+    (11, 2): ("gui.sherloq_app.tools.stego.lsb", "LsbWidget", ('filename', 'image')),
+    (11, 3): ("gui.sherloq_app.tools.stego.extract", "ExtractWidget", ('filename', 'image')),
+    (11, 4): ("gui.sherloq_app.tools.stego.jpeg_stego", "JpegStegoWidget", ('filename', 'image')),
 }
 
 
