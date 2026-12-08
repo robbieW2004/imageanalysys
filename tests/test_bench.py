@@ -50,8 +50,8 @@ def test_generate_is_deterministic_and_complete(tmp_path):
     src = [("a", _photo(1)), ("b", _photo(2))]
     items = forge.generate(src, str(tmp_path / "d1"), [None, 90], seed=7)
     again = forge.generate(src, str(tmp_path / "d2"), [None, 90], seed=7)
-    # per source: PNG has pristine + 6 types, JPEG has pristine + 7 types
-    assert len(items) == 2 * (7 + 8)
+    # per source: PNG has pristine + 7 types, JPEG has pristine + 8 types
+    assert len(items) == 2 * (8 + 9)
     assert [i.params for i in items] == [i.params for i in again]
     for it in items:
         assert os.path.exists(tmp_path / "d1" / it.image)

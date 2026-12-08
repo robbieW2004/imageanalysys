@@ -45,6 +45,8 @@ from gui.sherloq_app.tools.tampering.cloning import CloningWidget
 from gui.sherloq_app.tools.tampering.contrast import ContrastWidget
 from gui.sherloq_app.tools.tampering.resampling import ResamplingWidget
 from gui.sherloq_app.tools.tampering.splicing import SplicingWidget
+from gui.sherloq_app.tools.various.hotpixels import HotPixelWidget
+from gui.sherloq_app.tools.various.illuminant import IlluminantWidget
 from gui.sherloq_app.tools.various.median import MedianWidget
 from gui.sherloq_app.tools.various.geometry import GeometryWidget
 from gui.sherloq_app.tools.evidence.region import RegionTestWidget
@@ -439,6 +441,10 @@ class MainWindow(QMainWindow):
         elif group == 9:
             if tool == 0:
                 tool_widget = MedianWidget(self.image)
+            elif tool == 1:
+                tool_widget = IlluminantWidget(self.image)
+            elif tool == 2:
+                tool_widget = HotPixelWidget(self.image, self.filename)
             elif tool == 3:
                 tool_widget = StereoWidget(self.image)
             elif tool == 4:

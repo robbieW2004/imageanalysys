@@ -135,12 +135,23 @@ def edit_recompress(img, mask, rng):
     return _paste(img, jpeg(img, q), mask), {"q": q}
 
 
+def edit_relight(img, mask, rng):
+    """Region recoloured as if lit by a warmer or cooler light (von Kries
+    channel gains, luminance kept), like an object pasted from another scene."""
+    d = float(rng.uniform(0.08, 0.2)) * (1 if rng.random() < 0.5 else -1)
+    gains = np.array([1 - d, 1.0, 1 + d])  # BGR: positive d is warmer
+    gains /= 0.114 * gains[0] + 0.587 * gains[1] + 0.299 * gains[2]
+    out = np.clip(img.astype(np.float32) * gains, 0, 255).astype(np.uint8)
+    return _paste(img, out, mask), {"gains_bgr": [round(float(x), 3) for x in gains]}
+
+
 EDITS: dict[str, Callable] = {
     "resample": edit_resample,
     "median": edit_median,
     "contrast": edit_contrast,
     "noise": edit_noise,
     "recompress": edit_recompress,
+    "relight": edit_relight,
 }
 
 
@@ -163,6 +174,8 @@ contrast = _random_edit("contrast")
 contrast.__doc__ = "Region gamma corrected."
 noise = _random_edit("noise")
 noise.__doc__ = "Gaussian noise added to a region."
+relight = _random_edit("relight")
+relight.__doc__ = "Region recoloured as if under a different light."
 
 
 def double_jpeg(img, rng, donor=None):
@@ -179,6 +192,7 @@ OPERATIONS: dict[str, Callable] = {
     "median": median,
     "contrast": contrast,
     "noise": noise,
+    "relight": relight,
     "double_jpeg": double_jpeg,
 }
 NEEDS_JPEG = {"double_jpeg"}

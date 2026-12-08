@@ -39,6 +39,7 @@ EDIT_LABELS = {
     "resample": "Rescaled patch (0.7 to 1.5x)",
     "median": "Median filtered patch (3 or 5 px)",
     "contrast": "Gamma changed patch (0.6 to 1.6)",
+    "relight": "Recoloured patch (warmer or cooler light)",
 }
 FAST = {"ela", "wavelet_noise", "minmax", "jpeg_ghost", "noiseprint"}
 GREEN = np.array([60, 200, 60], np.float32)  # BGR

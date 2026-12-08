@@ -259,12 +259,8 @@ class ToolTree(QTreeWidget):
         tool_infos.append(
             [
                 self.tr("Detect nonlinear processing traces left by median filtering"),
-                self.tr(
-                    "Estimate scene local light direction on estimated 3D surfaces"
-                ),
-                self.tr(
-                    "Detect and fix dead/hot pixels caused by sensor imperfections"
-                ),
+                self.tr("Map the light colour cell by cell to find objects lit by other light"),
+                self.tr("Find and repair isolated sensor defects and test whether another photo shares them"),
                 self.tr(
                     "Decode 3D images concealed inside crossed-eye autostereograms"
                 ),
@@ -273,7 +269,7 @@ class ToolTree(QTreeWidget):
                 ),
             ]
         )
-        tool_progress.extend([2, 0, 0, 3, 3])
+        tool_progress.extend([2, 3, 3, 3, 3])
 
         # [10]
         group_names.append(self.tr("[Evidence]"))

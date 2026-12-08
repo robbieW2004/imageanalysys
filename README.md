@@ -94,8 +94,8 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 
 ### Various
 - __Median Filtering__: detect processing traces left by nonlinear median filtering
-- __Illuminant Map__: estimate scene local light direction on estimated 3D surfaces
-- __Dead/Hot Pixels__: detect and fix dead/hot pixels caused by sensor imperfections
+- __Illuminant Map__: the light colour of every cell, from its greyest pixels (Yang, Gao and Li, CVPR 2015) or the gray edge estimate, shown as colour, angle to the whole image, or disagreement with neighbouring cells. A pasted object lit by other light, or recoloured to blend in, tends to disagree with its surroundings; surface colours also move the estimates, so test a suspicious object with Region Test
+- __Dead/Hot Pixels__: find isolated pixels that disagree with all their neighbours (colour channels and luma), repair them, and compare their positions with another photo or a folder: the number of shared positions is tested against the Poisson count expected by chance, so shared sensor defects link a photo to a camera
 - __Stereogram Decoder__: decode 3D images concealed in crossed-eye autostereograms
 - __Shadows & Perspective__: mark cast shadows and parallel edges, then check that one light source explains every shadow and each set of edges meets at one vanishing point. When the file has a capture time and GPS position, the sun's position at that moment (NOAA solar equations) is compared with the light direction the shadows imply, using the EXIF focal length, vertical edges for the camera tilt and the EXIF compass heading for the azimuth
 
