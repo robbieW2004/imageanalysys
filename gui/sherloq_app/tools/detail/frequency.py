@@ -89,15 +89,17 @@ class FrequencyWidget(ToolWidget):
         padded = cv.copyMakeBorder(
             gray, 0, height - rows, 0, width - cols, cv.BORDER_CONSTANT
         )
-        self.dft = np.fft.fftshift(
-            cv.dft(padded.astype(np.float32), flags=cv.DFT_COMPLEX_OUTPUT)
-        )
-        self.magnitude0, self.phase0 = cv.cartToPolar(
-            self.dft[:, :, 0], self.dft[:, :, 1]
-        )
+        # the spectrum stays unshifted (the mask is shifted instead: one float
+        # plane, not two); only the displayed magnitude and phase are centred
+        self.padded = padded.astype(np.float32)
+        self.spectrum = cv.dft(self.padded, flags=cv.DFT_COMPLEX_OUTPUT)
+        # NumPy plane copies: cv.split is three times slower on large arrays
+        magnitude, phase = cv.cartToPolar(*(np.ascontiguousarray(self.spectrum[:, :, i]) for i in (0, 1)))
         self.magnitude0 = cv.normalize(
-            cv.log(self.magnitude0), None, 0, 255, cv.NORM_MINMAX
+            cv.log(np.fft.fftshift(magnitude)), None, 0, 255, cv.NORM_MINMAX
         )
+        self.phase0 = np.fft.fftshift(phase)
+        del magnitude, phase
         self.phase0 = cv.normalize(self.phase0, None, 0, 255, cv.NORM_MINMAX)
         self.magnitude = self.phase = None
 
@@ -145,7 +147,7 @@ class FrequencyWidget(ToolWidget):
 
     def process(self):
         start = time()
-        rows, cols, _ = self.dft.shape
+        rows, cols, _ = self.spectrum.shape
         mask = smooth_disc(rows, cols, self.split_spin.value(), self.smooth_spin.value())
         threshold = int(self.thr_spin.value() / 100 * 255)
         if threshold > 0:
@@ -156,19 +158,17 @@ class FrequencyWidget(ToolWidget):
         self.zero_label.setText(
             self.tr("(zeroed coefficients = {:.2f}%)").format(zeros)
         )
-        mask2 = np.repeat(mask[:, :, np.newaxis], 2, axis=2)
 
         rows0, cols0, _ = self.image.shape
-        low = cv.idft(np.fft.ifftshift(self.dft * mask2), flags=cv.DFT_SCALE)
-        low = norm_mat(
-            cv.magnitude(low[:, :, 0], low[:, :, 1])[:rows0, :cols0], to_bgr=True
-        )
-        self.low_viewer.update_processed(low)
-        high = cv.idft(np.fft.ifftshift(self.dft * (1 - mask2)), flags=cv.DFT_SCALE)
-        high = norm_mat(cv.magnitude(high[:, :, 0], high[:, :, 1]), to_bgr=True)
-        self.high_viewer.update_processed(
-            np.copy(high[: self.image.shape[0], : self.image.shape[1]])
-        )
+        low = cv.idft(self.spectrum * np.fft.ifftshift(mask)[:, :, None], flags=cv.DFT_SCALE)
+        low_re = np.ascontiguousarray(low[:rows0, :cols0, 0])
+        low_im = np.ascontiguousarray(low[:rows0, :cols0, 1])
+        del low
+        self.low_viewer.update_processed(norm_mat(cv.magnitude(low_re, low_im), to_bgr=True))
+        # the high pass is the image minus the low pass (the transform is
+        # linear): no second inverse transform
+        high_re = cv.subtract(np.ascontiguousarray(self.padded[:rows0, :cols0]), low_re)
+        self.high_viewer.update_processed(norm_mat(cv.magnitude(high_re, low_im), to_bgr=True))
         self.magnitude = (self.magnitude0 * mask).astype(np.uint8)
         self.phase = (self.phase0 * mask).astype(np.uint8)
         self.postprocess()
