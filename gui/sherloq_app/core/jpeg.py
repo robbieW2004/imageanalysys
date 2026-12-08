@@ -78,8 +78,30 @@ def compress_jpg(image, quality, color=True):
     return cv.imdecode(buffer, cv.IMREAD_COLOR if color else cv.IMREAD_GRAYSCALE)
 
 
-def loss_curve(image, qualities=tuple(range(1, 101)), normalize=True):
+def block_strips(gray, max_pixels=1 << 22):
+    """Evenly spaced rows of whole 8x8 blocks, stacked, with at most about
+    ``max_pixels`` pixels.
+
+    A grayscale JPEG codes every block on its own (only the lossless DC
+    prediction links them), so each kept block recompresses to exactly the
+    pixels it has in the full image: a per block statistic over the strips is
+    a sample of the same statistic over the whole image."""
+    h, w = gray.shape[:2]
+    strips = h // 8
+    keep = max(1, max_pixels // max(8 * w, 1))
+    if strips <= keep:
+        return gray
+    rows = np.linspace(0, strips - 1, keep).round().astype(int) * 8
+    return np.ascontiguousarray((gray[rows[:, None] + np.arange(8)]).reshape(-1, *gray.shape[1:]))
+
+
+def loss_curve(image, qualities=tuple(range(1, 101)), normalize=True, max_pixels=1 << 22):
+    """Mean absolute difference after recompression at each quality (gray).
+
+    Images above ``max_pixels`` are measured on :func:`block_strips`."""
     x = cv.cvtColor(image, cv.COLOR_BGR2GRAY) if len(image.shape) > 2 else image
+    if max_pixels:
+        x = block_strips(x, max_pixels)
 
     def loss(q):
         return cv.mean(cv.absdiff(compress_jpg(x, q, False), x))[0]

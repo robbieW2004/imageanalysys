@@ -69,21 +69,46 @@ class AxisGrid:
         return self.agreement >= 0.5 and self.ratio >= 1.05
 
 
+def _steps(gray: np.ndarray) -> np.ndarray:
+    """|horizontal step| between neighbours: int16 (exact) for 8 bit input."""
+    t = np.int16 if gray.dtype == np.uint8 else np.float64
+    return np.abs(np.diff(np.asarray(gray, t), axis=1))
+
+
+def _phase_sums(a: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Per row sums of :func:`_boundary_strength` over the boundaries of each
+    phase, and how many boundaries each phase has, from strided views of the
+    steps ``a`` (no per phase copies of a 48 MP array)."""
+    h, n = a.shape[0], a.shape[1] - 2  # n boundary columns
+    sums = np.zeros((h, 8))
+    counts = np.zeros(8, np.int64)
+    for p in range(8):
+        s = (p - 1) % 8  # boundary column j has phase (j + 1) % 8
+        if s >= n:
+            continue
+        counts[p] = len(range(s, n, 8))
+        mid = a[:, 1 + s : n + 1 : 8].sum(axis=1, dtype=np.float64)
+        side = a[:, s:n:8].sum(axis=1, dtype=np.float64) + a[:, 2 + s : n + 2 : 8].sum(axis=1, dtype=np.float64)
+        sums[:, p] = mid - 0.5 * side
+    return sums, counts
+
+
 def _axis_grid(gray: np.ndarray, exclude_phase: int | None = None) -> AxisGrid:
-    b = _boundary_strength(gray)
-    phase = (np.arange(b.shape[1]) + 1) % 8  # boundary after pixel k: block starts at k + 1
+    a = _steps(gray)
+    sums, counts = _phase_sums(a)
     phases = [p for p in range(8) if p != exclude_phase]
-    prof = np.array([b[:, phase == p].mean() if (phase == p).any() else 0.0 for p in range(8)])
+    safe = np.maximum(counts, 1)
+    prof = np.where(counts > 0, sums.sum(axis=0) / (sums.shape[0] * safe), 0.0)
     best = max(phases, key=lambda p: prof[p])
     votes = []
-    for rows in np.array_split(np.arange(b.shape[0]), STRIPS):
-        sub = np.array([b[rows][:, phase == p].mean() if (phase == p).any() else 0.0 for p in phases])
+    for rows in np.array_split(np.arange(sums.shape[0]), STRIPS):
+        sub = np.where(counts > 0, sums[rows].sum(axis=0) / (max(len(rows), 1) * safe), 0.0)[phases]
         votes.append(phases[int(np.argmax(sub))])
     agreement = float(np.mean(np.array(votes) == best))
     # profile values can be negative: compare the peak's lead over the median
     # phase with the typical step size instead of taking a plain ratio
     lead = prof[best] - np.median(prof[phases])
-    ratio = float(1 + lead / max(np.abs(np.diff(gray.astype(np.float64), axis=1)).mean(), 1e-12))
+    ratio = float(1 + lead / max(float(a.sum(dtype=np.float64)) / max(a.size, 1), 1e-12))
     return AxisGrid((best + 1) % 8, agreement, ratio, prof)
 
 
@@ -151,7 +176,7 @@ class ResampleResult:
 
 
 def _axis_peak(p: np.ndarray, axis: int) -> AxisPeak:
-    prof = p.mean(axis=axis)
+    prof = p.mean(axis=axis, dtype=np.float64)
     prof = (prof - prof.mean()) * np.hanning(len(prof))
     mag = np.abs(np.fft.rfft(prof))
     freqs = np.fft.rfftfreq(len(prof))
@@ -165,10 +190,10 @@ def _axis_peak(p: np.ndarray, axis: int) -> AxisPeak:
 
 
 def resampling(gray: np.ndarray) -> ResampleResult:
-    g = gray.astype(np.float64)
-    e = g - cv.filter2D(g, -1, _PREDICTOR, borderType=cv.BORDER_REFLECT)
-    p = np.exp(-(e**2))  # Kirchner's p map with lambda = sigma = 1, tau = 2
-    p -= p.mean()
+    g = np.asarray(gray, np.float32)
+    e = cv.subtract(g, cv.filter2D(g, -1, _PREDICTOR.astype(np.float32), borderType=cv.BORDER_REFLECT))
+    # Kirchner's p map with lambda = sigma = 1, tau = 2 (its mean cancels in _axis_peak)
+    p = cv.exp(-cv.multiply(e, e))
     return ResampleResult(_axis_peak(p, 1), _axis_peak(p, 0))
 
 

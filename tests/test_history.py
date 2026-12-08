@@ -75,3 +75,24 @@ def test_reconstruct_single_jpeg(tmp_path):
     h = H.reconstruct(cv.imread(p), p)
     assert [s.title for s in h.steps] == ["Saved as JPEG"]
     assert "quality 85" in h.steps[0].detail and "4:2:0" in h.steps[0].detail
+
+
+def test_block_strips_recompress_exactly_like_the_full_image():
+    gray = cv.cvtColor(_photo(4, (803, 517)), cv.COLOR_BGR2GRAY)
+    strips = J.block_strips(gray, 517 * 8 * 20)
+    assert strips.shape == (160, 517)
+    rows = np.linspace(0, 803 // 8 - 1, 20).round().astype(int) * 8
+    for q in (35, 90):
+        full = J.compress_jpg(gray, q, False)[rows[:, None] + np.arange(8)].reshape(-1, 517)
+        assert np.array_equal(J.compress_jpg(strips, q, False), full)
+    assert J.block_strips(gray, gray.size) is gray
+
+
+@pytest.mark.parametrize("q", [55, 85])
+def test_quality_from_pixels_on_strips(q):
+    big = jpeg(_photo(5, (1536, 1024)), q)
+    full = J.loss_curve(big, normalize=False, max_pixels=0)
+    part = J.loss_curve(big, normalize=False, max_pixels=1 << 18)
+    assert int(np.argmax([J.dip_ratio(full, i) for i in range(1, 99)])) == int(
+        np.argmax([J.dip_ratio(part, i) for i in range(1, 99)])
+    ) == q - 2
