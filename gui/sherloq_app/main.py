@@ -45,6 +45,7 @@ TOOLS = {
     (5, 2): ("gui.sherloq_app.tools.noise.planes", "PlanesWidget", ('image',)),
     (5, 3): ("gui.sherloq_app.tools.noise.noise_estimmation", "NoiseWaveletBlockingWidget", ('filename', 'image')),
     (5, 4): ("gui.sherloq_app.tools.noise.prnu", "PrnuWidget", ('filename', 'image')),
+    (5, 5): ("gui.sherloq_app.tools.noise.nlf", "NoiseLevelWidget", ('image',)),
     (6, 0): ("gui.sherloq_app.tools.jpeg.quality", "QualityWidget", ('filename', 'image')),
     (6, 1): ("gui.sherloq_app.tools.jpeg.ela", "ElaWidget", ('image',)),
     (6, 2): ("gui.sherloq_app.tools.jpeg.multiple", "MultipleWidget", ('image', 'filename')),

@@ -189,6 +189,13 @@ def jpeg_dimples(img):
     return score, float(np.percentile(score, 99))  # mostly 0: a MAD based score would divide by 0
 
 
+def noise_level(img):
+    from gui.sherloq_app.core import nlf as N
+
+    score = N.score_map(img)
+    return score, float(np.percentile(score, 99))
+
+
 def jpeg_grid(img):
     from gui.sherloq_app.core import jpeg_grid as JG
 
@@ -224,6 +231,7 @@ DETECTORS: dict[str, Detector] = {
         Detector("spectral", "Spectral Fingerprint", "64 x 64 tile excess of residual power at the image's spectral peaks (or the 8 pixel grid frequencies); image score = robust peak", spectral),
         Detector("dimples", "JPEG Dimples", "share of the camera encoder's corner dimple a 128 x 128 window lacks (1 on another grid, 0 when the image has none); image score = 99th percentile", jpeg_dimples),
         Detector("jpeg_grid", "JPEG Grid Map", "share of the image's JPEG grid (DCT zero votes) a 64 x 64 window lacks, 1 where another grid wins (0 without a grid); image score = 99th percentile", jpeg_grid),
+        Detector("nlf", "Noise Level Function", "|log ratio| of 3 x 3 block (96 px) noise to the image's noise curve at the same brightness, capped at 1; image score = 99th percentile", noise_level),
         Detector("double_quant", "Multiple Compression", "probability a block was compressed once (aligned double JPEG); image score = share of misfit a first libjpeg table explains", double_quant),
     ]
 }

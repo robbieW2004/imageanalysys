@@ -32,6 +32,7 @@ gui/
       spectrum.py           Periodic peaks in the noise residual spectrum
       dimples.py            JPEG dimples: the camera encoder's corner artifact and where it is missing
       jpeg_grid.py          Local JPEG grid origin from DCT zeros (ZERO) with an a contrario test
+      nlf.py                Noise level function: block noise against the image's noise versus brightness curve
       signatures.py         File signatures, text and entropy checks for hidden data
       stego_file.py         Hidden data in the container: appended files, chunks, segments, hidden rows
       stego_visual.py       Hidden content in the pixels: random colour maps, transparency, palettes

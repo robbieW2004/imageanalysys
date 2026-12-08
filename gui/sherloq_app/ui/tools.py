@@ -186,6 +186,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Bit Plane Values"),
                 self.tr("Wavelet Blocking"),
                 self.tr("PRNU Identification"),
+                self.tr("Noise Level Function"),
             ]
         )
         tool_infos.append(
@@ -201,9 +202,10 @@ class ToolTree(QTreeWidget):
                 ),
                 self.tr("Noise estimation based on high pass wavelet coefficients & grid blocking"),
                 self.tr("Exploit sensor pattern noise introduced by different cameras"),
+                self.tr("Compare each block's noise with the image's own noise against brightness curve: too clean or too noisy regions stand out"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 2, 1])
+        tool_progress.extend([3, 3, 3, 2, 1, 2])
 
         # [6]
         group_names.append(self.tr("[JPEG]"))
