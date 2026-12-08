@@ -206,6 +206,8 @@ $ python -m gui.sherloq_app
 > python -m gui.sherloq_app
 ```
 
+On Windows no extra system libraries are needed: the file type check uses libmagic when present and otherwise its own signature table, and ExifTool is bundled. If a tool's library fails to load (for example a PyTorch DLL error), Sherloq still starts and only that tool reports the error.
+
 You can also use the repository-root compatibility launcher:
 
 ```console

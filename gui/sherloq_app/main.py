@@ -349,132 +349,140 @@ class MainWindow(QMainWindow):
                 sub_window.setFocus()
                 return
 
-        if group == 0:
-            if tool == 0:
-                tool_widget = OriginalWidget(self.image)
-            elif tool == 1:
-                tool_widget = DigestWidget(self.filename, self.image)
-            elif tool == 2:
-                tool_widget = EditorWidget()
-            elif tool == 3:
-                tool_widget = ReverseWidget()
+        try:
+            if group == 0:
+                if tool == 0:
+                    tool_widget = OriginalWidget(self.image)
+                elif tool == 1:
+                    tool_widget = DigestWidget(self.filename, self.image)
+                elif tool == 2:
+                    tool_widget = EditorWidget()
+                elif tool == 3:
+                    tool_widget = ReverseWidget()
+                else:
+                    return
+            elif group == 1:
+                if tool == 0:
+                    tool_widget = HeaderWidget(self.filename)
+                elif tool == 1:
+                    tool_widget = ExifWidget(self.filename)
+                elif tool == 2:
+                    tool_widget = ThumbWidget(self.filename, self.image)
+                elif tool == 3:
+                    tool_widget = LocationWidget(self.filename)
+                else:
+                    return
+            elif group == 2:
+                if tool == 0:
+                    tool_widget = MagnifierWidget(self.image)
+                elif tool == 1:
+                    tool_widget = HistWidget(self.image)
+                elif tool == 2:
+                    tool_widget = AdjustWidget(self.image)
+                elif tool == 3:
+                    tool_widget = ComparisonWidget(self.filename, self.image)
+                else:
+                    return
+            elif group == 3:
+                if tool == 0:
+                    tool_widget = GradientWidget(self.image)
+                elif tool == 1:
+                    tool_widget = EchoWidget(self.image)
+                elif tool == 2:
+                    tool_widget = WaveletWidget(self.image)
+                elif tool == 3:
+                    tool_widget = FrequencyWidget(self.image)
+                else:
+                    return
+            elif group == 4:
+                if tool == 0:
+                    tool_widget = PlotsWidget(self.image)
+                elif tool == 1:
+                    tool_widget = SpaceWidget(self.image)
+                elif tool == 2:
+                    tool_widget = PcaWidget(self.image)
+                elif tool == 3:
+                    tool_widget = StatsWidget(self.image)
+                else:
+                    return
+            elif group == 5:
+                if tool == 0:
+                    tool_widget = NoiseWidget(self.image)
+                elif tool == 1:
+                    tool_widget = MinMaxWidget(self.image)
+                elif tool == 2:
+                    tool_widget = PlanesWidget(self.image)
+                elif tool == 3:
+                    tool_widget = NoiseWaveletBlockingWidget(self.filename, self.image)
+                elif tool == 4:
+                    tool_widget = PrnuWidget(self.filename, self.image)
+                else:
+                    return
+            elif group == 6:
+                if tool == 0:
+                    tool_widget = QualityWidget(self.filename, self.image)
+                elif tool == 1:
+                    tool_widget = ElaWidget(self.image)
+                elif tool == 2:
+                    tool_widget = MultipleWidget(self.image, self.filename)
+                elif tool == 3:
+                    tool_widget = GhostmapWidget(self.filename, self.image)
+                else:
+                    return
+            elif group == 7:
+                if tool == 0:
+                    tool_widget = ContrastWidget(self.image)
+                elif tool == 1:
+                    tool_widget = CloningWidget(self.image)
+                elif tool == 2:
+                    tool_widget = SplicingWidget(self.image, self.filename)
+                elif tool == 3:
+                    tool_widget = ResamplingWidget(self.filename, self.image)
+                else:
+                    return
+            elif group == 8:
+                if tool == 0:
+                    tool_widget = TruForWidget(self.filename, self.image)
+                else:
+                    return
+            elif group == 9:
+                if tool == 0:
+                    tool_widget = MedianWidget(self.image)
+                elif tool == 1:
+                    tool_widget = IlluminantWidget(self.image)
+                elif tool == 2:
+                    tool_widget = HotPixelWidget(self.image, self.filename)
+                elif tool == 3:
+                    tool_widget = StereoWidget(self.image)
+                elif tool == 4:
+                    tool_widget = GeometryWidget(self.image, self.filename)
+                else:
+                    return
+            elif group == 10:
+                if tool == 0:
+                    tool_widget = RegionTestWidget(self.image)
+                elif tool == 1:
+                    tool_widget = BlindSpotWidget(self.image)
+                elif tool == 2:
+                    tool_widget = CalibratedWidget(self.filename, self.image)
+                elif tool == 3:
+                    tool_widget = HistoryWidget(self.filename, self.image)
+                elif tool == 4:
+                    tool_widget = EncoderWidget(self.filename)
+                elif tool == 5:
+                    tool_widget = ClaimsWidget(self.filename, self.image)
+                elif tool == 6:
+                    tool_widget = CredentialsWidget(self.filename)
+                else:
+                    return
             else:
                 return
-        elif group == 1:
-            if tool == 0:
-                tool_widget = HeaderWidget(self.filename)
-            elif tool == 1:
-                tool_widget = ExifWidget(self.filename)
-            elif tool == 2:
-                tool_widget = ThumbWidget(self.filename, self.image)
-            elif tool == 3:
-                tool_widget = LocationWidget(self.filename)
-            else:
-                return
-        elif group == 2:
-            if tool == 0:
-                tool_widget = MagnifierWidget(self.image)
-            elif tool == 1:
-                tool_widget = HistWidget(self.image)
-            elif tool == 2:
-                tool_widget = AdjustWidget(self.image)
-            elif tool == 3:
-                tool_widget = ComparisonWidget(self.filename, self.image)
-            else:
-                return
-        elif group == 3:
-            if tool == 0:
-                tool_widget = GradientWidget(self.image)
-            elif tool == 1:
-                tool_widget = EchoWidget(self.image)
-            elif tool == 2:
-                tool_widget = WaveletWidget(self.image)
-            elif tool == 3:
-                tool_widget = FrequencyWidget(self.image)
-            else:
-                return
-        elif group == 4:
-            if tool == 0:
-                tool_widget = PlotsWidget(self.image)
-            elif tool == 1:
-                tool_widget = SpaceWidget(self.image)
-            elif tool == 2:
-                tool_widget = PcaWidget(self.image)
-            elif tool == 3:
-                tool_widget = StatsWidget(self.image)
-            else:
-                return
-        elif group == 5:
-            if tool == 0:
-                tool_widget = NoiseWidget(self.image)
-            elif tool == 1:
-                tool_widget = MinMaxWidget(self.image)
-            elif tool == 2:
-                tool_widget = PlanesWidget(self.image)
-            elif tool == 3:
-                tool_widget = NoiseWaveletBlockingWidget(self.filename, self.image)
-            elif tool == 4:
-                tool_widget = PrnuWidget(self.filename, self.image)
-            else:
-                return
-        elif group == 6:
-            if tool == 0:
-                tool_widget = QualityWidget(self.filename, self.image)
-            elif tool == 1:
-                tool_widget = ElaWidget(self.image)
-            elif tool == 2:
-                tool_widget = MultipleWidget(self.image, self.filename)
-            elif tool == 3:
-                tool_widget = GhostmapWidget(self.filename, self.image)
-            else:
-                return
-        elif group == 7:
-            if tool == 0:
-                tool_widget = ContrastWidget(self.image)
-            elif tool == 1:
-                tool_widget = CloningWidget(self.image)
-            elif tool == 2:
-                tool_widget = SplicingWidget(self.image, self.filename)
-            elif tool == 3:
-                tool_widget = ResamplingWidget(self.filename, self.image)
-            else:
-                return
-        elif group == 8:
-            if tool == 0:
-                tool_widget = TruForWidget(self.filename, self.image)
-            else:
-                return
-        elif group == 9:
-            if tool == 0:
-                tool_widget = MedianWidget(self.image)
-            elif tool == 1:
-                tool_widget = IlluminantWidget(self.image)
-            elif tool == 2:
-                tool_widget = HotPixelWidget(self.image, self.filename)
-            elif tool == 3:
-                tool_widget = StereoWidget(self.image)
-            elif tool == 4:
-                tool_widget = GeometryWidget(self.image, self.filename)
-            else:
-                return
-        elif group == 10:
-            if tool == 0:
-                tool_widget = RegionTestWidget(self.image)
-            elif tool == 1:
-                tool_widget = BlindSpotWidget(self.image)
-            elif tool == 2:
-                tool_widget = CalibratedWidget(self.filename, self.image)
-            elif tool == 3:
-                tool_widget = HistoryWidget(self.filename, self.image)
-            elif tool == 4:
-                tool_widget = EncoderWidget(self.filename)
-            elif tool == 5:
-                tool_widget = ClaimsWidget(self.filename, self.image)
-            elif tool == 6:
-                tool_widget = CredentialsWidget(self.filename)
-            else:
-                return
-        else:
+        except Exception as e:  # a missing or broken native library must not take Sherloq down
+            QMessageBox.critical(
+                self,
+                self.tr("Tool unavailable"),
+                self.tr("Could not open {}:\n{}: {}").format(item.text(0), type(e).__name__, e),
+            )
             return
         tool_widget.info_message.connect(self.show_message)
 

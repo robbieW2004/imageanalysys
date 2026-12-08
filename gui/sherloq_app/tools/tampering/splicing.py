@@ -9,9 +9,6 @@ from PySide6.QtWidgets import QPushButton, QGridLayout, QMessageBox
 from gui.sherloq_app.core.jpeg import estimate_qf
 
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
-from gui.noiseprint.noiseprint import genNoiseprint
-from gui.noiseprint.noiseprint_blind import genMappUint8
-from gui.noiseprint.noiseprint_blind import noiseprint_blind_post
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.core.utility import modify_font, norm_mat
 from gui.sherloq_app.ui.viewer import ImageViewer
@@ -61,6 +58,8 @@ class SplicingWidget(ToolWidget):
             QCoreApplication.processEvents()
 
             qf = estimate_qf(self.image, self.filename)
+            from gui.noiseprint.noiseprint import genNoiseprint  # PyTorch loads only when needed
+
             self.noise = genNoiseprint(self.image0, qf, model_name="net")
             # range without the 34 px border the network leaves unreliable; small
             # images have no interior (and OpenCV 5 aborts on an empty array)
@@ -80,6 +79,8 @@ class SplicingWidget(ToolWidget):
         self.noise_button.setChecked(True)
 
     def compute_map(self):
+        from gui.noiseprint.noiseprint_blind import genMappUint8, noiseprint_blind_post
+
         if self.map is None:
             start = time()
             self.map_button.setText(self.tr("Computing heatmap, please wait..."))

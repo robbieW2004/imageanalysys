@@ -1,4 +1,5 @@
 import os
+import shutil
 import sys
 import rawpy
 from time import time
@@ -272,11 +273,20 @@ def norm_mat(matrix, to_bgr=False):
 
 
 def exiftool_exe():
+    """Bundled ExifTool, else one on PATH (macOS has none bundled).
+
+    The Windows build is named exiftool.exe: under its download name
+    "exiftool(-k).exe" it waits for a key press before exiting, which would
+    hang every call."""
     if sys.platform.startswith("linux"):
-        return str(PYEXIFTOOL_DIR / "exiftool" / "linux" / "exiftool")
-    if sys.platform.startswith("win32"):
-        return str(PYEXIFTOOL_DIR / "exiftool" / "windows" / "exiftool(-k).exe")
-    return None
+        bundled = PYEXIFTOOL_DIR / "exiftool" / "linux" / "exiftool"
+    elif sys.platform.startswith("win32"):
+        bundled = PYEXIFTOOL_DIR / "exiftool" / "windows" / "exiftool.exe"
+    else:
+        bundled = None
+    if bundled is not None and bundled.exists():
+        return str(bundled)
+    return shutil.which("exiftool")
 
 
 def butter_exe():

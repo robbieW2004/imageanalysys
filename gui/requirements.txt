@@ -6,7 +6,6 @@ numpy>=2.5,<3
 opencv-contrib-python-headless>=5.1,<6
 pillow>=13,<14
 pyside6>=6.12,<7
-python-magic>=0.4.27,<0.5
 PyWavelets>=1.10,<2
 rawpy>=0.28,<1
 scikit-learn>=1.9,<2

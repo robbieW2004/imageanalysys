@@ -1,6 +1,5 @@
 import cv2 as cv
 import numpy as np
-import xgboost as xgb
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QDoubleSpinBox,
@@ -69,6 +68,8 @@ class MedianWidget(ToolWidget):
         self.setLayout(main_layout)
 
     def prepare(self):
+        import xgboost as xgb  # loads only when the tool runs
+
         booster = xgb.Booster()
         try:
             booster.load_model(self.modelfile)

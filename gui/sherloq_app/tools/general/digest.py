@@ -2,12 +2,12 @@ import os
 import re
 
 import cv2 as cv
-import magic
 from PySide6.QtCore import QFileInfo, QLocale, QFile, QIODevice, QCryptographicHash
 from PySide6.QtWidgets import QVBoxLayout, QMessageBox
 
 from gui.sherloq_app.ui.table import TableWidget
 from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.core.filetype import mime_type
 from gui.sherloq_app.core.utility import human_size
 
 
@@ -38,7 +38,7 @@ class DigestWidget(ToolWidget):
         table.append(
             [None, self.tr("Parent folder"), str(file_info.dir().absolutePath())]
         )
-        table.append([None, self.tr("MIME type"), magic.from_file(filename, mime=True)])
+        table.append([None, self.tr("MIME type"), mime_type(filename)])
         table.append(
             [
                 None,
