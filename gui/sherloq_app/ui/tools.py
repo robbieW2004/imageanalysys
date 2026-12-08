@@ -213,6 +213,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Error Level Analysis"),
                 self.tr("Multiple Compression"),
                 self.tr("JPEG Ghost Maps"),
+                self.tr("JPEG Grid Map"),
             ]
         )
         tool_infos.append(
@@ -227,9 +228,10 @@ class ToolTree(QTreeWidget):
                 self.tr(
                     "Highlight traces of different compressions in difference images"
                 ),
+                self.tr("Find the 8 x 8 grid of every region from its DCT zeros: missing or shifted grids mark pasted content"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 2])
+        tool_progress.extend([3, 3, 3, 2, 3])
 
         # [7]
         group_names.append(self.tr("[Tampering]"))
@@ -245,7 +247,7 @@ class ToolTree(QTreeWidget):
             [
                 self.tr("Analyze color distributions to detect contrast enhancements"),
                 self.tr("Use invariant feature descriptors to detect cloned regions"),
-                self.tr("Exploit DCT statistics for automatic splicing zone detection"),
+                self.tr("Noiseprint: map regions whose camera model fingerprint differs from the rest (CNN, slow on CPU)"),
                 self.tr(
                     "Estimate 2D pixel interpolation for detecting resampling traces"
                 ),
