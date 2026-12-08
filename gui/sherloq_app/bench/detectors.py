@@ -175,6 +175,13 @@ def chromatic(img):
     return score, float(score.max())
 
 
+def spectral(img):
+    from gui.sherloq_app.core import spectrum as SP
+
+    score = SP.score_map(img)
+    return score, robust_peak(score)
+
+
 def double_quant(img):
     from gui.sherloq_app.core import dq
     from gui.sherloq_app.core.jpeg import get_tables, quality_from_pixels
@@ -200,6 +207,7 @@ DETECTORS: dict[str, Detector] = {
         Detector("illuminant", "Illuminant Map", "cell light colour angle to its neighbours (grey pixels); image score = 99th percentile", illuminant),
         Detector("cfa", "CFA Traces", "probability a 32 x 32 block lacks the demosaicing trace (0 when the image has none); image score = robust peak", cfa_traces),
         Detector("chromatic", "Chromatic Aberration", "robust z of each 96 x 96 block's colour shift against one radial lens model (0 when the aberration is too small to measure); image score = max", chromatic),
+        Detector("spectral", "Spectral Fingerprint", "64 x 64 tile excess of residual power at the image's spectral peaks (or the 8 pixel grid frequencies); image score = robust peak", spectral),
         Detector("double_quant", "Multiple Compression", "probability a block was compressed once (aligned double JPEG); image score = share of misfit a first libjpeg table explains", double_quant),
     ]
 }

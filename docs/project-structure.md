@@ -29,6 +29,7 @@ gui/
       resampling.py         Popescu and Farid resampling probability maps (vectorized EM)
       chromatic.py          Lateral chromatic aberration: block shifts and radial lens model
       cfa.py                Demosaicing (Bayer CFA) traces per block
+      spectrum.py           Periodic peaks in the noise residual spectrum
       c2pa.py               C2PA Content Credentials in JPEG, PNG, WebP, TIFF: JUMBF, CBOR, data hash, COSE signature
       dwt.py                2D wavelet transforms on all cores (same results as PyWavelets)
       metadata.py           EXIF preview extraction and comparison

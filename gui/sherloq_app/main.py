@@ -61,6 +61,7 @@ TOOLS = {
     (9, 4): ("gui.sherloq_app.tools.various.geometry", "GeometryWidget", ('image', 'filename')),
     (9, 5): ("gui.sherloq_app.tools.various.cfa", "CfaWidget", ('image',)),
     (9, 6): ("gui.sherloq_app.tools.various.chromatic", "ChromaticWidget", ('image',)),
+    (9, 7): ("gui.sherloq_app.tools.various.spectrum", "SpectrumWidget", ('image', 'filename')),
     (10, 0): ("gui.sherloq_app.tools.evidence.region", "RegionTestWidget", ('image',)),
     (10, 1): ("gui.sherloq_app.tools.evidence.blind", "BlindSpotWidget", ('image',)),
     (10, 2): ("gui.sherloq_app.tools.evidence.calibrated", "CalibratedWidget", ('filename', 'image')),
