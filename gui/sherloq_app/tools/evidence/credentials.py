@@ -33,6 +33,8 @@ def to_html(cred: c2pa.Credentials) -> str:
         ai = st in ("trainedAlgorithmicMedia", "compositeWithTrainedAlgorithmicMedia", "algorithmicMedia")
         row("Declared source", c2pa.AI_SOURCE_TYPES.get(st, st), BAD if ai else None)
     row("Title", m.title or "")
+    if cred.container:
+        row("Stored in", f"{cred.container} file")
     row("Written by", m.generator or "unknown")
     row("Signed by", f"{m.signer or 'unknown'} (issuer {m.issuer or 'unknown'}), {m.alg or ''}")
     for a in m.actions:

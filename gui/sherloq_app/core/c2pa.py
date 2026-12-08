@@ -1,8 +1,9 @@
-"""C2PA Content Credentials: read the manifest embedded in a JPEG and check
-that the image data still matches the hash it was signed with.
+"""C2PA Content Credentials: read the manifest embedded in a JPEG, PNG, WebP
+or TIFF file and check that the image data still matches the hash it was
+signed with.
 
-A C2PA manifest store is a JUMBF box tree (ISO/IEC 19566-5) carried in APP11
-segments. Each manifest holds CBOR assertions (actions, ingredients, the data
+A C2PA manifest store is a JUMBF box tree (ISO/IEC 19566-5) carried in JPEG
+APP11 segments, a PNG ``caBX`` chunk, a WebP ``C2PA`` chunk or TIFF tag 52545. Each manifest holds CBOR assertions (actions, ingredients, the data
 hash of the file), a claim listing them, and a COSE_Sign1 signature whose
 certificate chain names the signer (C2PA Technical Specification 2.x,
 https://c2pa.org/specifications/).
@@ -285,6 +286,72 @@ def app11_jumbf(data: bytes) -> tuple[bytes | None, list[tuple[int, int]]]:
     return None, []
 
 
+# PNG, WebP and TIFF ----------------------------------------------------------
+
+
+def png_jumbf(data: bytes) -> tuple[bytes | None, list[tuple[int, int]]]:
+    """The JUMBF of a PNG ``caBX`` chunk and the chunk's span (length, type,
+    data and CRC)."""
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None, []
+    i = 8
+    while i + 8 <= len(data):
+        n, kind = struct.unpack(">I4s", data[i : i + 8])
+        if kind == b"caBX":
+            return data[i + 8 : i + 8 + n], [(i, n + 12)]
+        if kind == b"IEND":
+            break
+        i += 12 + n
+    return None, []
+
+
+def riff_jumbf(data: bytes) -> tuple[bytes | None, list[tuple[int, int]]]:
+    """The JUMBF of a WebP ``C2PA`` chunk and the chunk's span (header, data, pad byte)."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None, []
+    i = 12
+    while i + 8 <= len(data):
+        kind = data[i : i + 4]
+        n = struct.unpack("<I", data[i + 4 : i + 8])[0]
+        if kind == b"C2PA":
+            return data[i + 8 : i + 8 + n], [(i, 8 + n + (n & 1))]
+        i += 8 + n + (n & 1)
+    return None, []
+
+
+TIFF_C2PA_TAG = 52545  # 0xCD41
+
+
+def tiff_jumbf(data: bytes) -> tuple[bytes | None, list[tuple[int, int]]]:
+    """The JUMBF in TIFF tag 52545 of the first IFD and the span of its value."""
+    if data[:4] not in (b"II*\x00", b"MM\x00*"):
+        return None, []
+    bo = "<" if data[:2] == b"II" else ">"
+    off = struct.unpack(bo + "I", data[4:8])[0]
+    if off + 2 > len(data):
+        return None, []
+    count = struct.unpack(bo + "H", data[off : off + 2])[0]
+    for k in range(count):
+        e = off + 2 + 12 * k
+        if e + 12 > len(data):
+            break
+        tag, kind, n, value = struct.unpack(bo + "HHII", data[e : e + 12])
+        if tag == TIFF_C2PA_TAG and kind in (1, 7) and n > 4 and value + n <= len(data):
+            return data[value : value + n], [(value, n)]
+    return None, []
+
+
+def find_jumbf(data: bytes) -> tuple[bytes | None, list[tuple[int, int]], str]:
+    """The C2PA JUMBF of a JPEG, PNG, WebP or TIFF file, its byte spans and the format."""
+    for name, reader in (("JPEG", app11_jumbf), ("PNG", png_jumbf), ("WebP", riff_jumbf), ("TIFF", tiff_jumbf)):
+        jumbf, spans = reader(data)
+        if jumbf is not None:
+            boxes = parse_boxes(jumbf)
+            if boxes and boxes[0].label == "c2pa":
+                return jumbf, spans, name
+    return None, [], ""
+
+
 # Manifest ----------------------------------------------------------------------
 
 
@@ -325,6 +392,7 @@ class Credentials:
     hash_detail: str = ""
     signature_ok: bool | None = None  # None: not checked (cryptography missing)
     signature_detail: str = ""
+    container: str = ""  # "JPEG", "PNG", "WebP" or "TIFF"
 
     @property
     def source_type(self) -> str | None:
@@ -559,12 +627,13 @@ def read(path: str) -> Credentials:
 
 
 def from_bytes(data: bytes) -> Credentials:
-    jumbf, _ = app11_jumbf(data)
+    jumbf, _, fmt = find_jumbf(data)
     if jumbf is None:
         return Credentials(False)
     root = parse_boxes(jumbf)[0]
     manifests = [_parse_manifest(b) for b in root.children if b.type == "jumb" and b.label]
     cred = Credentials(True, manifests, manifests[-1] if manifests else None)  # the last manifest is the active one
+    cred.container = fmt
     if cred.active is not None:
         if cred.active.data_hash is not None:
             cred.hash_ok, cred.hash_detail = check_data_hash(data, cred.active.data_hash)
@@ -580,7 +649,8 @@ def describe(cred: Credentials) -> list[str]:
     m = cred.active
     if m is None:
         return ["A C2PA store is present but holds no readable manifest."]
-    out = [f"{len(cred.manifests)} manifest(s); active: {m.label}"]
+    where = f" in the {cred.container} file" if cred.container else ""
+    out = [f"{len(cred.manifests)} manifest(s){where}; active: {m.label}"]
     if m.title:
         out.append(f"Title: {m.title}")
     if m.generator:

@@ -57,17 +57,14 @@ def examine(path: str) -> dict:
             "explained": round(res.gain, 3),
         }
 
-    with open(path, "rb") as f:
-        is_jpeg = f.read(2) == b"\xff\xd8"
-    if is_jpeg:
-        from gui.sherloq_app.core import c2pa
+    from gui.sherloq_app.core import c2pa
 
-        try:
-            cred = c2pa.read(path)
-            out["content_credentials"] = c2pa.describe(cred)
-            out["content_credentials_ok"] = None if not cred.present else (cred.hash_ok is not False and cred.signature_ok is not False)
-        except Exception as e:
-            out["content_credentials"] = [f"unreadable manifest store: {e}"]
+    try:
+        cred = c2pa.read(path)
+        out["content_credentials"] = c2pa.describe(cred)
+        out["content_credentials_ok"] = None if not cred.present else (cred.hash_ok is not False and cred.signature_ok is not False)
+    except Exception as e:
+        out["content_credentials"] = [f"unreadable manifest store: {e}"]
 
     defects = hotpixels.find(image)
     out["isolated_pixels"] = len(defects)

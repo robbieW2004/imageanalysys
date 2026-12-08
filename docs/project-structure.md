@@ -27,7 +27,7 @@ gui/
       illuminant.py         Local light colour estimates (grey pixels, gray edge)
       hotpixels.py          Dead and hot pixel detection, repair and camera matching
       resampling.py         Popescu and Farid resampling probability maps (vectorized EM)
-      c2pa.py               C2PA Content Credentials: JUMBF, CBOR, data hash, COSE signature
+      c2pa.py               C2PA Content Credentials in JPEG, PNG, WebP, TIFF: JUMBF, CBOR, data hash, COSE signature
       metadata.py           EXIF preview extraction and comparison
       claims.py             Claims versus evidence report
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
