@@ -9,6 +9,7 @@ sherloq.py                  Compatibility launcher from the repository root
 gui/
   sherloq_app/              Sherloq Qt application package
     main.py                 QApplication entry point and main window
+    examine.py              Command line examination without the GUI
     paths.py                Centralized paths for icons, models and bundled tools
     core/                   Shared image-processing and utility helpers
       forensics.py          Tool algorithms shared by widgets and the benchmark

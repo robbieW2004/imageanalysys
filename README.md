@@ -226,7 +226,7 @@ $ python -m pytest tests
 
 # Benchmarking the tools
 
-Sherloq can measure how well its own tools find edits. The benchmark makes forgeries with exact ground truth masks from your own clean photos (splicing, copy-move, resampling, median filtering, contrast, added noise, double JPEG), runs the tools on them with their default settings, and reports pixel level AUC, best F1 and image level AUC per forgery type and per final JPEG quality.
+Sherloq can measure how well its own tools find edits. The benchmark makes forgeries with exact ground truth masks from your own clean photos (splicing, copy-move, resampling, median filtering, contrast, added noise, recolouring under another light, double JPEG), runs the tools on them with their default settings, and reports pixel level AUC, best F1 and image level AUC per forgery type and per final JPEG quality.
 
 ```console
 $ python -m gui.sherloq_app.bench generate path/to/clean_photos bench_data
@@ -242,11 +242,27 @@ The same calibration runs from the command line:
 python -m gui.sherloq_app.bench calibrate path/to/clean_photos questioned.jpg
 ```
 
+# Examining files without the GUI
+
+The checks that need no input (processing history, claims vs evidence, encoder signature, double compression, isolated pixels) run in batch:
+
+```bash
+python -m gui.sherloq_app.examine photos/*.jpg
+```
+
+```bash
+python -m gui.sherloq_app.examine photos/*.jpg --html report.html
+```
+
+`--json` prints machine readable results. The exit status is 2 when any file shows an inconsistency between its metadata claims and its content.
+
 # Project Structure
 
 The Python Qt application now lives in the importable `gui/sherloq_app` package:
 
 - `main.py`: Qt application entry point and main window.
+- `examine.py`: command line examination of files without the GUI.
+- `bench/`: forgery generator, benchmark runner and calibration command line.
 - `core/`: shared image-processing helpers such as JPEG utilities and file loading.
 - `ui/`: reusable Qt widgets, viewers, tables and the tool tree.
 - `tools/`: analysis widgets grouped by toolbox category (`general`, `metadata`, `inspection`, `detail`, `colors`, `noise`, `jpeg`, `tampering`, `various`).
