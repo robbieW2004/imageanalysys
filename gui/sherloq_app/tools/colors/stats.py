@@ -6,6 +6,27 @@ from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.ui.viewer import ImageViewer
 
 
+def channel_map(b, g, r, mode, inclusive):
+    """Paint each pixel blue, green or red after the channel that is the
+    smallest, middle or largest one ("min", "avg", "max"); with ties
+    (``inclusive``) the later of blue, green, red wins, black if none."""
+    lt = np.less_equal if inclusive else np.less
+    if mode == "min":
+        masks = [lt(b, g) & lt(b, r), lt(g, r) & lt(g, b), lt(r, b) & lt(r, g)]
+    elif mode == "max":
+        masks = [lt(g, b) & lt(r, b), lt(r, g) & lt(b, g), lt(b, r) & lt(g, r)]
+    else:
+        masks = [
+            (lt(r, b) & lt(b, g)) | (lt(g, b) & lt(b, r)),
+            (lt(r, g) & lt(g, b)) | (lt(b, g) & lt(g, r)),
+            (lt(b, r) & lt(r, g)) | (lt(g, r) & lt(r, b)),
+        ]
+    label = np.zeros(b.shape, np.uint8)
+    for i, m in enumerate(masks, 1):
+        label[m] = i
+    return cv.merge([(label == i).view(np.uint8) * np.uint8(255) for i in (1, 2, 3)])
+
+
 class StatsWidget(ToolWidget):
     def __init__(self, image, parent=None):
         super(StatsWidget, self).__init__(parent)
@@ -22,55 +43,8 @@ class StatsWidget(ToolWidget):
         self.incl_check.setToolTip(self.tr("Use not strict inequalities"))
 
         self.image = image
-        b, g, r = cv.split(self.image)
-        blue = np.array([255, 0, 0])
-        green = np.array([0, 255, 0])
-        red = np.array([0, 0, 255])
-        self.minimum = [[], []]
-        self.minimum[0] = np.zeros_like(self.image)
-        self.minimum[0][np.logical_and(b < g, b < r)] = blue
-        self.minimum[0][np.logical_and(g < r, g < b)] = green
-        self.minimum[0][np.logical_and(r < b, r < g)] = red
-        self.minimum[1] = np.zeros_like(self.image)
-        self.minimum[1][np.logical_and(b <= g, b <= r)] = blue
-        self.minimum[1][np.logical_and(g <= r, g <= b)] = green
-        self.minimum[1][np.logical_and(r <= b, r <= g)] = red
-        self.maximum = [[], []]
-        self.maximum[0] = np.zeros_like(self.image)
-        self.maximum[0][np.logical_and(b > g, b > r)] = blue
-        self.maximum[0][np.logical_and(g > r, g > b)] = green
-        self.maximum[0][np.logical_and(r > b, r > g)] = red
-        self.maximum[1] = np.zeros_like(self.image)
-        self.maximum[1][np.logical_and(b >= g, b >= r)] = blue
-        self.maximum[1][np.logical_and(g >= r, g >= b)] = green
-        self.maximum[1][np.logical_and(r >= b, r >= g)] = red
-        self.average = [[], []]
-        self.average[0] = np.zeros_like(self.image)
-        self.average[0][
-            np.logical_or(np.logical_and(r < b, b < g), np.logical_and(g < b, b < r))
-        ] = blue
-        self.average[0][
-            np.logical_or(np.logical_and(r < g, g < b), np.logical_and(b < g, g < r))
-        ] = green
-        self.average[0][
-            np.logical_or(np.logical_and(b < r, r < g), np.logical_and(g < r, r < b))
-        ] = red
-        self.average[1] = np.zeros_like(self.image)
-        self.average[1][
-            np.logical_or(
-                np.logical_and(r <= b, b <= g), np.logical_and(g <= b, b <= r)
-            )
-        ] = blue
-        self.average[1][
-            np.logical_or(
-                np.logical_and(r <= g, g <= b), np.logical_and(b <= g, g <= r)
-            )
-        ] = green
-        self.average[1][
-            np.logical_or(
-                np.logical_and(b <= r, r <= g), np.logical_and(g <= r, r <= b)
-            )
-        ] = red
+        self.channels = cv.split(self.image)
+        self.maps = {}  # (mode, inclusive) -> image, computed when first shown
         self.viewer = ImageViewer(self.image, self.image)
         self.process()
 
@@ -92,16 +66,22 @@ class StatsWidget(ToolWidget):
         main_layout.addWidget(self.viewer)
         self.setLayout(main_layout)
 
+    def map(self, mode, inclusive):
+        key = (mode, inclusive)
+        if key not in self.maps:
+            self.maps[key] = channel_map(*self.channels, mode, inclusive)
+        return self.maps[key]
+
     def process(self):
         inclusive = self.incl_check.isChecked()
         if self.min_radio.isChecked():
-            result = self.minimum[1 if inclusive else 0]
+            result = self.map("min", inclusive)
             self.last_radio = self.min_radio
         elif self.max_radio.isChecked():
-            result = self.maximum[1 if inclusive else 0]
+            result = self.map("max", inclusive)
             self.last_radio = self.max_radio
         elif self.avg_radio.isChecked():
-            result = self.average[1 if inclusive else 0]
+            result = self.map("avg", inclusive)
             self.last_radio = self.avg_radio
         else:
             self.last_radio.setChecked(True)

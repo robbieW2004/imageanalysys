@@ -18,7 +18,7 @@ from matplotlib.backends.backend_qt5agg import FigureCanvas
 from matplotlib.figure import Figure
 
 from gui.sherloq_app.ui.tools import ToolWidget
-from gui.sherloq_app.core.utility import compute_hist, modify_font, ParamSlider, color_by_value
+from gui.sherloq_app.core.utility import compute_hist, count_colors, modify_font, ParamSlider, color_by_value
 
 
 class HistWidget(ToolWidget):
@@ -50,9 +50,7 @@ class HistWidget(ToolWidget):
         self.hist = [compute_hist(c) for c in channels]
         rows, cols, chans = image.shape
         pixels = rows * cols
-        self.unique_colors = np.unique(
-            np.reshape(image, (pixels, chans)), axis=0
-        ).shape[0]
+        self.unique_colors = count_colors(image)
         self.unique_ratio = np.round(self.unique_colors / pixels * 100, 2)
 
         self.value_radio.clicked.connect(self.redraw)

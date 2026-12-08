@@ -1,18 +1,69 @@
 import cv2 as cv
 import numpy as np
-from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QPushButton,
     QComboBox,
     QLabel,
     QHBoxLayout,
     QVBoxLayout,
-    QProgressDialog,
 )
 
 from gui.sherloq_app.ui.tools import ToolWidget
-from gui.sherloq_app.core.utility import compute_hist, gray_to_bgr, pad_image
+from gui.sherloq_app.core.utility import gray_to_bgr, pad_image
 from gui.sherloq_app.ui.viewer import ImageViewer
+
+
+def _minmax(a):
+    """Rows scaled to 0..1 like cv.normalize(NORM_MINMAX); constant rows become 0."""
+    lo, hi = a.min(axis=1, keepdims=True), a.max(axis=1, keepdims=True)
+    span = hi - lo
+    return np.where(span > 0, (a - lo) / np.where(span > 0, span, 1), 0)
+
+
+def block_scores(gray, avg, tri, block, max_err=0.185, max_sim=0.75):
+    """Histogram gap error, channel similarity and their product for every
+    ``block`` x ``block`` area (Stamm and Liu's contrast enhancement cues),
+    all blocks at once. Grids have one spare row and column, left at 0."""
+    rows, cols = gray.shape
+    by, bx = rows // block, cols // block
+    error = np.zeros((by + 1, bx + 1), np.float32)
+    chsim = np.zeros_like(error)
+    joint = np.zeros_like(error)
+    if not by or not bx:
+        return error, chsim, joint
+    g = gray[: by * block, : bx * block]
+    ids = (np.arange(by)[:, None] * bx + np.arange(bx)[None, :]).repeat(block, 0).repeat(block, 1)
+    hist = np.bincount((ids * 256 + g).ravel(), minlength=by * bx * 256).reshape(by * bx, 256).astype(np.float64)
+
+    window = np.arange(256).astype(np.float32)
+    cutoff = 8
+    window[:cutoff] = (1 - np.cos(np.pi * window[:cutoff] / cutoff)) / 2
+    window[-cutoff:] = (1 + np.cos(np.pi * (window[-cutoff:] + cutoff - 255) / cutoff)) / 2
+    window[cutoff:-cutoff] = 1
+    weight = ((np.arange(256) - 128) / 128) ** 2
+
+    hist = _minmax(hist * window)
+    mag = _minmax(np.abs(np.fft.fftshift(np.fft.fft(hist, axis=1), axes=1)))
+    k = np.arange(2, 254)
+    yl = 2 * hist[:, k - 1] - hist[:, k - 2]
+    yr = 2 * hist[:, k + 1] - hist[:, k + 2]
+    diff = np.maximum(np.abs(hist[:, k] - (yl + yr) / 2).max(axis=1), 0)
+    ed = mag.sum(axis=1)
+    en = (mag * weight).sum(axis=1)
+    err = np.where(ed > 0, en / np.where(ed > 0, ed, 1), 0)
+    err = np.where(err > max_err, 1, err / max_err) * np.sqrt(diff)
+    err = np.where(ed > 0, err, 0)
+
+    def block_mean(a):
+        return a[: by * block, : bx * block].reshape(by, block, bx, block).mean(axis=(1, 3), dtype=np.float64).ravel()
+
+    avg_m, tri_m = block_mean(avg), block_mean(tri)
+    sim = np.where(avg_m > 0, tri_m / np.where(avg_m > 0, avg_m, 1), 0)
+    sim = np.where(avg_m > 0, np.where(sim > max_sim, 1, sim / max_sim), 0)
+    error[:by, :bx] = err.reshape(by, bx)
+    chsim[:by, :bx] = sim.reshape(by, bx)
+    joint[:by, :bx] = (err * sim).reshape(by, bx)
+    return error, chsim, joint
 
 
 class ContrastWidget(ToolWidget):
@@ -94,82 +145,7 @@ class ContrastWidget(ToolWidget):
         tri = (np.abs(gd - rd) + np.abs(gd - bd) + np.abs(rd - bd)) / 3
         avg = (np.abs(bd) + np.abs(gd) + np.abs(rd)) / 3
 
-        window = np.arange(256).astype(np.float32)
-        cutoff = 8
-        window[:cutoff] = (1 - np.cos(np.pi * window[:cutoff] / cutoff)) / 2
-        window[-cutoff:] = (
-            1 + np.cos(np.pi * (window[-cutoff:] + cutoff - 255) / cutoff)
-        ) / 2
-        window[cutoff:-cutoff] = 1
-        weight = ((np.arange(256) - 128) / 128) ** 2
-
-        self.chsim = np.zeros(((rows // block) + 1, (cols // block) + 1), np.float32)
-        self.error = np.copy(self.chsim)
-        self.joint = np.copy(self.chsim)
-        progress = QProgressDialog(
-            self.tr("Detecting enhancements..."),
-            self.tr("Cancel"),
-            0,
-            self.chsim.size,
-            self,
-        )
-        progress.canceled.connect(self.cancel)
-        progress.setWindowModality(Qt.WindowModal)
-
-        max_err = 0.185
-        max_sim = 0.75
-        p = 0
-        for i in range(0, rows, block):
-            for j in range(0, cols, block):
-                hist = compute_hist(gray[i : i + block, j : j + block]) * window
-                # column vector: OpenCV 5 keeps 1-D arrays 1-D, OpenCV 4 made them columns
-                hist = cv.normalize(hist.reshape(-1, 1), None, 0, 1, cv.NORM_MINMAX)
-                dft = np.fft.fftshift(cv.dft(hist, flags=cv.DFT_COMPLEX_OUTPUT))
-                mag = cv.magnitude(dft[:, :, 0], dft[:, :, 1])
-                mag = cv.normalize(mag, None, 0, 1, cv.NORM_MINMAX).flatten()
-                hist = hist.ravel()  # scalars below: NumPy 2.5 no longer turns 1-element arrays into floats
-
-                diff = 0
-                for k in range(2, 254):
-                    yl = 2 * hist[k - 1] - hist[k - 2]
-                    yr = 2 * hist[k + 1] - hist[k + 2]
-                    d = abs(hist[k] - (yl + yr) / 2)
-                    if d > diff:
-                        diff = d
-                ed = np.sum(mag)
-                if ed == 0:
-                    error = 0
-                else:
-                    en = np.sum(mag * weight)
-                    error = en / ed
-                    if error > max_err:
-                        error = 1
-                    else:
-                        error /= max_err
-                    error *= np.sqrt(diff)
-                self.error[i // block, j // block] = error
-
-                avg_m = np.mean(avg[i : i + block, j : j + block])
-                if avg_m == 0:
-                    chsim = 0
-                else:
-                    tri_m = np.mean(tri[i : i + block, j : j + block])
-                    chsim = tri_m / avg_m
-                    if chsim > max_sim:
-                        chsim = 1
-                    else:
-                        chsim /= max_sim
-                self.chsim[i // block, j // block] = chsim
-
-                self.joint[i // block, j // block] = error * chsim
-
-                if self.canceled:
-                    self.canceled = False
-                    return
-                progress.setValue(p)
-                p += 1
-
-        progress.setValue(self.chsim.size)
+        self.error, self.chsim, self.joint = block_scores(gray, avg, tri, block)
         self.chsim = cv.medianBlur(cv.convertScaleAbs(self.chsim, None, 255), 3)
         self.chsim = gray_to_bgr(
             cv.resize(self.chsim, None, None, block, block, cv.INTER_NEAREST)[

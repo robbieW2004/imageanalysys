@@ -15,10 +15,10 @@ from gui.sherloq_app.ui.viewer import ImageViewer
 
 # ghost necessary imports
 import matplotlib.pyplot as plt
+import io
 import math
 import numpy as np
 import cv2
-import os
 from gui.sherloq_app.core import forensics
 
 
@@ -205,6 +205,9 @@ class GhostmapWidget(ToolWidget):
                 original
             )  # cv2.cvtColor expects input images to have depth of 8-bit per channel
             original_rgb = cv2.cvtColor(original_uint8, cv2.COLOR_BGR2RGB)
+            scale = 1200 / max(original_rgb.shape[:2])  # a subplot shows far fewer pixels
+            if scale < 1:
+                original_rgb = cv2.resize(original_rgb, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
             originalRGB_normalized = original_rgb.astype(np.float32) / 255.0
             self.plt.subplot(sp, sp, 1)
             self.plt.imshow(originalRGB_normalized)
@@ -253,11 +256,9 @@ class GhostmapWidget(ToolWidget):
         # Save plot directly to a file (temporarily)
         # Matplotlib deals with RGB images by default and does not provide functionality to switch between RGB and BGR
         # since sherloq primarily works with BGR, the conversion is made here using cv2 to read to image to a numpy array, BGR format, for further use
-        temp_filename = "temp_ghostplot.png"
-        plt.savefig(temp_filename, dpi=200)  # increase quality plot
-
-        # Load the saved image in a numpy array, BGR format
-        numpy_ghostplot = cv2.imread(temp_filename, cv2.IMREAD_COLOR)
+        buffer = io.BytesIO()
+        plt.savefig(buffer, dpi=200, format="png")  # in memory: the working folder may not be writable
+        numpy_ghostplot = cv2.imdecode(np.frombuffer(buffer.getvalue(), np.uint8), cv2.IMREAD_COLOR)
 
         # save plot in memory so no recalculations are needed if user wants to revistit plot
         self.ghostmaps[shift_x + shift_y * 8] = [
@@ -268,9 +269,6 @@ class GhostmapWidget(ToolWidget):
             includeoriginal,
             grayscale,
         ]
-
-        # Remove the temporary file
-        os.remove(temp_filename)
 
         # update viewer with plot:
         self.viewer.update_processed(numpy_ghostplot)

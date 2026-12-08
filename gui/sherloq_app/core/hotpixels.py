@@ -34,14 +34,48 @@ class Defect:
     z: float  # delta over the local spread of the neighbours
 
 
+_RING = np.array([[1, 1, 1], [1, 0, 1], [1, 1, 1]], np.uint8)
+_OFFSETS = [(dy, dx) for dy in range(3) for dx in range(3) if (dy, dx) != (1, 1)]
+
+
 def _neighbour_stats(f: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Median and spread (largest absolute deviation from it) of the 8 neighbours."""
     h, w = f.shape
     p = np.pad(f, 1, mode="reflect")
-    nb = np.stack([p[dy : dy + h, dx : dx + w] for dy in range(3) for dx in range(3) if (dy, dx) != (1, 1)])
+    nb = np.stack([p[dy : dy + h, dx : dx + w] for dy, dx in _OFFSETS])
     med = np.median(nb, axis=0)
     spread = np.abs(nb - med).max(axis=0)
     return med, spread
+
+
+def _outliers(f: np.ndarray, min_delta: float, min_z: float):
+    """Positions, deltas and z scores of the pixels that pass the outlier test.
+
+    The exact statistics need the median of 8 neighbours, which is slow over a
+    whole photo. A pixel inside the [min, max] range of its neighbours has
+    |delta| <= spread, so z < 1: for ``min_z >= 1`` only pixels outside that
+    range (two cheap morphology passes) can qualify, and the median is taken
+    for those alone."""
+    if min_z < 1:
+        med, spread = _neighbour_stats(f)
+        delta = f - med
+        z = np.abs(delta) / (spread + 2.0)
+        ys, xs = np.nonzero((np.abs(delta) >= min_delta) & (z >= min_z))
+        return ys, xs, delta[ys, xs], z[ys, xs]
+    hi = cv.dilate(f, _RING, borderType=cv.BORDER_REFLECT_101)
+    lo = cv.erode(f, _RING, borderType=cv.BORDER_REFLECT_101)
+    pre = ((f > hi) & (f - lo >= min_delta)) | ((f < lo) & (hi - f >= min_delta))
+    ys, xs = np.nonzero(pre)
+    if ys.size == 0:
+        return ys, xs, np.zeros(0, np.float32), np.zeros(0, np.float32)
+    p = np.pad(f, 1, mode="reflect")
+    nb = np.stack([p[ys + dy, xs + dx] for dy, dx in _OFFSETS])
+    med = np.median(nb, axis=0)
+    spread = np.abs(nb - med).max(axis=0)
+    delta = f[ys, xs] - med
+    z = np.abs(delta) / (spread + 2.0)
+    keep = (np.abs(delta) >= min_delta) & (z >= min_z)
+    return ys[keep], xs[keep], delta[keep], z[keep]
 
 
 def _planes(image: np.ndarray) -> list[tuple[int, np.ndarray]]:
@@ -63,17 +97,16 @@ def find(image: np.ndarray, min_delta: float = 16.0, min_z: float = 2.0, max_cou
     its 3x3 window, so edges, text and fine texture do not qualify."""
     found: dict[tuple[int, int], Defect] = {}
     for c, f in _planes(image):
-        med, spread = _neighbour_stats(f)
-        delta = f - med
-        z = np.abs(delta) / (spread + 2.0)
-        cand = (np.abs(delta) >= min_delta) & (z >= min_z)
-        if not cand.any():
+        ys, xs, delta, z = _outliers(f, min_delta, min_z)
+        if ys.size == 0:
             continue
         # isolated: no other candidate in the 3x3 window
-        crowd = cv.boxFilter(cand.astype(np.float32), -1, (3, 3), normalize=False)
-        cand &= crowd <= 1.0
-        for y, x in zip(*np.nonzero(cand)):
-            d = Defect(int(y), int(x), c, "hot" if delta[y, x] > 0 else "dead", float(delta[y, x]), float(z[y, x]))
+        cand = np.zeros(f.shape, np.uint8)
+        cand[ys, xs] = 1
+        crowd = cv.boxFilter(cand, -1, (3, 3), normalize=False, borderType=cv.BORDER_CONSTANT)
+        alone = crowd[ys, xs] <= 1
+        for y, x, dv, zv in zip(ys[alone], xs[alone], delta[alone], z[alone]):
+            d = Defect(int(y), int(x), c, "hot" if dv > 0 else "dead", float(dv), float(zv))
             old = found.get((d.y, d.x))
             if old is None or d.z > old.z:
                 found[(d.y, d.x)] = d

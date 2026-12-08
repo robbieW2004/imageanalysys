@@ -43,7 +43,10 @@ class PlotsWidget(ToolWidget):
         self.sampling_spin.setRange(0, levels)
         self.sampling_spin.setSpecialValueText(self.tr("Off"))
         # self.sampling_spin.setSuffix(self.tr(' level(s)'))
-        self.sampling_spin.setValue(1)
+        # start at the first pyramid level with at most about 250k points:
+        # matplotlib needs seconds to draw millions of markers
+        pixels = image.shape[0] * image.shape[1]
+        self.sampling_spin.setValue(min(levels, max(1, int(np.ceil(np.log(max(pixels, 1) / 250_000) / np.log(4))))))
         self.size_spin = QSpinBox()
         self.size_spin.setRange(1, 10)
         self.size_spin.setValue(1)
@@ -59,17 +62,8 @@ class PlotsWidget(ToolWidget):
         self.norm_check = QCheckBox(self.tr("Normalized"))
         self.total_label = QLabel()
 
-        img = np.copy(image)
-        self.colors = [None] * (levels + 1)
-        for scale in range(levels + 1):
-            rgb = cv.cvtColor(img.astype(np.float32) / 255, cv.COLOR_BGR2RGB)
-            hsv = cv.cvtColor(rgb, cv.COLOR_RGB2HSV)
-            hsv[:, :, 0] /= 360
-            shape = (img.shape[0] * img.shape[1], img.shape[2])
-            self.colors[scale] = np.concatenate(
-                (np.reshape(rgb, shape), np.reshape(hsv, shape)), axis=1
-            )
-            img = cv.pyrDown(img)
+        self.pyramid = [image]
+        self.colors = {}  # pyramid level -> (points, 6) RGB + HSV, computed when first shown
 
         figure2 = Figure()
         plot2_canvas = FigureCanvas(figure2)
@@ -134,13 +128,26 @@ class PlotsWidget(ToolWidget):
         main_layout.addLayout(bottom_layout)
         self.setLayout(main_layout)
 
+    def level_colors(self, level):
+        if level not in self.colors:
+            while len(self.pyramid) <= level:
+                self.pyramid.append(cv.pyrDown(self.pyramid[-1]))
+            img = self.pyramid[level]
+            rgb = cv.cvtColor(img.astype(np.float32) / 255, cv.COLOR_BGR2RGB)
+            hsv = cv.cvtColor(rgb, cv.COLOR_RGB2HSV)
+            hsv[:, :, 0] /= 360
+            shape = (img.shape[0] * img.shape[1], img.shape[2])
+            self.colors[level] = np.concatenate((np.reshape(rgb, shape), np.reshape(hsv, shape)), axis=1)
+        return self.colors[level]
+
     def redraw(self):
         start = time()
         v = self.sampling_spin.value()
-        x = self.colors[v][:, self.xaxis_combo.currentIndex()]
-        y = self.colors[v][:, self.yaxis_combo.currentIndex()]
+        colors = self.level_colors(v)
+        x = colors[:, self.xaxis_combo.currentIndex()]
+        y = colors[:, self.yaxis_combo.currentIndex()]
         s = self.size_spin.value() ** 2
-        c = None if not self.colors_check.isChecked() else self.colors[v][:, :3]
+        c = None if not self.colors_check.isChecked() else colors[:, :3]
 
         if self.tab_widget.currentIndex() == 0:
             self.zaxis_combo.setEnabled(False)
@@ -162,7 +169,7 @@ class PlotsWidget(ToolWidget):
             self.zaxis_combo.setEnabled(True)
             self.grid_check.setEnabled(False)
             self.alpha_spin.setEnabled(False)
-            z = self.colors[v][:, self.zaxis_combo.currentIndex()]
+            z = colors[:, self.zaxis_combo.currentIndex()]
             self.axes3.clear()
             self.axes3.set_facecolor([0.5] * 3 if c is not None else [1.0] * 3)
             self.axes3.scatter(x, y, z, s=s, c=c, marker=".", depthshade=True)

@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QSizePolicy,
     QScrollArea,
+    QApplication,
 )
 from PySide6.QtCore import Qt
 from gui.sherloq_app.ui.tools import ToolWidget
@@ -20,6 +21,7 @@ from gui.sherloq_app.ui.tools import ToolWidget
 # resampling necessary imports
 import numpy as np
 import cv2
+import scipy.fft
 import matplotlib.pyplot as plt
 
 plt.rcParams["savefig.dpi"] = 200  # increase default save resolution
@@ -29,6 +31,7 @@ from matplotlib.backends.backend_qt5agg import (
 )
 from matplotlib.backend_bases import MouseButton
 from matplotlib.figure import Figure
+from gui.sherloq_app.core import resampling
 from gui.sherloq_app.core.utility import modify_font
 
 
@@ -340,68 +343,17 @@ class ResamplingWidget(ToolWidget):
         self.calculate_probability_button.setEnabled(True)
 
     def calculate_probability_map_3x3(self, process_part):
-        a = np.random.rand(8)
-        a = a / a.sum()
-        s = 0.005
-        d = 0.1
-        F, f = self.build_matrices_for_processing_3x3(process_part)
-        c = 0
-        w = np.zeros(F.shape[0])
-
-        while c < 100:
-            s2 = 0
-            k = 0
-
-            for y in range(1, process_part.shape[0] - 1):
-                for x in range(1, process_part.shape[1] - 1):
-                    r = self.compute_residual_3x3(a, process_part, x, y)
-                    g = np.exp(-(r ** 2) / s)
-                    w[k] = g / (g + d)
-                    s2 = s2 + w[k] * r ** 2
-                    k = k + 1
-
-            s = s2 / w.sum()
-            a2 = np.linalg.inv(F.T * w * w @ F) @ F.T * w * w @ f
-
-            if np.linalg.norm(a - a2) < 0.01:
-                break
-            else:
-                a = a2
-                c = c + 1
-
-        return w.reshape(process_part.shape[0] - 2, process_part.shape[1] - 2)
+        return self._probability_map(process_part, 1)
 
     def calculate_probability_map_5x5(self, process_part):
-        a = np.random.rand(24)
-        a = a / a.sum()
-        s = 0.005
-        d = 0.1
-        F, f = self.build_matrices_for_processing_5x5(process_part)
-        c = 0
-        w = np.zeros(F.shape[0])
+        return self._probability_map(process_part, 2)
 
-        while c < 100:
-            s2 = 0
-            k = 0
-
-            for y in range(2, process_part.shape[0] - 2):
-                for x in range(2, process_part.shape[1] - 2):
-                    r = self.compute_residual_5x5(a, process_part, x, y)
-                    g = np.exp(-(r ** 2) / s)
-                    w[k] = g / (g + d)
-                    s2 = s2 + w[k] * r ** 2
-                    k = k + 1
-
-            s = s2 / w.sum()
-            a2 = np.linalg.inv(F.T * w * w @ F) @ F.T * w * w @ f
-
-            if np.linalg.norm(a - a2) < 0.01:
-                break
-            else:
-                a = a2
-                c = c + 1
-
-        return w.reshape(process_part.shape[0] - 4, process_part.shape[1] - 4)
+    def _probability_map(self, process_part, radius):
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            return resampling.probability_map(process_part, radius, seed=None)
+        finally:
+            QApplication.restoreOverrideCursor()
 
     def calculate_fourier_maps(self):
         # to do, if fouriermap already calculated, do not calculate again
@@ -553,42 +505,10 @@ class ResamplingWidget(ToolWidget):
         self.calculate_fourier_button.setEnabled(True)
 
     def make_rotational_invariant_window(self, shape):
-        rows, cols = shape
-        W = np.zeros((rows, cols))
-        center_x, center_y = rows // 2, cols // 2
-        max_radius = np.sqrt(center_x ** 2 + center_y ** 2)
-        for i in range(rows):
-            for j in range(cols):
-                r = (
-                    np.sqrt((i - center_x) ** 2 + (j - center_y) ** 2)
-                    / max_radius
-                    * np.sqrt(2)
-                )
-                if r < 3 / 4:
-                    W[i, j] = 1
-                elif r <= np.sqrt(2):
-                    W[i, j] = 0.5 + 0.5 * np.cos(
-                        np.pi * (r - 3 / 4) / (np.sqrt(2) - 3 / 4)
-                    )
-
-        return W
+        return resampling.rotation_invariant_window(shape)
 
     def make_high_pass_filter(self, shape):
-        rows, cols = shape
-        H = np.zeros((rows, cols))
-        center_x, center_y = rows // 2, cols // 2
-        max_radius = np.sqrt(center_x ** 2 + center_y ** 2)
-        for i in range(rows):
-            for j in range(cols):
-                r = (
-                    np.sqrt((i - center_x) ** 2 + (j - center_y) ** 2)
-                    / max_radius
-                    * np.sqrt(2)
-                )
-                if r <= np.sqrt(2):
-                    H[i, j] = 0.5 - 0.5 * np.cos(np.pi * r / np.sqrt(2))
-
-        return H
+        return resampling.high_pass(shape)
 
     def calculate_fourier_map(self, process_prob_map):
         # take center square portion of probability map, this will make analysis easier and more consistent
@@ -622,7 +542,8 @@ class ResamplingWidget(ToolWidget):
             upsampled = windowed_prob_map
 
         # fourier transform
-        dft = np.fft.fft2(upsampled)
+        # single precision on all cores: the upsampled map of a 12 MP photo is 36 MP
+        dft = scipy.fft.fft2(np.asarray(upsampled, np.float32), workers=-1)
         fourier = np.fft.fftshift(dft)
 
         # take center?
@@ -647,9 +568,8 @@ class ResamplingWidget(ToolWidget):
                 radius = 1  # radius should at least be = 1
 
             Y, X = np.ogrid[:rows, :cols]
-            dist_from_center = np.sqrt((X - center[0]) ** 2 + (Y - center[1]) ** 2)
-
-            mask = dist_from_center <= radius
+            # zero the disc around the centre (squared distances: no square root over every bin)
+            mask = (X - center[0]) ** 2 + (Y - center[1]) ** 2 <= radius**2
             filtered_spectrum = fourier_center.copy()
             filtered_spectrum[mask] = 0
 
@@ -660,12 +580,11 @@ class ResamplingWidget(ToolWidget):
             return
 
         # scale and gamma correct
-        magnitude_spectrum = np.abs(filtered_spectrum)
-        scaled_spectrum = (magnitude_spectrum - magnitude_spectrum.min()) / (
-            magnitude_spectrum.max() - magnitude_spectrum.min()
-        )
+        magnitude_spectrum = np.abs(filtered_spectrum).astype(np.float32)
+        low, high = float(magnitude_spectrum.min()), float(magnitude_spectrum.max())
+        scaled_spectrum = (magnitude_spectrum - low) / (high - low)
 
-        gamma_corrected_spectrum = np.power(scaled_spectrum, self.gamma_spin.value())
+        gamma_corrected_spectrum = cv2.pow(scaled_spectrum, self.gamma_spin.value())
 
         # rescale if checked
         if self.rescale_check.isChecked():
@@ -758,107 +677,3 @@ class ResamplingWidget(ToolWidget):
                 [y1, (y1 - 1), (y1 + 1), y2, (y2 - 1), (y2 + 1)],
                 min(x1, x2) : max(x1, x2) + 1,
             ] = 0  # x-stripes
-
-    def build_matrices_for_processing_3x3(self, I):
-        k = 0
-        F = np.zeros(
-            ((I.shape[0] - 2) * (I.shape[1] - 2), 8)
-        )  # the i^th row of the matrix F corresponds to the pixel neighbors of the i^th element of f
-        f = np.zeros(
-            (I.shape[0] - 2) * (I.shape[1] - 2)
-        )  # the vector f is the image strung out in row-order
-        for y in range(1, I.shape[0] - 1):
-            for x in range(1, I.shape[1] - 1):
-                F[k, 0] = I[y - 1, x - 1]
-                F[k, 1] = I[y - 1, x]
-                F[k, 2] = I[y - 1, x + 1]
-                F[k, 3] = I[y, x - 1]
-                # skip I(x; y) corresponding to a(3; 3) which is 0
-                F[k, 4] = I[y, x + 1]
-                F[k, 5] = I[y + 1, x - 1]
-                F[k, 6] = I[y + 1, x]
-                F[k, 7] = I[y + 1, x + 1]
-                f[k] = I[y, x]
-                k = k + 1
-        return F, f
-
-    def build_matrices_for_processing_5x5(self, I):
-        k = 0
-        F = np.zeros(
-            ((I.shape[0] - 4) * (I.shape[1] - 4), 24)
-        )  # the i^th row of the matrix F corresponds to the pixel neighbors of the i^th element of f
-        f = np.zeros(
-            (I.shape[0] - 4) * (I.shape[1] - 4)
-        )  # the vector f is the image strung out in row-order
-        for y in range(2, I.shape[0] - 2):
-            for x in range(2, I.shape[1] - 2):
-                F[k, 0] = I[y - 2, x - 2]
-                F[k, 1] = I[y - 2, x - 1]
-                F[k, 2] = I[y - 2, x]
-                F[k, 3] = I[y - 2, x + 1]
-                F[k, 4] = I[y - 2, x + 2]
-                F[k, 5] = I[y - 1, x - 2]
-                F[k, 6] = I[y - 1, x - 1]
-                F[k, 7] = I[y - 1, x]
-                F[k, 8] = I[y - 1, x + 1]
-                F[k, 9] = I[y - 1, x + 2]
-                F[k, 10] = I[y, x - 2]
-                F[k, 11] = I[y, x - 1]
-                # skip I(x; y) corresponding to a(3; 3) which is 0
-                F[k, 12] = I[y, x + 1]
-                F[k, 13] = I[y, x + 2]
-                F[k, 14] = I[y + 1, x - 2]
-                F[k, 15] = I[y + 1, x - 1]
-                F[k, 16] = I[y + 1, x]
-                F[k, 17] = I[y + 1, x + 1]
-                F[k, 18] = I[y + 1, x + 2]
-                F[k, 19] = I[y + 2, x - 2]
-                F[k, 20] = I[y + 2, x - 1]
-                F[k, 21] = I[y + 2, x]
-                F[k, 22] = I[y + 2, x + 1]
-                F[k, 23] = I[y + 2, x + 2]
-                f[k] = I[y, x]
-                k = k + 1
-        return F, f
-
-    def compute_residual_3x3(self, a, I, x, y):
-        r = I[y, x] - (
-            a[0] * I[y - 1, x - 1]
-            + a[1] * I[y - 1, x]
-            + a[2] * I[y - 1, x + 1]
-            + a[3] * I[y, x - 1]
-            + a[4] * I[y, x + 1]
-            + a[5] * I[y + 1, x - 1]
-            + a[6] * I[y + 1, x]
-            + a[7] * I[y + 1, x + 1]
-        )
-        return r
-
-    def compute_residual_5x5(self, a, I, x, y):
-        r = I[y, x] - (
-            a[0] * I[y - 2, x - 2]
-            + a[1] * I[y - 2, x - 1]
-            + a[2] * I[y - 2, x]
-            + a[3] * I[y - 2, x + 1]
-            + a[4] * I[y - 2, x + 2]
-            + a[5] * I[y - 1, x - 2]
-            + a[6] * I[y - 1, x - 1]
-            + a[7] * I[y - 1, x]
-            + a[8] * I[y - 1, x + 1]
-            + a[9] * I[y - 1, x + 2]
-            + a[10] * I[y, x - 2]
-            + a[11] * I[y, x - 1]
-            + a[12] * I[y, x + 1]
-            + a[13] * I[y, x + 2]
-            + a[14] * I[y + 1, x - 2]
-            + a[15] * I[y + 1, x - 1]
-            + a[16] * I[y + 1, x]
-            + a[17] * I[y + 1, x + 1]
-            + a[18] * I[y + 1, x + 2]
-            + a[19] * I[y + 2, x - 2]
-            + a[20] * I[y + 2, x - 1]
-            + a[21] * I[y + 2, x]
-            + a[22] * I[y + 2, x + 1]
-            + a[23] * I[y + 2, x + 2]
-        )
-        return r

@@ -10,6 +10,8 @@ from __future__ import annotations
 from itertools import compress
 from typing import Callable
 
+import os
+
 import cv2 as cv
 import numpy as np
 import pywt
@@ -69,22 +71,30 @@ def ghost_blocks(
     and normalized per block to 0..1 across qualities. Shape
     (rows // block, cols // block, len(qualities)).
     """
-    original = np.double(original)
+    original = np.asarray(original)
     if original.ndim == 2:
         original = original[:, :, None]
     shifted = np.roll(np.roll(original, shift_x, axis=1), shift_y, axis=0)
     ydim, xdim, zdim = shifted.shape
     rows, cols = ydim // block, xdim // block
-    out = np.zeros((rows, cols, len(qualities)))
-    src = np.clip(shifted, 0, 255).astype(np.uint8)
-    for i, quality in enumerate(qualities):
+    src = np.ascontiguousarray(np.clip(shifted, 0, 255).astype(np.uint8))
+    reference = np.ascontiguousarray(shifted, np.float32)
+
+    def one(quality):
         buf = cv.imencode(".jpg", src, [int(cv.IMWRITE_JPEG_QUALITY), quality])[1]
-        resaved = np.double(cv.imdecode(buf, cv.IMREAD_UNCHANGED))
-        if resaved.ndim == 2:
-            resaved = resaved[:, :, None]
-        diff = np.square(shifted - resaved).mean(axis=2)
+        resaved = cv.imdecode(buf, cv.IMREAD_UNCHANGED).astype(np.float32).reshape(reference.shape)
+        d = cv.subtract(reference, resaved)
+        sq = cv.multiply(d, d)
+        diff = cv.transform(sq, np.full((1, zdim), 1 / zdim, np.float32)) if zdim > 1 else sq.reshape(ydim, xdim)
+        diff = diff.reshape(ydim, xdim)
         diff = diff[: rows * block, : cols * block]
-        out[:, :, i] = diff.reshape(rows, block, cols, block).mean(axis=(1, 3))
+        return diff.reshape(rows, block, cols, block).mean(axis=(1, 3), dtype=np.float64)
+
+    from concurrent.futures import ThreadPoolExecutor  # OpenCV releases the GIL
+
+    with ThreadPoolExecutor(max_workers=min(len(qualities), os.cpu_count() or 1) or 1) as pool:
+        layers = list(pool.map(one, qualities))
+    out = np.stack(layers, axis=2) if layers else np.zeros((rows, cols, 0))
     lo, hi = out.min(axis=2, keepdims=True), out.max(axis=2, keepdims=True)
     return (out - lo) / np.maximum(hi - lo, 1e-12)
 

@@ -24,7 +24,11 @@ from gui.sherloq_app.paths import BUTTERAUGLI_DIR, PYEXIFTOOL_DIR, SSIMULACRA_DI
 
 def mat2img(cvmat):
     height, width, channels = cvmat.shape
-    return QImage(cvmat.data, width, height, 3 * width, QImage.Format_BGR888)
+    if cvmat.flags.c_contiguous:
+        return QImage(cvmat.data, width, height, 3 * width, QImage.Format_BGR888)
+    # a view (crop, flipped channels): the QImage must own a copy of the pixels
+    dense = np.ascontiguousarray(cvmat)
+    return QImage(dense.data, width, height, 3 * width, QImage.Format_BGR888).copy()
 
 
 def color_by_value(item, value, splits):
@@ -105,6 +109,19 @@ def create_lut(low, high):
         for x in range(256)
     ]
     return np.clip(np.array(lut), 0, 255).astype(np.uint8)
+
+
+def count_colors(image):
+    """Number of distinct colours of an 8 bit image, by marking each packed
+    24 bit value in a table (a sort of every pixel takes seconds at 12 MP)."""
+    if image.ndim == 2 or image.shape[2] == 1:
+        return int(np.count_nonzero(np.bincount(image.ravel(), minlength=256)))
+    if image.dtype != np.uint8 or image.shape[2] != 3:
+        return int(np.unique(image.reshape(-1, image.shape[2]), axis=0).shape[0])
+    b, g, r = (c.astype(np.uint32) for c in cv.split(image))
+    seen = np.zeros(1 << 24, bool)
+    seen[((b << 16) | (g << 8) | r).ravel()] = True
+    return int(np.count_nonzero(seen))
 
 
 def compute_hist(image, normalize=False):

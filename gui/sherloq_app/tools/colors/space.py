@@ -13,41 +13,40 @@ from gui.sherloq_app.core.utility import modify_font
 from gui.sherloq_app.ui.viewer import ImageViewer
 
 
+def convert(image, name):
+    """One colour space of a BGR image as 8 bit channels."""
+    simple = {
+        "rgb": cv.COLOR_BGR2RGB,
+        "ycrcb": cv.COLOR_BGR2YCrCb,
+        "xyz": cv.COLOR_BGR2XYZ,
+        "lab": cv.COLOR_BGR2Lab,
+        "luv": cv.COLOR_BGR2Luv,
+    }
+    if name in simple:
+        return cv.cvtColor(image, simple[name])
+    scaled = image.astype(np.float32) / 255
+    b, g, r = cv.split(scaled)
+    if name == "gray":
+        top, low = cv.max(cv.max(b, g), r), cv.min(cv.min(b, g), r)
+        planes = [(top + low) / 2, 0.21 * r + 0.72 * g + 0.07 * b, (b + g + r) / 3, cv.cvtColor(scaled, cv.COLOR_BGR2GRAY)]
+        return cv.merge([cv.multiply(c, 255.0, dtype=cv.CV_64F).astype(np.uint8) for c in planes])
+    if name in ("hsv", "hls"):
+        out = cv.cvtColor(scaled, cv.COLOR_BGR2HSV if name == "hsv" else cv.COLOR_BGR2HLS) * 255
+        out[:, :, 0] /= 360
+        return out.astype(np.uint8)
+    if name == "cmyk":
+        k = 1 - cv.max(cv.max(b, g), r)  # min of 1 - channel
+        k[k == 1] = 1 - np.finfo(np.float32).eps
+        chans = [(1 - c - k) / (1 - k) * 255 for c in (r, g, b)]
+        return cv.merge([c.astype(np.uint8) for c in chans] + [(k * 255).astype(np.uint8)])
+    raise ValueError(name)
+
+
 class SpaceWidget(ToolWidget):
     def __init__(self, image, parent=None):
         super(SpaceWidget, self).__init__(parent)
-        rows, cols, chans = image.shape
-        scaled = image.astype(np.float32) / 255
-
-        self.rgb = cv.cvtColor(image, cv.COLOR_BGR2RGB)
-        self.ycrcb = cv.cvtColor(image, cv.COLOR_BGR2YCrCb)
-        self.xyz = cv.cvtColor(image, cv.COLOR_BGR2XYZ)
-        self.lab = cv.cvtColor(image, cv.COLOR_BGR2Lab)
-        self.luv = cv.cvtColor(image, cv.COLOR_BGR2Luv)
-
-        self.gray = np.zeros((rows, cols, 4))
-        self.gray[:, :, 0] = (np.amax(scaled, axis=2) + np.amin(scaled, axis=2)) / 2
-        self.gray[:, :, 1] = (
-            0.21 * scaled[:, :, 2] + 0.72 * scaled[:, :, 1] + 0.07 * scaled[:, :, 0]
-        )
-        self.gray[:, :, 2] = np.mean(scaled, axis=2)
-        self.gray[:, :, 3] = cv.cvtColor(scaled, cv.COLOR_BGR2GRAY)
-        self.gray = (self.gray * 255).astype(np.uint8)
-
-        self.hsv = cv.cvtColor(scaled, cv.COLOR_BGR2HSV) * 255
-        self.hsv[:, :, 0] /= 360
-        self.hsv = self.hsv.astype(np.uint8)
-        self.hls = cv.cvtColor(scaled, cv.COLOR_BGR2HLS) * 255
-        self.hls[:, :, 0] /= 360
-        self.hls = self.hls.astype(np.uint8)
-
-        self.cmyk = np.zeros((rows, cols, 4))
-        k = np.repeat(np.amin(1 - scaled, axis=2)[:, :, np.newaxis], repeats=3, axis=2)
-        k[k == 1] = 1 - np.finfo(np.float32).eps
-        self.cmyk[:, :, :-1] = (1 - scaled - k) / (1 - k) * 255
-        self.cmyk[:, :, -1] = k[:, :, 0] * 255
-        self.cmyk[:, :, [0, 1, 2, 3]] = self.cmyk[:, :, [2, 1, 0, 3]]
-        self.cmyk = self.cmyk.astype(np.uint8)
+        self.image = image
+        self.spaces = {}  # each colour space is converted when first shown
 
         self.rgb_radio = QRadioButton(self.tr("RGB"))
         self.rgb_radio.setChecked(True)
@@ -157,33 +156,38 @@ class SpaceWidget(ToolWidget):
         main_layout.addWidget(self.viewer)
         self.setLayout(main_layout)
 
+    def space(self, name):
+        if name not in self.spaces:
+            self.spaces[name] = convert(self.image, name)
+        return self.spaces[name]
+
     def process(self):
         if self.rgb_radio.isChecked():
-            channel = self.rgb[:, :, self.rgb_combo.currentIndex()]
+            channel = self.space("rgb")[:, :, self.rgb_combo.currentIndex()]
             self.last_radio = self.rgb_radio
         elif self.cmyk_radio.isChecked():
-            channel = self.cmyk[:, :, self.cmyk_combo.currentIndex()]
+            channel = self.space("cmyk")[:, :, self.cmyk_combo.currentIndex()]
             self.last_radio = self.cmyk_radio
         elif self.gray_radio.isChecked():
-            channel = self.gray[:, :, self.gray_combo.currentIndex()]
+            channel = self.space("gray")[:, :, self.gray_combo.currentIndex()]
             self.last_radio = self.gray_radio
         elif self.hsv_radio.isChecked():
-            channel = self.hsv[:, :, self.hsv_combo.currentIndex()]
+            channel = self.space("hsv")[:, :, self.hsv_combo.currentIndex()]
             self.last_radio = self.hsv_radio
         elif self.hls_radio.isChecked():
-            channel = self.hls[:, :, self.hls_combo.currentIndex()]
+            channel = self.space("hls")[:, :, self.hls_combo.currentIndex()]
             self.last_radio = self.hls_radio
         elif self.ycrcb_radio.isChecked():
-            channel = self.ycrcb[:, :, self.ycrcb_combo.currentIndex()]
+            channel = self.space("ycrcb")[:, :, self.ycrcb_combo.currentIndex()]
             self.last_radio = self.ycrcb_radio
         elif self.luv_radio.isChecked():
-            channel = self.luv[:, :, self.luv_combo.currentIndex()]
+            channel = self.space("luv")[:, :, self.luv_combo.currentIndex()]
             self.last_radio = self.luv_radio
         elif self.xyz_radio.isChecked():
-            channel = self.xyz[:, :, self.xyz_combo.currentIndex()]
+            channel = self.space("xyz")[:, :, self.xyz_combo.currentIndex()]
             self.last_radio = self.xyz_radio
         elif self.lab_radio.isChecked():
-            channel = self.lab[:, :, self.lab_combo.currentIndex()]
+            channel = self.space("lab")[:, :, self.lab_combo.currentIndex()]
             self.last_radio = self.lab_radio
         else:
             self.last_radio.setChecked(True)

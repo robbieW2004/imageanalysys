@@ -45,20 +45,12 @@ class PcaWidget(ToolWidget):
         rows, cols, chans = image.shape
         x = np.reshape(image, (rows * cols, chans)).astype(np.float64)
         mu, ev, ew = cv.PCACompute2(x, np.array([]))
-        p = np.reshape(cv.PCAProject(x, mu, ev), (rows, cols, chans))
-        x0 = image.astype(np.float32) - mu
-        self.output = []
-        for i, v in enumerate(ev):
-            cross = np.cross(x0, v)
-            distance = np.linalg.norm(cross, axis=2) / np.linalg.norm(v)
-            project = p[:, :, i]
-            self.output.extend(
-                [
-                    norm_mat(distance, to_bgr=True),
-                    norm_mat(project, to_bgr=True),
-                    norm_img(cross),
-                ]
-            )
+        centred = image.astype(np.float32) - mu.astype(np.float32).ravel()
+        p = cv.transform(centred, ev.astype(np.float32))  # projection on the components
+        self.x0 = cv.split(centred)
+        self.ev = ev
+        self.p = p
+        self.output = {}  # views are computed when first shown
 
         table_data = [
             [mu[0, 2], mu[0, 1], mu[0, 0]],
@@ -114,16 +106,34 @@ class PcaWidget(ToolWidget):
         main_layout.addLayout(bottom_layout)
         self.setLayout(main_layout)
 
+    def view(self, component, kind):
+        """0 = distance from the component axis, 1 = projection on it, 2 = cross product."""
+        key = (component, kind)
+        if key not in self.output:
+            v = self.ev[component].astype(np.float32)
+            if kind == 1:
+                self.output[key] = norm_mat(self.p[:, :, component], to_bgr=True)
+            else:
+                x0, x1, x2 = self.x0
+                cross = cv.merge([x1 * v[2] - x2 * v[1], x2 * v[0] - x0 * v[2], x0 * v[1] - x1 * v[0]])
+                if kind == 2:
+                    self.output[key] = norm_img(cross)
+                else:
+                    c0, c1, c2 = cv.split(cross)
+                    distance = cv.sqrt(c0 * c0 + c1 * c1 + c2 * c2) / np.linalg.norm(v)
+                    self.output[key] = norm_mat(distance, to_bgr=True)
+        return self.output[key]
+
     def process(self):
-        index = 3 * self.component_combo.currentIndex()
+        index = self.component_combo.currentIndex()
         if self.distance_radio.isChecked():
-            output = self.output[index]
+            output = self.view(index, 0)
             self.last_radio = self.distance_radio
         elif self.project_radio.isChecked():
-            output = self.output[index + 1]
+            output = self.view(index, 1)
             self.last_radio = self.project_radio
         elif self.crossprod_radio.isChecked():
-            output = self.output[index + 2]
+            output = self.view(index, 2)
             self.last_radio = self.crossprod_radio
         else:
             self.last_radio.setChecked(True)

@@ -1,3 +1,5 @@
+import os
+
 import cv2 as cv
 import numpy as np
 
@@ -78,9 +80,14 @@ def compress_jpg(image, quality, color=True):
 
 def loss_curve(image, qualities=tuple(range(1, 101)), normalize=True):
     x = cv.cvtColor(image, cv.COLOR_BGR2GRAY) if len(image.shape) > 2 else image
-    c = np.array(
-        [cv.mean(cv.absdiff(compress_jpg(x, q, False), x))[0] for q in qualities]
-    )
+
+    def loss(q):
+        return cv.mean(cv.absdiff(compress_jpg(x, q, False), x))[0]
+
+    from concurrent.futures import ThreadPoolExecutor  # OpenCV releases the GIL
+
+    with ThreadPoolExecutor(max_workers=max(1, min(len(qualities), os.cpu_count() or 1))) as pool:
+        c = np.array(list(pool.map(loss, qualities)))
     if normalize:
         c = cv.normalize(c, None, 0, 1, cv.NORM_MINMAX).flatten()
     return c

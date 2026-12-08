@@ -9,6 +9,43 @@ from gui.sherloq_app.core.utility import norm_mat, elapsed_time, modify_font
 from gui.sherloq_app.ui.viewer import ImageViewer
 
 
+def smooth_disc(rows, cols, split, smooth):
+    """Low pass mask: a disc of ``split`` % of the half diagonal, blurred by a
+    Gaussian kernel of ``smooth`` % of it. A large blur runs on a reduced
+    grid (the result is smooth, so upscaling loses nothing visible) instead of
+    a kernel over a thousand taps wide at full size."""
+    half = np.sqrt(rows**2 + cols**2) / 2
+    radius = int(half * split / 100)
+    kernel = 2 * int(half * smooth / 100) + 1
+    step = max(1, kernel // 64)
+    if step == 1:
+        mask = cv.circle(np.zeros((rows, cols), np.float32), (cols // 2, rows // 2), radius, 1, cv.FILLED)
+        mask = cv.GaussianBlur(mask, (kernel, kernel), 0)
+    else:
+        sigma = 0.3 * ((kernel - 1) * 0.5 - 1) + 0.8  # what OpenCV derives from the kernel size
+        r, c = -(-rows // step), -(-cols // step)
+        small = np.zeros((r, c), np.float32)
+        yy, xx = np.ogrid[:r, :c]
+        # disc at sub-pixel accuracy: the share of each coarse cell inside the circle
+        sub = 4
+        for oy in range(sub):
+            for ox in range(sub):
+                y = (yy + (oy + 0.5) / sub) * step - 0.5 - rows // 2
+                x = (xx + (ox + 0.5) / sub) * step - 0.5 - cols // 2
+                small += (y * y + x * x <= radius * radius).astype(np.float32)
+        small /= sub * sub
+        if not small.any():  # disc smaller than a sample: a point, as cv.circle draws
+            small[(rows // 2) // step, (cols // 2) // step] = 1
+        k = 2 * int(3 * sigma / step) + 1
+        small = cv.GaussianBlur(small, (k, k), sigma / step)
+        # sample the coarse grid at the centre of every full resolution pixel
+        mx = ((np.arange(cols, dtype=np.float32) + 0.5) / step - 0.5)[None, :].repeat(rows, 0)
+        my = ((np.arange(rows, dtype=np.float32) + 0.5) / step - 0.5)[:, None].repeat(cols, 1)
+        mask = cv.remap(small, mx, my, cv.INTER_LINEAR, borderMode=cv.BORDER_REPLICATE)
+    top = float(mask.max())
+    return mask / top if top > 0 else mask
+
+
 class FrequencyWidget(ToolWidget):
     def __init__(self, image, parent=None):
         super(FrequencyWidget, self).__init__(parent)
@@ -109,13 +146,7 @@ class FrequencyWidget(ToolWidget):
     def process(self):
         start = time()
         rows, cols, _ = self.dft.shape
-        mask = np.zeros((rows, cols), np.float32)
-        half = np.sqrt(rows ** 2 + cols ** 2) / 2
-        radius = int(half * self.split_spin.value() / 100)
-        mask = cv.circle(mask, (cols // 2, rows // 2), radius, 1, cv.FILLED)
-        kernel = 2 * int(half * self.smooth_spin.value() / 100) + 1
-        mask = cv.GaussianBlur(mask, (kernel, kernel), 0)
-        mask /= np.max(mask)
+        mask = smooth_disc(rows, cols, self.split_spin.value(), self.smooth_spin.value())
         threshold = int(self.thr_spin.value() / 100 * 255)
         if threshold > 0:
             mask[self.magnitude0 < threshold] = 0

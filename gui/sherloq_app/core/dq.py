@@ -39,20 +39,29 @@ FREQS = 15  # AC frequencies used, in zigzag order after DC
 RANGE = 40  # histogram bins -RANGE..RANGE
 
 
+def _dct_matrix() -> np.ndarray:
+    k = np.arange(8)[:, None]
+    n = np.arange(8)[None, :]
+    d = np.sqrt(2 / 8) * np.cos(np.pi * (2 * n + 1) * k / 16)
+    d[0] /= np.sqrt(2)
+    return d.astype(np.float32)
+
+
+_D = _dct_matrix()
+
+
 def luma_dct(image: np.ndarray) -> np.ndarray:
-    """Blockwise DCT of the JPEG luma channel: (rows, cols, 8, 8)."""
+    """Blockwise orthonormal DCT of the JPEG luma channel: (rows, cols, 8, 8).
+
+    Computed as D @ B @ D.T for all blocks at once (same result as cv.dct per
+    block, a few times faster than a Python loop)."""
     if image.ndim == 3:
         y = cv.cvtColor(image, cv.COLOR_BGR2YCrCb)[..., 0]
     else:
         y = image
     h, w = (y.shape[0] // 8) * 8, (y.shape[1] // 8) * 8
-    y = y[:h, :w].astype(np.float32) - 128
-    blocks = y.reshape(h // 8, 8, w // 8, 8).transpose(0, 2, 1, 3)
-    out = np.empty_like(blocks)
-    for i in range(blocks.shape[0]):
-        for j in range(blocks.shape[1]):
-            out[i, j] = cv.dct(np.ascontiguousarray(blocks[i, j]))
-    return out
+    blocks = (y[:h, :w].astype(np.float32) - 128).reshape(h // 8, 8, w // 8, 8).transpose(0, 2, 1, 3)
+    return np.matmul(np.matmul(_D, blocks), _D.T)
 
 
 def counts(q1: int, q2: int, kmax: int = RANGE) -> np.ndarray:

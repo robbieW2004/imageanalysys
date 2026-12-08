@@ -19,6 +19,7 @@ angle differs from its surroundings with similar content.
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 
 import cv2 as cv
@@ -58,11 +59,24 @@ def _gradients(image: np.ndarray, sigma: float) -> np.ndarray:
     return np.sqrt(gx * gx + gy * gy)  # (h, w, 3) BGR
 
 
+def _channel_max(image: np.ndarray) -> np.ndarray:
+    b, g, r = cv.split(image)
+    return cv.max(cv.max(b, g), r)
+
+
+def _blocks(a: np.ndarray, cell: int) -> np.ndarray:
+    """View of the whole ``cell`` x ``cell`` blocks of a 2D or 3D array as
+    (rows, cols, cell * cell[, channels])."""
+    rows, cols = a.shape[0] // cell, a.shape[1] // cell
+    b = a[: rows * cell, : cols * cell].reshape(rows, cell, cols, cell, *a.shape[2:])
+    return b.swapaxes(1, 2).reshape(rows, cols, cell * cell, *a.shape[2:])
+
+
 def usable(image: np.ndarray) -> np.ndarray:
     """Pixels neither clipped (nor next to a clipped one) nor too dark."""
-    clipped = (image.max(axis=2) >= SATURATED).astype(np.uint8)
-    clipped = cv.dilate(clipped, np.ones((5, 5), np.uint8))
-    return (clipped == 0) & (image.max(axis=2) >= DARK)
+    top = _channel_max(image)
+    clipped = cv.dilate((top >= SATURATED).astype(np.uint8), np.ones((5, 5), np.uint8))
+    return (clipped == 0) & (top >= DARK)
 
 
 def _estimate(grad: np.ndarray, ok: np.ndarray, p: float) -> np.ndarray | None:
@@ -87,10 +101,11 @@ def greyness(image: np.ndarray, sigma: float = 1.0) -> np.ndarray:
     the light. The index is the spread of the three log contrasts relative to
     their mean (Yang, Gao and Li, "Efficient illuminant estimation for color
     constancy using grey pixels", CVPR 2015); it is unchanged by a colour cast."""
-    f = np.log(image.astype(np.float32) + 1.0)
-    c = np.abs(cv.GaussianBlur(cv.Laplacian(f, cv.CV_32F, ksize=3), (0, 0), sigma))
-    mean = c.mean(axis=2)
-    gi = c.std(axis=2) / (mean + 1e-6)
+    f = cv.log(image.astype(np.float32) + 1.0)
+    c0, c1, c2 = cv.split(np.abs(cv.GaussianBlur(cv.Laplacian(f, cv.CV_32F, ksize=3), (0, 0), sigma)))
+    mean = (c0 + c1 + c2) / 3
+    var = ((c0 - mean) ** 2 + (c1 - mean) ** 2 + (c2 - mean) ** 2) / 3
+    gi = np.sqrt(var) / (mean + 1e-6)
     gi[mean < 0.02] = np.inf  # no local contrast: no information
     return gi
 
@@ -133,23 +148,27 @@ def _grey_map(image: np.ndarray, cell: int, min_usable: float, grey_share: float
     local = np.full((rows, cols, 3), np.nan)
     weight = np.zeros((rows, cols))
     need = max(8, int(grey_share * cell * cell * 0.5))
-    for i in range(rows):
-        for j in range(cols):
-            sl = (slice(i * cell, (i + 1) * cell), slice(j * cell, (j + 1) * cell))
-            if ok[sl].mean() < min_usable:
-                continue
-            gc = gi[sl].ravel()
-            fin = np.isfinite(gc)
-            if fin.sum() < need:
-                continue
-            k = max(need, int(grey_share * fin.sum()))
-            idx = np.argpartition(np.where(fin, gc, np.inf), k - 1)[:k]
-            est = rgb[sl].reshape(-1, 3)[idx].mean(axis=0)
-            n = np.linalg.norm(est)
-            if n == 0:
-                continue
-            local[i, j] = est / n
-            weight[i, j] = 1.0 / (1e-3 + float(np.mean(gc[idx])))  # greyer cells are more trustworthy
+    if rows and cols:
+        gb = _blocks(gi, cell)  # (rows, cols, n)
+        fin = np.isfinite(gb).sum(axis=2)
+        good = (_blocks(ok, cell).mean(axis=2) >= min_usable) & (fin >= need)
+        kk = np.maximum(need, (grey_share * fin).astype(int))  # pixels averaged per cell
+        top = min(int(kk[good].max()) if good.any() else need, cell * cell)
+        # the ``top`` greyest pixels of every cell, in order
+        idx = np.argpartition(gb, top - 1, axis=2)[..., :top]
+        vals = np.take_along_axis(gb, idx, axis=2)
+        order = np.argsort(vals, axis=2)
+        idx = np.take_along_axis(idx, order, axis=2)
+        vals = np.take_along_axis(vals, order, axis=2)
+        take = np.arange(top)[None, None, :] < kk[..., None]
+        colours = np.take_along_axis(_blocks(image, cell), idx[..., None], axis=2)[..., ::-1].astype(np.float64)
+        n = np.maximum(kk, 1)[..., None]
+        est = (colours * take[..., None]).sum(axis=2) / n
+        mean_gi = np.where(take, vals, 0).sum(axis=2) / n[..., 0]
+        norm = np.linalg.norm(est, axis=2)
+        good &= norm > 0
+        local[good] = est[good] / norm[good][:, None]
+        weight[good] = 1.0 / (1e-3 + mean_gi[good])  # greyer cells are more trustworthy
     angle = angle_between(local, g[None, None, :])
     angle[~np.isfinite(local).all(axis=2)] = np.nan
     return IlluminantMap(cell, g, local, angle, weight)
@@ -166,47 +185,55 @@ def _edge_map(image: np.ndarray, cell: int, p: float, sigma: float, min_usable: 
     rows, cols = image.shape[0] // cell, image.shape[1] // cell
     local = np.full((rows, cols, 3), np.nan)
     weight = np.zeros((rows, cols))
-    energy = np.linalg.norm(grad, axis=2)
+    energy = np.sqrt((grad * grad).sum(axis=2))
     floor = np.percentile(energy[ok], 25) if ok.any() else 0.0
-    for i in range(rows):
-        for j in range(cols):
-            sl = (slice(i * cell, (i + 1) * cell), slice(j * cell, (j + 1) * cell))
-            m = ok[sl]
-            share = m.mean()
-            if share < min_usable:
-                continue
-            e_cell = energy[sl][m]
-            if np.median(e_cell) < floor:  # flat cell: the estimate is mostly noise
-                continue
-            est = _estimate(grad[sl], m, p)
-            if est is None:
-                continue
-            local[i, j] = est
-            weight[i, j] = share * float(np.mean(e_cell))
+    if rows and cols:
+        m = _blocks(ok, cell)
+        share = m.mean(axis=2)
+        count = m.sum(axis=2)
+        e = _blocks(energy, cell)
+        # median of the usable pixels: unusable ones sort last as +inf
+        ranked = np.sort(np.where(m, e, np.inf), axis=2)
+        lo = np.take_along_axis(ranked, np.maximum(count - 1, 0)[..., None] // 2, axis=2)[..., 0]
+        hi = np.take_along_axis(ranked, np.minimum(count // 2, cell * cell - 1)[..., None], axis=2)[..., 0]
+        med = (lo + hi) / 2
+        grad_b = _blocks(grad, cell)
+        powered = np.zeros((rows, cols, 3))
+        for c in range(3):
+            powered[..., c] = np.where(m, np.power(grad_b[..., c].astype(np.float64), p), 0).sum(axis=2)
+        with np.errstate(all="ignore"):
+            est = np.power(powered / np.maximum(count, 1)[..., None], 1 / p)[..., ::-1]  # RGB
+            norm = np.linalg.norm(est, axis=2)
+            good = (share >= min_usable) & (count > 0) & (med >= floor) & (norm > 0)
+            local[good] = est[good] / norm[good][:, None]
+            weight[good] = share[good] * (np.where(m, e, 0).sum(axis=2)[good] / count[good])
     angle = angle_between(local, g[None, None, :])
     angle[~np.isfinite(local).all(axis=2)] = np.nan
     return IlluminantMap(cell, g, local, angle, weight)
 
 
 def neighbour_contrast(angle_map: IlluminantMap, radius: int | None = None) -> np.ndarray:
-    """Angle between each cell's light colour and the median of the cells
-    around it (excluding itself): large where a cell disagrees with its
-    surroundings, which surface colours alone rarely cause over a whole region."""
+    """Angle between each cell's light colour and the median of the cells in
+    the window around it: large where a cell disagrees with its surroundings,
+    which surface colours alone rarely cause over a whole region."""
     if radius is None:
         radius = max(2, 64 // angle_map.cell)
     loc = angle_map.local_rgb
     rows, cols = loc.shape[:2]
     out = np.full((rows, cols), np.nan)
-    for i in range(rows):
-        for j in range(cols):
-            if not np.isfinite(loc[i, j]).all():
-                continue
-            nb = loc[max(0, i - radius) : i + radius + 1, max(0, j - radius) : j + radius + 1].reshape(-1, 3)
-            nb = nb[np.isfinite(nb).all(axis=1)]
-            if len(nb) < 4:
-                continue
-            med = np.median(nb, axis=0)
-            out[i, j] = float(angle_between(loc[i, j], med))
+    if not rows or not cols:
+        return out
+    valid = np.isfinite(loc).all(axis=2)
+    padded = np.pad(np.where(valid[..., None], loc, np.nan), ((radius, radius), (radius, radius), (0, 0)), constant_values=np.nan)
+    win = np.lib.stride_tricks.sliding_window_view(padded, (2 * radius + 1, 2 * radius + 1), axis=(0, 1))
+    win = win.reshape(rows, cols, 3, -1)
+    count = np.isfinite(win[:, :, 0]).sum(axis=2)
+    use = valid & (count >= 4)
+    if use.any():
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            med = np.nanmedian(win[use], axis=2)
+        out[use] = angle_between(loc[use], med)
     return out
 
 

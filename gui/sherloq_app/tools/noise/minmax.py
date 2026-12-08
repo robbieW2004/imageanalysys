@@ -84,16 +84,26 @@ class MinMaxWidget(ToolWidget):
 
     @staticmethod
     def blk_filter(img, radius):
-        result = np.zeros_like(img, np.float32)
-        rows, cols = result.shape
+        """Standard deviation of each (2 * radius + 1)^2 block, painted over the block."""
+        rows, cols = img.shape
         block = 2 * radius + 1
-        for i in range(radius, rows, block):
-            for j in range(radius, cols, block):
-                result[
-                    i - radius : i + radius + 1, j - radius : j + radius + 1
-                ] = np.std(
-                    img[i - radius : i + radius + 1, j - radius : j + radius + 1]
-                )
+        ny, nx = len(range(radius, rows, block)), len(range(radius, cols, block))
+        result = np.zeros((rows, cols), np.float32)
+        if ny and nx:
+            h, w = min(ny * block, rows), min(nx * block, cols)
+            f = np.zeros((ny * block, nx * block), np.float32)
+            n = np.zeros_like(f)
+            f[:h, :w] = img[:h, :w]
+            n[:h, :w] = 1
+
+            def sums(a):
+                return a.reshape(ny, block, nx, block).sum(axis=(1, 3), dtype=np.float64)
+
+            count = sums(n)
+            mean = sums(f) / count
+            std = np.sqrt(np.maximum(sums(f * f) / count - mean * mean, 0))
+            big = cv.resize(std.astype(np.float32), (nx * block, ny * block), interpolation=cv.INTER_NEAREST)
+            result[:h, :w] = big[:h, :w]
         return cv.normalize(result, None, 0, 127, cv.NORM_MINMAX, cv.CV_8UC1)
 
     def change(self):

@@ -66,3 +66,16 @@ def test_compare_folder_skips_other_sizes(tmp_path):
     res = H.compare_folder(defects, shape, str(tmp_path))
     assert [p.split("/")[-1] for p, _ in res] == ["same.png", "other.png"]
     assert res[0][1].p_value < 1e-6
+
+
+def test_prefilter_matches_full_search():
+    """The morphology prefilter must not change what the exact test finds."""
+    img = _plant(jpeg(_scene(3), 95), _camera(3), 60)
+    img[50, 60] = 0  # a dead pixel too
+    for min_delta, min_z in ((16, 2), (8, 1.0), (30, 3)):
+        fast = H._outliers(img[..., 1].astype(np.float32), min_delta, min_z)
+        med, spread = H._neighbour_stats(img[..., 1].astype(np.float32))
+        delta = img[..., 1] - med
+        z = np.abs(delta) / (spread + 2.0)
+        ys, xs = np.nonzero((np.abs(delta) >= min_delta) & (z >= min_z))
+        assert sorted(zip(fast[0].tolist(), fast[1].tolist())) == sorted(zip(ys.tolist(), xs.tolist()))

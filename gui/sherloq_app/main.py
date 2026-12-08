@@ -1,3 +1,4 @@
+import importlib
 import os
 import sys
 
@@ -12,55 +13,61 @@ from PySide6.QtWidgets import (
     QMessageBox,
 )
 
-from gui.sherloq_app.tools.colors.pca import PcaWidget
-from gui.sherloq_app.tools.colors.plots import PlotsWidget
-from gui.sherloq_app.tools.colors.space import SpaceWidget
-from gui.sherloq_app.tools.colors.stats import StatsWidget
-from gui.sherloq_app.tools.detail.echo import EchoWidget
-from gui.sherloq_app.tools.detail.frequency import FrequencyWidget
-from gui.sherloq_app.tools.detail.gradient import GradientWidget
-from gui.sherloq_app.tools.detail.wavelets import WaveletWidget
-from gui.sherloq_app.tools.general.digest import DigestWidget
-from gui.sherloq_app.tools.general.editor import EditorWidget
-from gui.sherloq_app.tools.general.original import OriginalWidget
-from gui.sherloq_app.tools.general.reverse import ReverseWidget
-from gui.sherloq_app.tools.inspection.adjust import AdjustWidget
-from gui.sherloq_app.tools.inspection.comparison import ComparisonWidget
-from gui.sherloq_app.tools.inspection.histogram import HistWidget
-from gui.sherloq_app.tools.inspection.magnifier import MagnifierWidget
-from gui.sherloq_app.tools.jpeg.ela import ElaWidget
-from gui.sherloq_app.tools.jpeg.ghostmmaps import GhostmapWidget
-from gui.sherloq_app.tools.jpeg.multiple import MultipleWidget
-from gui.sherloq_app.tools.jpeg.quality import QualityWidget
-from gui.sherloq_app.tools.metadata.exif import ExifWidget
-from gui.sherloq_app.tools.metadata.header import HeaderWidget
-from gui.sherloq_app.tools.metadata.location import LocationWidget
-from gui.sherloq_app.tools.metadata.thumbnail import ThumbWidget
-from gui.sherloq_app.tools.noise.minmax import MinMaxWidget
-from gui.sherloq_app.tools.noise.noise import NoiseWidget
-from gui.sherloq_app.tools.noise.noise_estimmation import NoiseWaveletBlockingWidget
-from gui.sherloq_app.tools.noise.planes import PlanesWidget
-from gui.sherloq_app.tools.noise.prnu import PrnuWidget
-from gui.sherloq_app.tools.tampering.cloning import CloningWidget
-from gui.sherloq_app.tools.tampering.contrast import ContrastWidget
-from gui.sherloq_app.tools.tampering.resampling import ResamplingWidget
-from gui.sherloq_app.tools.tampering.splicing import SplicingWidget
-from gui.sherloq_app.tools.various.hotpixels import HotPixelWidget
-from gui.sherloq_app.tools.various.illuminant import IlluminantWidget
-from gui.sherloq_app.tools.various.median import MedianWidget
-from gui.sherloq_app.tools.various.geometry import GeometryWidget
-from gui.sherloq_app.tools.evidence.region import RegionTestWidget
-from gui.sherloq_app.tools.evidence.blind import BlindSpotWidget
-from gui.sherloq_app.tools.evidence.calibrated import CalibratedWidget
-from gui.sherloq_app.tools.evidence.history import HistoryWidget
-from gui.sherloq_app.tools.evidence.encoder import EncoderWidget
-from gui.sherloq_app.tools.evidence.claims import ClaimsWidget
-from gui.sherloq_app.tools.evidence.credentials import CredentialsWidget
-from gui.sherloq_app.tools.various.stereogram import StereoWidget
-from gui.sherloq_app.tools.various.trufor import TruForWidget
 from gui.sherloq_app.ui.icons import themed_icon
 from gui.sherloq_app.ui.tools import wait_for_workers, ToolTree
 from gui.sherloq_app.core.utility import modify_font, load_image
+
+# (group, tool) -> (module, widget class, MainWindow attributes passed in order).
+# Modules load on first use so startup does not import every tool's libraries.
+TOOLS = {
+    (0, 0): ("gui.sherloq_app.tools.general.original", "OriginalWidget", ('image',)),
+    (0, 1): ("gui.sherloq_app.tools.general.digest", "DigestWidget", ('filename', 'image')),
+    (0, 2): ("gui.sherloq_app.tools.general.editor", "EditorWidget", ()),
+    (0, 3): ("gui.sherloq_app.tools.general.reverse", "ReverseWidget", ()),
+    (1, 0): ("gui.sherloq_app.tools.metadata.header", "HeaderWidget", ('filename',)),
+    (1, 1): ("gui.sherloq_app.tools.metadata.exif", "ExifWidget", ('filename',)),
+    (1, 2): ("gui.sherloq_app.tools.metadata.thumbnail", "ThumbWidget", ('filename', 'image')),
+    (1, 3): ("gui.sherloq_app.tools.metadata.location", "LocationWidget", ('filename',)),
+    (2, 0): ("gui.sherloq_app.tools.inspection.magnifier", "MagnifierWidget", ('image',)),
+    (2, 1): ("gui.sherloq_app.tools.inspection.histogram", "HistWidget", ('image',)),
+    (2, 2): ("gui.sherloq_app.tools.inspection.adjust", "AdjustWidget", ('image',)),
+    (2, 3): ("gui.sherloq_app.tools.inspection.comparison", "ComparisonWidget", ('filename', 'image')),
+    (3, 0): ("gui.sherloq_app.tools.detail.gradient", "GradientWidget", ('image',)),
+    (3, 1): ("gui.sherloq_app.tools.detail.echo", "EchoWidget", ('image',)),
+    (3, 2): ("gui.sherloq_app.tools.detail.wavelets", "WaveletWidget", ('image',)),
+    (3, 3): ("gui.sherloq_app.tools.detail.frequency", "FrequencyWidget", ('image',)),
+    (4, 0): ("gui.sherloq_app.tools.colors.plots", "PlotsWidget", ('image',)),
+    (4, 1): ("gui.sherloq_app.tools.colors.space", "SpaceWidget", ('image',)),
+    (4, 2): ("gui.sherloq_app.tools.colors.pca", "PcaWidget", ('image',)),
+    (4, 3): ("gui.sherloq_app.tools.colors.stats", "StatsWidget", ('image',)),
+    (5, 0): ("gui.sherloq_app.tools.noise.noise", "NoiseWidget", ('image',)),
+    (5, 1): ("gui.sherloq_app.tools.noise.minmax", "MinMaxWidget", ('image',)),
+    (5, 2): ("gui.sherloq_app.tools.noise.planes", "PlanesWidget", ('image',)),
+    (5, 3): ("gui.sherloq_app.tools.noise.noise_estimmation", "NoiseWaveletBlockingWidget", ('filename', 'image')),
+    (5, 4): ("gui.sherloq_app.tools.noise.prnu", "PrnuWidget", ('filename', 'image')),
+    (6, 0): ("gui.sherloq_app.tools.jpeg.quality", "QualityWidget", ('filename', 'image')),
+    (6, 1): ("gui.sherloq_app.tools.jpeg.ela", "ElaWidget", ('image',)),
+    (6, 2): ("gui.sherloq_app.tools.jpeg.multiple", "MultipleWidget", ('image', 'filename')),
+    (6, 3): ("gui.sherloq_app.tools.jpeg.ghostmmaps", "GhostmapWidget", ('filename', 'image')),
+    (7, 0): ("gui.sherloq_app.tools.tampering.contrast", "ContrastWidget", ('image',)),
+    (7, 1): ("gui.sherloq_app.tools.tampering.cloning", "CloningWidget", ('image',)),
+    (7, 2): ("gui.sherloq_app.tools.tampering.splicing", "SplicingWidget", ('image', 'filename')),
+    (7, 3): ("gui.sherloq_app.tools.tampering.resampling", "ResamplingWidget", ('filename', 'image')),
+    (8, 0): ("gui.sherloq_app.tools.various.trufor", "TruForWidget", ('filename', 'image')),
+    (9, 0): ("gui.sherloq_app.tools.various.median", "MedianWidget", ('image',)),
+    (9, 1): ("gui.sherloq_app.tools.various.illuminant", "IlluminantWidget", ('image',)),
+    (9, 2): ("gui.sherloq_app.tools.various.hotpixels", "HotPixelWidget", ('image', 'filename')),
+    (9, 3): ("gui.sherloq_app.tools.various.stereogram", "StereoWidget", ('image',)),
+    (9, 4): ("gui.sherloq_app.tools.various.geometry", "GeometryWidget", ('image', 'filename')),
+    (10, 0): ("gui.sherloq_app.tools.evidence.region", "RegionTestWidget", ('image',)),
+    (10, 1): ("gui.sherloq_app.tools.evidence.blind", "BlindSpotWidget", ('image',)),
+    (10, 2): ("gui.sherloq_app.tools.evidence.calibrated", "CalibratedWidget", ('filename', 'image')),
+    (10, 3): ("gui.sherloq_app.tools.evidence.history", "HistoryWidget", ('filename', 'image')),
+    (10, 4): ("gui.sherloq_app.tools.evidence.encoder", "EncoderWidget", ('filename',)),
+    (10, 5): ("gui.sherloq_app.tools.evidence.claims", "ClaimsWidget", ('filename', 'image')),
+    (10, 6): ("gui.sherloq_app.tools.evidence.credentials", "CredentialsWidget", ('filename',)),
+}
+
 
 class MainWindow(QMainWindow):
     max_recent = 5
@@ -350,133 +357,16 @@ class MainWindow(QMainWindow):
                 return
 
         try:
-            if group == 0:
-                if tool == 0:
-                    tool_widget = OriginalWidget(self.image)
-                elif tool == 1:
-                    tool_widget = DigestWidget(self.filename, self.image)
-                elif tool == 2:
-                    tool_widget = EditorWidget()
-                elif tool == 3:
-                    tool_widget = ReverseWidget()
-                else:
-                    return
-            elif group == 1:
-                if tool == 0:
-                    tool_widget = HeaderWidget(self.filename)
-                elif tool == 1:
-                    tool_widget = ExifWidget(self.filename)
-                elif tool == 2:
-                    tool_widget = ThumbWidget(self.filename, self.image)
-                elif tool == 3:
-                    tool_widget = LocationWidget(self.filename)
-                else:
-                    return
-            elif group == 2:
-                if tool == 0:
-                    tool_widget = MagnifierWidget(self.image)
-                elif tool == 1:
-                    tool_widget = HistWidget(self.image)
-                elif tool == 2:
-                    tool_widget = AdjustWidget(self.image)
-                elif tool == 3:
-                    tool_widget = ComparisonWidget(self.filename, self.image)
-                else:
-                    return
-            elif group == 3:
-                if tool == 0:
-                    tool_widget = GradientWidget(self.image)
-                elif tool == 1:
-                    tool_widget = EchoWidget(self.image)
-                elif tool == 2:
-                    tool_widget = WaveletWidget(self.image)
-                elif tool == 3:
-                    tool_widget = FrequencyWidget(self.image)
-                else:
-                    return
-            elif group == 4:
-                if tool == 0:
-                    tool_widget = PlotsWidget(self.image)
-                elif tool == 1:
-                    tool_widget = SpaceWidget(self.image)
-                elif tool == 2:
-                    tool_widget = PcaWidget(self.image)
-                elif tool == 3:
-                    tool_widget = StatsWidget(self.image)
-                else:
-                    return
-            elif group == 5:
-                if tool == 0:
-                    tool_widget = NoiseWidget(self.image)
-                elif tool == 1:
-                    tool_widget = MinMaxWidget(self.image)
-                elif tool == 2:
-                    tool_widget = PlanesWidget(self.image)
-                elif tool == 3:
-                    tool_widget = NoiseWaveletBlockingWidget(self.filename, self.image)
-                elif tool == 4:
-                    tool_widget = PrnuWidget(self.filename, self.image)
-                else:
-                    return
-            elif group == 6:
-                if tool == 0:
-                    tool_widget = QualityWidget(self.filename, self.image)
-                elif tool == 1:
-                    tool_widget = ElaWidget(self.image)
-                elif tool == 2:
-                    tool_widget = MultipleWidget(self.image, self.filename)
-                elif tool == 3:
-                    tool_widget = GhostmapWidget(self.filename, self.image)
-                else:
-                    return
-            elif group == 7:
-                if tool == 0:
-                    tool_widget = ContrastWidget(self.image)
-                elif tool == 1:
-                    tool_widget = CloningWidget(self.image)
-                elif tool == 2:
-                    tool_widget = SplicingWidget(self.image, self.filename)
-                elif tool == 3:
-                    tool_widget = ResamplingWidget(self.filename, self.image)
-                else:
-                    return
-            elif group == 8:
-                if tool == 0:
-                    tool_widget = TruForWidget(self.filename, self.image)
-                else:
-                    return
-            elif group == 9:
-                if tool == 0:
-                    tool_widget = MedianWidget(self.image)
-                elif tool == 1:
-                    tool_widget = IlluminantWidget(self.image)
-                elif tool == 2:
-                    tool_widget = HotPixelWidget(self.image, self.filename)
-                elif tool == 3:
-                    tool_widget = StereoWidget(self.image)
-                elif tool == 4:
-                    tool_widget = GeometryWidget(self.image, self.filename)
-                else:
-                    return
-            elif group == 10:
-                if tool == 0:
-                    tool_widget = RegionTestWidget(self.image)
-                elif tool == 1:
-                    tool_widget = BlindSpotWidget(self.image)
-                elif tool == 2:
-                    tool_widget = CalibratedWidget(self.filename, self.image)
-                elif tool == 3:
-                    tool_widget = HistoryWidget(self.filename, self.image)
-                elif tool == 4:
-                    tool_widget = EncoderWidget(self.filename)
-                elif tool == 5:
-                    tool_widget = ClaimsWidget(self.filename, self.image)
-                elif tool == 6:
-                    tool_widget = CredentialsWidget(self.filename)
-                else:
-                    return
-            else:
+            spec = TOOLS.get((group, tool))
+            if spec is None:
                 return
+            module, cls, args = spec
+            widget_class = getattr(importlib.import_module(module), cls)
+            QApplication.setOverrideCursor(Qt.WaitCursor)
+            try:
+                tool_widget = widget_class(*(getattr(self, a) for a in args))
+            finally:
+                QApplication.restoreOverrideCursor()
         except Exception as e:  # a missing or broken native library must not take Sherloq down
             QMessageBox.critical(
                 self,
