@@ -414,8 +414,8 @@ class MainWindow(QMainWindow):
                 tool_widget = QualityWidget(self.filename, self.image)
             elif tool == 1:
                 tool_widget = ElaWidget(self.image)
-            # elif tool == 2:
-            #     tool_widget = MultipleWidget(self.image)
+            elif tool == 2:
+                tool_widget = MultipleWidget(self.image, self.filename)
             elif tool == 3:
                 tool_widget = GhostmapWidget(self.filename, self.image)
             else:

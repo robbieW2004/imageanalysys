@@ -198,13 +198,13 @@ class ToolTree(QTreeWidget):
                 self.tr(
                     "Show pixel-wise differences against a fixed compression level"
                 ),
-                self.tr("Use a machine learning model to detect multiple compression"),
+                self.tr("Detect aligned double JPEG compression, its first quality and the blocks without it"),
                 self.tr(
                     "Highlight traces of different compressions in difference images"
                 ),
             ]
         )
-        tool_progress.extend([3, 3, 0, 2])
+        tool_progress.extend([3, 3, 3, 2])
 
         # [7]
         group_names.append(self.tr("[Tampering]"))

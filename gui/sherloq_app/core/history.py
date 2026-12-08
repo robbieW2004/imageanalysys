@@ -274,6 +274,7 @@ def reconstruct(image: np.ndarray, path: str | None = None) -> History:
 
     # last save (JPEG files) and earlier compression evidence
     last_q, last_detail = None, ""
+    dq_result = None
     if is_jpeg:
         tables = J.file_tables(path)
         if tables:
@@ -288,6 +289,12 @@ def reconstruct(image: np.ndarray, path: str | None = None) -> History:
         hidden = block_grid(gray, exclude_aligned=True)
         earlier_grid = hidden if hidden.present else None
         q1, q1_ratio = earlier_quality(image, last_q)
+        if tables and earlier_grid is None:
+            from gui.sherloq_app.core import dq
+
+            dq_result = dq.analyse(image, tables[0])
+            if dq_result.detected:
+                q1 = dq_result.first_quality
     else:
         grid = block_grid(gray)
         earlier_grid = grid if grid.present else None
@@ -305,11 +312,18 @@ def reconstruct(image: np.ndarray, path: str | None = None) -> History:
 
     if earlier_grid is not None or q1 is not None:
         detail = []
-        if q1 is not None:
+        strength = _grid_strength(earlier_grid) if earlier_grid is not None else "moderate"
+        if dq_result is not None and dq_result.detected:
+            lo, hi = dq_result.quality_range
+            detail.append(
+                f"aligned double quantization in {dq_result.traced} of {len(dq_result.fits)} DCT frequencies, "
+                f"first quality {lo if lo == hi else f'{lo} to {hi}'}"
+            )
+            strength = "strong"
+        elif q1 is not None:
             detail.append(f"recompression dip at quality {q1} (depth {q1_ratio:.2f})")
         if earlier_grid is not None:
             detail.append(_grid_text(earlier_grid))
-        strength = _grid_strength(earlier_grid) if earlier_grid is not None else "moderate"
         title = "Compressed as JPEG" + (f" at about quality {q1}" if q1 else "")
         if is_jpeg:
             title += " before the last save"
@@ -346,7 +360,7 @@ def reconstruct(image: np.ndarray, path: str | None = None) -> History:
             parts.append("progressive")
         steps.append(Step("Saved as JPEG", ", ".join(parts), "fact"))
         if q1 is None and earlier_grid is None:
-            blind.append("An earlier compression at a quality equal to or above the last one leaves no dip.")
+            blind.append("An earlier compression at a quality equal to or above the last one leaves almost no trace.")
     elif facts.get("format"):
         steps.append(Step(f"Saved as {facts['format']}", f"{facts['format']} file, lossless", "fact"))
     if facts.get("software"):

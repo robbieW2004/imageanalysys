@@ -82,7 +82,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 ### JPEG
 - __Quality Estimation__: extract quantization tables and estimate last saved JPEG quality
 - __Error Level Analysis__: show pixel-level difference against fixed compression levels
-- __Multiple Compression__: use a machine learning model to detect multiple compression
+- __Multiple Compression__: aligned double JPEG compression from the double quantization pattern of the DCT histograms. One libjpeg table is fitted to 15 frequencies at once, giving the quality of the earlier save, and a block map marks blocks that lack the pattern (pasted in after the first compression)
 - __JPEG Ghost Maps__: highlight traces of different compression levels in difference images
 
 ### Tampering
