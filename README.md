@@ -208,7 +208,7 @@ $ python -m gui.sherloq_app
 
 On Windows no extra system libraries are needed: the file type check uses libmagic when present and otherwise its own signature table, and ExifTool is bundled. If a tool's library fails to load (for example a PyTorch DLL error), Sherloq still starts and only that tool reports the error.
 
-Tools load when first opened, so the window appears in well under a second. On a 12 MP photo most tools open in under a second; the ones that take longer are Composite Splicing (the Noiseprint network: about a minute and a half on a 4 core CPU, seconds on a GPU; it runs in the background and uses a CUDA or Apple GPU when your PyTorch build has one) and Median Filtering (about 20 seconds, with a progress bar).
+Tools load when first opened, so the window appears in well under a second. On a 12 MP photo most tools open in under a second; the ones that take longer are Composite Splicing (the Noiseprint network: about a minute and a half on a 4 core CPU, seconds on a GPU; it runs in the background and uses a CUDA or Apple GPU when your PyTorch build has one) and Median Filtering (about 20 seconds; it also runs in the background, shows its progress on the Process button and can be cancelled there).
 
 You can also use the repository-root compatibility launcher:
 

@@ -183,7 +183,7 @@ class GhostmapWidget(ToolWidget):
                 return
 
         # load original
-        original = np.double(cv2.imread(self.filename))
+        original = cv2.imread(self.filename)  # 8 bit: ghost_blocks converts what it needs
         ydim, xdim, zdim = original.shape
 
         # Shift the image to search for the JPEG grid alignment (a misaligned

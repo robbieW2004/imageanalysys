@@ -74,21 +74,29 @@ def ghost_blocks(
     original = np.asarray(original)
     if original.ndim == 2:
         original = original[:, :, None]
-    shifted = np.roll(np.roll(original, shift_x, axis=1), shift_y, axis=0)
-    ydim, xdim, zdim = shifted.shape
+    reference = np.asarray(original, np.float32)  # single copies: a 48 MP photo is 0.6 GB per float32 copy
+    if shift_x or shift_y:
+        reference = np.roll(reference, (shift_y, shift_x), axis=(0, 1))
+    reference = np.ascontiguousarray(reference)
+    ydim, xdim, zdim = reference.shape
     rows, cols = ydim // block, xdim // block
-    src = np.ascontiguousarray(np.clip(shifted, 0, 255).astype(np.uint8))
-    reference = np.ascontiguousarray(shifted, np.float32)
+    src = np.ascontiguousarray(np.clip(reference, 0, 255).astype(np.uint8))
+
+    weights = np.full((1, zdim), 1 / zdim, np.float32)
+    band = block * max(1, 256 // block)  # rows per strip: bounded memory on large photos
 
     def one(quality):
         buf = cv.imencode(".jpg", src, [int(cv.IMWRITE_JPEG_QUALITY), quality])[1]
-        resaved = cv.imdecode(buf, cv.IMREAD_UNCHANGED).astype(np.float32).reshape(reference.shape)
-        d = cv.subtract(reference, resaved)
-        sq = cv.multiply(d, d)
-        diff = cv.transform(sq, np.full((1, zdim), 1 / zdim, np.float32)) if zdim > 1 else sq.reshape(ydim, xdim)
-        diff = diff.reshape(ydim, xdim)
-        diff = diff[: rows * block, : cols * block]
-        return diff.reshape(rows, block, cols, block).mean(axis=(1, 3), dtype=np.float64)
+        resaved = cv.imdecode(buf, cv.IMREAD_UNCHANGED).reshape(src.shape)
+        out = np.zeros((rows, cols))
+        for y0 in range(0, rows * block, band):
+            y1 = min(y0 + band, rows * block)
+            d = cv.subtract(reference[y0:y1], resaved[y0:y1].astype(np.float32))
+            sq = cv.multiply(d, d)
+            diff = cv.transform(sq, weights) if zdim > 1 else sq
+            diff = diff.reshape(y1 - y0, xdim)[:, : cols * block]
+            out[y0 // block : y1 // block] = diff.reshape((y1 - y0) // block, block, cols, block).mean(axis=(1, 3), dtype=np.float64)
+        return out
 
     from concurrent.futures import ThreadPoolExecutor  # OpenCV releases the GIL
 

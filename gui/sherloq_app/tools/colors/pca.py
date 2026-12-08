@@ -43,8 +43,12 @@ class PcaWidget(ToolWidget):
         self.equalize_check.setToolTip(self.tr("Apply histogram equalization"))
 
         rows, cols, chans = image.shape
-        x = np.reshape(image, (rows * cols, chans)).astype(np.float64)
-        mu, ev, ew = cv.PCACompute2(x, np.array([]))
+        # same mean, components and variances as cv.PCACompute2, without a
+        # float64 copy of every pixel (gigabytes for a 48 MP photo)
+        cov, mu = cv.calcCovarMatrix(
+            np.reshape(image, (rows * cols, chans)), None, cv.COVAR_NORMAL | cv.COVAR_ROWS | cv.COVAR_SCALE, cv.CV_64F
+        )
+        _, ew, ev = cv.eigen(cov)
         centred = image.astype(np.float32) - mu.astype(np.float32).ravel()
         p = cv.transform(centred, ev.astype(np.float32))  # projection on the components
         self.x0 = cv.split(centred)

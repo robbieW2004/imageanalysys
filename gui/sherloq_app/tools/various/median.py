@@ -1,6 +1,6 @@
 import cv2 as cv
 import numpy as np
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import (
     QDoubleSpinBox,
     QMessageBox,
@@ -9,15 +9,54 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QPushButton,
     QVBoxLayout,
-    QProgressDialog,
     QCheckBox,
 )
 
-from gui.sherloq_app.ui.tools import ToolWidget
-from gui.sherloq_app.core.utility import modify_font, pad_image
+from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
+from gui.sherloq_app.core.utility import modify_font
 from gui.sherloq_app.paths import model_path
 from gui.sherloq_app.ui.viewer import ImageViewer
 from gui.sherloq_app.core import forensics
+
+
+class MedianWorker(QThread):
+    """Per block median filtering features and classifier: about 20 s for a
+    12 MP photo, so it runs off the interface thread."""
+
+    progress = Signal(int, int)
+    result_ready = Signal(object)
+    error = Signal(str)
+
+    def __init__(self, gray, modelfile, block):
+        super().__init__()
+        self.gray, self.modelfile, self.block = gray, modelfile, block
+        self.cancelled = False
+
+    def run(self):
+        try:
+            import xgboost as xgb  # seconds to import: loads only when the tool runs
+
+            booster = xgb.Booster()
+            try:
+                booster.load_model(self.modelfile)
+            except xgb.core.XGBoostError:
+                self.error.emit(f'Unable to load model ("{self.modelfile}")!')
+                return
+            if booster.num_features() not in forensics.MEDIAN_LAYOUTS:
+                self.error.emit("Unknown model format!")
+                return
+            # pad_image always adds a partial block's worth of rows and columns
+            total = (self.gray.shape[0] // self.block + 1) * (self.gray.shape[1] // self.block + 1)
+            result = forensics.median_probability(
+                self.gray,
+                booster,
+                self.block,
+                progress=lambda k: self.progress.emit(k, total) if k % 32 == 0 else None,
+                cancelled=lambda: self.cancelled,
+            )
+            self.result_ready.emit(result)
+        except Exception as e:
+            self.error.emit(f"{type(e).__name__}: {e}")
 
 
 class MedianWidget(ToolWidget):
@@ -53,7 +92,7 @@ class MedianWidget(ToolWidget):
         self.gray = cv.cvtColor(self.image, cv.COLOR_BGR2GRAY)
         self.prob = self.var = None
         self.block = 64
-        self.canceled = False
+        self.worker = None
         self.modelfile = model_path(f"median_b{self.block}.json")
 
         self.process_button.clicked.connect(self.prepare)
@@ -68,53 +107,40 @@ class MedianWidget(ToolWidget):
         self.setLayout(main_layout)
 
     def prepare(self):
-        import xgboost as xgb  # loads only when the tool runs
+        self.worker = MedianWorker(self.gray, self.modelfile, self.block)
+        self.worker.progress.connect(self.show_progress)
+        self.worker.result_ready.connect(self.finished)
+        self.worker.error.connect(self.failed)
+        self.process_button.setText(self.tr("Cancel"))
+        self.process_button.clicked.disconnect(self.prepare)
+        self.process_button.clicked.connect(self.cancel)
+        keep_alive(self.worker)
+        self.worker.start()
 
-        booster = xgb.Booster()
-        try:
-            booster.load_model(self.modelfile)
-        except xgb.core.XGBoostError:
-            QMessageBox.critical(
-                self,
-                self.tr("Error"),
-                self.tr(f'Unable to load model ("{self.modelfile}")!'),
-            )
-            return
-        if booster.num_features() not in forensics.MEDIAN_LAYOUTS:
-            QMessageBox.critical(
-                self, self.tr("Error"), self.tr("Unknown model format!")
-            )
-            return
+    def show_progress(self, done, total):
+        self.process_button.setText(self.tr(f"Cancel ({100 * done // max(total, 1)}%)"))
 
-        padded = pad_image(self.gray, self.block)
-        rows, cols = padded.shape
-        progress = QProgressDialog(
-            self.tr("Detecting median filter..."),
-            self.tr("Cancel"),
-            0,
-            ((rows // self.block) + 1) * ((cols // self.block) + 1),
-            self,
-        )
-        progress.canceled.connect(self.cancel)
-        progress.setWindowModality(Qt.WindowModal)
-        self.canceled = False
-        result = forensics.median_probability(
-            self.gray,
-            booster,
-            self.block,
-            progress=progress.setValue,
-            cancelled=lambda: self.canceled,
-        )
-        if result is None:
+    def _idle(self):
+        self.worker = None
+        self.process_button.setText(self.tr("Process"))
+        self.process_button.clicked.disconnect(self.cancel)
+        self.process_button.clicked.connect(self.prepare)
+
+    def finished(self, result):
+        self._idle()
+        if result is None:  # cancelled
             self.prob = self.var = None
-            progress.close()
             return
         self.prob, self.var = result
-        progress.close()
         self.process()
 
+    def failed(self, message):
+        self._idle()
+        QMessageBox.critical(self, self.tr("Error"), message)
+
     def cancel(self):
-        self.canceled = True
+        if self.worker is not None:
+            self.worker.cancelled = True
 
     def process(self):
         if self.prob is None:

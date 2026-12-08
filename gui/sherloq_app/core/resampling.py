@@ -35,7 +35,7 @@ def probability_map(
     seed: int | None = 0,
 ) -> np.ndarray:
     """Posterior probability that each interior pixel is a linear combination
-    of its (2 * radius + 1)^2 - 1 neighbours; shape (h - 2r, w - 2r).
+    of its (2 * radius + 1)^2 - 1 neighbours; float32, shape (h - 2r, w - 2r).
 
     ``image`` is gray, scaled to [0, 1]. ``sigma`` is the initial residual
     variance and ``d`` the density of the outlier model."""
@@ -44,7 +44,7 @@ def probability_map(
     r = radius
     ih, iw = h - 2 * r, w - 2 * r
     if ih <= 0 or iw <= 0:
-        return np.zeros((max(ih, 0), max(iw, 0)))
+        return np.zeros((max(ih, 0), max(iw, 0)), np.float32)
     rng = np.random.default_rng(seed)
     offsets = _offsets(r)
     m = ih * iw
@@ -74,9 +74,13 @@ def probability_map(
     for (dy, dx), c in zip(offsets, a_used):
         kernel[dy, dx] = c
     pred = cv.filter2D(img, cv.CV_64F, kernel, borderType=cv.BORDER_REFLECT_101)
-    res = img[r : r + ih, r : r + iw] - pred[r : r + ih, r : r + iw]
-    g = np.exp(-(res * res) / max(s_used, 1e-12))
-    return g / (g + d)
+    # in place: a 48 MP photo makes 384 MB per float64 temporary
+    g = np.subtract(img[r : r + ih, r : r + iw], pred[r : r + ih, r : r + iw])
+    del pred
+    np.square(g, out=g)
+    g *= -1 / max(s_used, 1e-12)
+    np.exp(g, out=g)
+    return (g / (g + d)).astype(np.float32)
 
 
 def _radius(shape: tuple[int, int]) -> np.ndarray:

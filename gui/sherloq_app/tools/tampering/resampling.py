@@ -527,11 +527,11 @@ class ResamplingWidget(ToolWidget):
             hanning_window = np.hanning(square_prob_map.shape[0])[:, None] * np.hanning(
                 square_prob_map.shape[1]
             )
-            windowed_prob_map = square_prob_map * hanning_window
+            windowed_prob_map = square_prob_map.astype(np.float32) * hanning_window.astype(np.float32)
         elif self.rotationally_invariant_window_check.isChecked():
             # apply rot. invariant window
             W = self.make_rotational_invariant_window(square_prob_map.shape)
-            windowed_prob_map = square_prob_map * W
+            windowed_prob_map = square_prob_map.astype(np.float32) * W.astype(np.float32)
         else:
             # if none is checked, return
             return
@@ -542,9 +542,10 @@ class ResamplingWidget(ToolWidget):
             upsampled = windowed_prob_map
 
         # fourier transform
-        # single precision on all cores: the upsampled map of a 12 MP photo is 36 MP
-        dft = scipy.fft.fft2(np.asarray(upsampled, np.float32), workers=-1)
-        fourier = np.fft.fftshift(dft)
+        # single precision on all cores, one spectrum alive at a time: the
+        # upsampled map of a 48 MP photo is 144 M bins (1.2 GB as complex64)
+        fourier = np.fft.fftshift(scipy.fft.fft2(np.asarray(upsampled, np.float32), workers=-1))
+        del upsampled
 
         # take center?
         if self.center_four_check.isChecked():
@@ -567,28 +568,31 @@ class ResamplingWidget(ToolWidget):
             if radius == 0:
                 radius = 1  # radius should at least be = 1
 
-            Y, X = np.ogrid[:rows, :cols]
-            # zero the disc around the centre (squared distances: no square root over every bin)
-            mask = (X - center[0]) ** 2 + (Y - center[1]) ** 2 <= radius**2
-            filtered_spectrum = fourier_center.copy()
-            filtered_spectrum[mask] = 0
+            # zero the disc around the centre, in place (the spectrum is not reused)
+            y0, y1 = max(center[1] - radius, 0), min(center[1] + radius + 1, rows)
+            x0, x1 = max(center[0] - radius, 0), min(center[0] + radius + 1, cols)
+            Y, X = np.ogrid[y0:y1, x0:x1]
+            filtered_spectrum = fourier_center
+            filtered_spectrum[y0:y1, x0:x1][(X - center[0]) ** 2 + (Y - center[1]) ** 2 <= radius**2] = 0
 
         elif self.complex_highpass_check.isChecked():
-            H = self.make_high_pass_filter(fourier_center.shape)
-            filtered_spectrum = fourier_center * H
+            filtered_spectrum = fourier_center
+            filtered_spectrum *= self.make_high_pass_filter(fourier_center.shape).astype(np.float32)
         else:
             return
 
         # scale and gamma correct
-        magnitude_spectrum = np.abs(filtered_spectrum).astype(np.float32)
+        magnitude_spectrum = np.abs(filtered_spectrum).astype(np.float32, copy=False)
+        del fourier, fourier_center, filtered_spectrum
         low, high = float(magnitude_spectrum.min()), float(magnitude_spectrum.max())
-        scaled_spectrum = (magnitude_spectrum - low) / (high - low)
-
-        gamma_corrected_spectrum = cv2.pow(scaled_spectrum, self.gamma_spin.value())
+        magnitude_spectrum -= low
+        magnitude_spectrum /= high - low
+        gamma_corrected_spectrum = cv2.pow(magnitude_spectrum, self.gamma_spin.value())
 
         # rescale if checked
         if self.rescale_check.isChecked():
-            rescaled_spectrum = gamma_corrected_spectrum * magnitude_spectrum.max()
+            gamma_corrected_spectrum *= high
+            rescaled_spectrum = gamma_corrected_spectrum
         else:
             rescaled_spectrum = gamma_corrected_spectrum
 
