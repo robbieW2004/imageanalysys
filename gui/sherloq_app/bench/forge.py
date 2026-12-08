@@ -99,38 +99,70 @@ def copy_move(img, rng, donor=None, tries: int = 50):
     raise RuntimeError("could not place a non overlapping copy")
 
 
-def resample(img, rng, donor=None):
-    """Region rescaled in place (zoom about the region centre)."""
-    mask = random_region(img.shape[:2], rng)
+# Edits applied inside a given mask. The dataset operations below draw a random
+# region and call these; the blind spot map plants them on a grid.
+
+
+def edit_resample(img, mask, rng):
     ys, xs = np.nonzero(mask)
     cy, cx = float(ys.mean()), float(xs.mean())
     factor = float(rng.choice([rng.uniform(0.7, 0.87), rng.uniform(1.15, 1.5)]))
     m = cv.getRotationMatrix2D((cx, cy), 0.0, factor)
     warped = cv.warpAffine(img, m, (img.shape[1], img.shape[0]), flags=cv.INTER_LINEAR, borderMode=cv.BORDER_REFLECT)
-    return _paste(img, warped, mask), mask, {"factor": round(factor, 3)}
+    return _paste(img, warped, mask), {"factor": round(factor, 3)}
 
 
-def median(img, rng, donor=None):
-    """Region median filtered."""
-    mask = random_region(img.shape[:2], rng)
+def edit_median(img, mask, rng):
     k = int(rng.choice([3, 5]))
-    return _paste(img, cv.medianBlur(img, k), mask), mask, {"kernel": k}
+    return _paste(img, cv.medianBlur(img, k), mask), {"kernel": k}
 
 
-def contrast(img, rng, donor=None):
-    """Region gamma corrected."""
-    mask = random_region(img.shape[:2], rng)
+def edit_contrast(img, mask, rng):
     gamma = float(rng.choice([rng.uniform(0.6, 0.8), rng.uniform(1.25, 1.6)]))
     lut = np.clip(((np.arange(256) / 255.0) ** gamma) * 255 + 0.5, 0, 255).astype(np.uint8)
-    return _paste(img, cv.LUT(img, lut), mask), mask, {"gamma": round(gamma, 3)}
+    return _paste(img, cv.LUT(img, lut), mask), {"gamma": round(gamma, 3)}
 
 
-def noise(img, rng, donor=None):
-    """Gaussian noise added to a region."""
-    mask = random_region(img.shape[:2], rng)
+def edit_noise(img, mask, rng):
     sigma = float(rng.uniform(3, 8))
     noisy = np.clip(img.astype(np.float32) + rng.normal(0, sigma, img.shape), 0, 255).astype(np.uint8)
-    return _paste(img, noisy, mask), mask, {"sigma": round(sigma, 2)}
+    return _paste(img, noisy, mask), {"sigma": round(sigma, 2)}
+
+
+def edit_recompress(img, mask, rng):
+    """Region replaced by a JPEG compressed copy of itself (different history)."""
+    q = int(rng.choice([50, 60, 70, 80]))
+    return _paste(img, jpeg(img, q), mask), {"q": q}
+
+
+EDITS: dict[str, Callable] = {
+    "resample": edit_resample,
+    "median": edit_median,
+    "contrast": edit_contrast,
+    "noise": edit_noise,
+    "recompress": edit_recompress,
+}
+
+
+def _random_edit(kind):
+    def op(img, rng, donor=None):
+        mask = random_region(img.shape[:2], rng)
+        out, params = EDITS[kind](img, mask, rng)
+        return out, mask, params
+
+    op.__name__ = kind
+    op.__doc__ = EDITS[kind].__doc__
+    return op
+
+
+resample = _random_edit("resample")
+resample.__doc__ = "Region rescaled in place (zoom about the region centre)."
+median = _random_edit("median")
+median.__doc__ = "Region median filtered."
+contrast = _random_edit("contrast")
+contrast.__doc__ = "Region gamma corrected."
+noise = _random_edit("noise")
+noise.__doc__ = "Gaussian noise added to a region."
 
 
 def double_jpeg(img, rng, donor=None):

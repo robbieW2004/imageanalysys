@@ -101,6 +101,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 
 ### Evidence
 - __Region Test__: outline the area you suspect; every selected tool runs once and the region's mean score is ranked against the same shape placed everywhere else in the image, giving one p value per tool and a combined (Bonferroni) verdict
+- __Blind Spots__: plants small synthetic edits of a chosen kind across the image, reruns the tools and colours every cell green where the edit would have stood out and red where the tools are blind, so a clean map can be read as evidence only where it is green
 
 
 # Screenshots
