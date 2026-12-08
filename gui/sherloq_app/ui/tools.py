@@ -280,6 +280,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Stereogram Decoder"),
                 self.tr("Shadows & Perspective"),
                 self.tr("CFA Traces"),
+                self.tr("Chromatic Aberration"),
             ]
         )
         tool_infos.append(
@@ -294,9 +295,10 @@ class ToolTree(QTreeWidget):
                     "Check that cast shadows share one light source and parallel edges one vanishing point"
                 ),
                 self.tr("Find regions without the camera's demosaicing (Bayer interpolation) pattern"),
+                self.tr("Check that the colour fringes of every region agree with one lens"),
             ]
         )
-        tool_progress.extend([2, 3, 3, 3, 3, 3])
+        tool_progress.extend([2, 3, 3, 3, 3, 3, 3])
 
         # [10]
         group_names.append(self.tr("[Evidence]"))
