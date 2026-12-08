@@ -197,6 +197,84 @@ def median_features(image: np.ndarray, windows: int, levels: int) -> np.ndarray:
 
 
 MEDIAN_LAYOUTS = {8: (1, 1), 24: (1, 3), 96: (4, 3), 128: (4, 4)}  # columns: (windows, levels)
+MEDIAN_CHUNK = 64  # blocks per batch: fits the CPU caches (fastest of 32 to 512)
+
+
+def _per_block(blocks: np.ndarray, radius: int, mode: str, op) -> np.ndarray:
+    """``op`` applied to every (h, w) block of ``blocks`` (n, h, w) as if
+    each were a separate image: the blocks get their own border (``mode`` as
+    np.pad names it: "edge" is OpenCV's BORDER_REPLICATE, "reflect" its
+    BORDER_REFLECT_101), are stacked into one tall image and filtered in one
+    call, and the borders are cut off again. A filter reaching ``radius``
+    pixels never sees a neighbouring block, so the result is the same."""
+    n, h, w = blocks.shape
+    r = radius
+    padded = np.pad(blocks, ((0, 0), (r, r), (r, r)), mode=mode)
+    out = op(padded.reshape(n * (h + 2 * r), w + 2 * r))
+    return out.reshape(n, h + 2 * r, w + 2 * r)[:, r : r + h, r : r + w]
+
+
+def _ssim_blocks(a: np.ndarray, b: np.ndarray, maximum: float = 255) -> np.ndarray:
+    """:func:`ssim` of every block pair of ``a`` and ``b`` (n, h, w) float64."""
+    c1 = (0.01 * maximum) ** 2
+    c2 = (0.03 * maximum) ** 2
+    n, h, w = a.shape
+    r = 5  # the 11 x 11 Gaussian
+    # pad once: the squares and products of padded blocks are the padded
+    # squares and products (reflection only copies values)
+    pa = np.pad(a, ((0, 0), (r, r), (r, r)), mode="reflect")
+    pb = np.pad(b, ((0, 0), (r, r), (r, r)), mode="reflect")
+    tall = (n * (h + 2 * r), w + 2 * r)
+
+    def blur(x):
+        out = cv.GaussianBlur(x.reshape(tall), (11, 11), 1.5)
+        return out.reshape(pa.shape)[:, r : r + h, r : r + w]
+
+    mu_a, mu_b = blur(pa), blur(pb)
+    mu_a2, mu_b2, mu_ab = mu_a * mu_a, mu_b * mu_b, mu_a * mu_b
+    s_a2 = blur(pa * pa) - mu_a2
+    s_b2 = blur(pb * pb) - mu_b2
+    s_ab = blur(pa * pb) - mu_ab
+    s_map = (2 * mu_ab + c1) * (2 * s_ab + c2) / ((mu_a2 + mu_b2 + c1) * (s_a2 + s_b2 + c2))
+    return s_map.mean(axis=(1, 2))
+
+
+def _metrics_blocks(pristine: np.ndarray, distorted: np.ndarray) -> np.ndarray:
+    """:func:`get_metrics` of every block pair, shape (n, 8)."""
+    x0 = pristine.astype(np.float64)
+    y0 = distorted.astype(np.float64)
+    axes = (1, 2)
+    x2 = np.sum(x0 * x0, axis=axes)
+    y2 = np.sum(y0 * y0, axis=axes)
+    xs = np.sum(x0, axis=axes)
+    e = x0 - y0
+    m = np.empty((len(x0), 8))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        m[:, 0] = np.mean(e * e, axis=axes)
+        m[:, 1] = np.where(m[:, 0] > 0, 20 * np.log10(255 / np.sqrt(m[:, 0])), -1)
+        m[:, 2] = np.where(x2 > 0, np.sum(x0 * y0, axis=axes) / x2, -1)
+        m[:, 3] = np.mean(e, axis=axes)
+        m[:, 4] = np.where(y2 > 0, x2 / y2, -1)
+        m[:, 5] = np.max(e, axis=axes)
+        m[:, 6] = np.where(xs > 0, np.sum(np.abs(e), axis=axes) / xs, -1)
+    m[:, 7] = _ssim_blocks(x0, y0)
+    return m
+
+
+def median_features_blocks(blocks: np.ndarray, windows: int, levels: int) -> np.ndarray:
+    """:func:`median_features` of every block of ``blocks`` (n, h, w) uint8,
+    in batches (a few hundred OpenCV calls instead of a few hundred thousand)."""
+    out = np.empty((len(blocks), windows * levels * 8))
+    index = 0
+    for w in range(windows):
+        k = 2 * (w + 1) + 1
+        previous = blocks
+        for _ in range(levels):
+            filtered = _per_block(previous, k // 2, "edge", lambda m: cv.medianBlur(m, k))
+            out[:, index : index + 8] = _metrics_blocks(previous, filtered)
+            index += 8
+            previous = filtered
+    return out
 
 
 def median_probability(
@@ -222,19 +300,30 @@ def median_probability(
     rows, cols = padded.shape
     prob = np.zeros(((rows // block) + 1, (cols // block) + 1))
     var = np.zeros_like(prob)
-    feats, coords = [], []
-    for k, (i, j) in enumerate((i, j) for i in range(0, rows, block) for j in range(0, cols, block)):
-        roi = padded[i : i + block, j : j + block]
-        feats.append(median_features(roi, windows, levels))
-        coords.append((i // block, j // block))
-        var[i // block, j // block] = np.var(roi)
-        if progress:
-            progress(k)
+    by, bx = rows // block, cols // block
+    blocks = padded[: by * block, : bx * block].reshape(by, block, bx, block).swapaxes(1, 2).reshape(-1, block, block)
+    var[:by, :bx] = blocks.var(axis=(1, 2)).reshape(by, bx)
+    feats = np.empty((len(blocks), columns))
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(start):
         if cancelled and cancelled():
-            return None
-    pred = booster.predict(xgb.DMatrix(np.array(feats).reshape(len(feats), columns)))
-    for (ib, jb), y in zip(coords, pred):
-        prob[ib, jb] = y
+            return 0
+        chunk = np.ascontiguousarray(blocks[start : start + MEDIAN_CHUNK])
+        feats[start : start + len(chunk)] = median_features_blocks(chunk, windows, levels)
+        return len(chunk)
+
+    # chunks on all cores: NumPy and OpenCV release the GIL on these arrays
+    done = 0
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+        for count in pool.map(one, range(0, len(blocks), MEDIAN_CHUNK)):
+            done += count
+            if progress:
+                progress(done)
+    if cancelled and cancelled():
+        return None
+    pred = booster.predict(xgb.DMatrix(feats))
+    prob[:by, :bx] = pred.reshape(by, bx)
     return prob, var
 
 
