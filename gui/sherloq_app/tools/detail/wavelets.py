@@ -5,6 +5,7 @@ import numpy as np
 import pywt
 from PySide6.QtWidgets import QSpinBox, QComboBox, QHBoxLayout, QVBoxLayout, QLabel
 
+from gui.sherloq_app.core import dwt
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.ui.viewer import ImageViewer
 
@@ -109,7 +110,7 @@ class WaveletWidget(ToolWidget):
 
     def compute_dwt(self):
         wavelet = self.wavelet_combo.currentText()
-        self.coeffs = pywt.wavedec2(self.image[:, :, 0], wavelet)
+        self.coeffs = dwt.wavedec2(self.image[:, :, 0], wavelet)
         self.compute_idwt()
 
     def compute_idwt(self):
@@ -130,6 +131,6 @@ class WaveletWidget(ToolWidget):
             coeffs = self.coeffs
         wavelet = self.wavelet_combo.currentText()
         image = cv.cvtColor(
-            pywt.waverec2(coeffs, wavelet).astype(np.uint8), cv.COLOR_GRAY2BGR
+            dwt.waverec2(coeffs, wavelet).astype(np.uint8), cv.COLOR_GRAY2BGR
         )
         self.viewer.update_processed(image)

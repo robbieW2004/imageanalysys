@@ -14,8 +14,7 @@ import os
 
 import cv2 as cv
 import numpy as np
-import pywt
-
+from gui.sherloq_app.core import dwt
 from gui.sherloq_app.core.jpeg import compress_jpg
 
 Progress = Callable[[int], None]
@@ -47,7 +46,7 @@ def wavelet_noise_map(gray: np.ndarray, blocksize: int = 8) -> np.ndarray:
     non overlapping blocks of the first level db8 diagonal coefficients.
     Returns the block grid (half resolution divided by ``blocksize``).
     """
-    _, (_, _, cd) = pywt.dwt2(np.double(gray), "db8")
+    cd = dwt.diagonal(np.double(gray), "db8")  # cD of pywt.dwt2, on all cores
     rows, cols = cd.shape[0] // blocksize, cd.shape[1] // blocksize
     cd = cd[: rows * blocksize, : cols * blocksize]
     blocks = np.abs(cd).reshape(rows, blocksize, cols, blocksize).transpose(0, 2, 1, 3)

@@ -28,6 +28,7 @@ gui/
       hotpixels.py          Dead and hot pixel detection, repair and camera matching
       resampling.py         Popescu and Farid resampling probability maps (vectorized EM)
       c2pa.py               C2PA Content Credentials in JPEG, PNG, WebP, TIFF: JUMBF, CBOR, data hash, COSE signature
+      dwt.py                2D wavelet transforms on all cores (same results as PyWavelets)
       metadata.py           EXIF preview extraction and comparison
       claims.py             Claims versus evidence report
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)

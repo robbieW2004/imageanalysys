@@ -33,6 +33,8 @@ from pathlib import Path
 
 import numpy as np
 import pywt
+
+from gui.sherloq_app.core import dwt
 from scipy.ndimage import uniform_filter
 
 METHOD_ID = "lukas-pce-v1"
@@ -114,11 +116,11 @@ def noise_residual(gray: np.ndarray, sigma0: float = _SIGMA0) -> np.ndarray:
     if ph or pw:
         img = np.pad(img, ((0, ph), (0, pw)), mode="symmetric")
     level = max(1, min(_LEVELS, pywt.dwtn_max_level(img.shape, _WAVELET)))
-    coeffs = pywt.wavedec2(img, _WAVELET, mode="periodization", level=level)
+    coeffs = dwt.wavedec2(img, _WAVELET, mode="periodization", level=level)
     out = [np.zeros_like(coeffs[0])]
     for detail in coeffs[1:]:
         out.append(tuple(_wiener_coeffs(d, sigma0) for d in detail))
-    residual = pywt.waverec2(out, _WAVELET, mode="periodization")[:h, :w]
+    residual = dwt.waverec2(out, _WAVELET, mode="periodization")[:h, :w]
     return zero_mean(residual).astype(np.float32)
 
 
