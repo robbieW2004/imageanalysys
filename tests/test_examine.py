@@ -29,7 +29,8 @@ def test_png_and_unreadable(tmp_path, capsys):
     png = str(tmp_path / "a.png")
     cv.imwrite(png, _photo(1))
     bad = str(tmp_path / "b.jpg")
-    open(bad, "wb").write(b"not an image")
+    with open(bad, "wb") as f:
+        f.write(b"not an image")
     code = examine.main([png, bad, "--json"])
     data = json.loads(capsys.readouterr().out)
     assert data[0]["size"]["width"] == 320 and "double_compression" not in data[0]
@@ -42,5 +43,6 @@ def test_html_report(tmp_path):
     cv.imwrite(p, _photo(2), [cv.IMWRITE_JPEG_QUALITY, 85])
     out = str(tmp_path / "report.html")
     examine.main([p, "--html", out])
-    page = open(out, encoding="utf-8").read()
+    with open(out, encoding="utf-8") as f:
+        page = f.read()
     assert "once.jpg" in page and "<table" in page

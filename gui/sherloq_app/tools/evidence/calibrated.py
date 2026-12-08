@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
 
 from gui.sherloq_app.bench.detectors import DETECTORS
 from gui.sherloq_app.core import calibration as cal
-from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
 
 DEFAULT_TOOLS = {"ela", "wavelet_noise", "minmax", "jpeg_ghost", "noiseprint"}
 
@@ -164,6 +164,7 @@ class CalibratedWidget(ToolWidget):
         self.summary.setText("Scoring reference photos (cached for next time)...")
         self.warnings.clear()
         self.worker = CalibrationWorker(self.image, self.filename, self.folder, names)
+        keep_alive(self.worker)
         self.worker.progress.connect(self._on_progress)
         self.worker.result_ready.connect(self.show_results)
         self.worker.error.connect(self._on_error)

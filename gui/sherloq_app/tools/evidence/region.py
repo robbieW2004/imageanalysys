@@ -34,7 +34,7 @@ from PySide6.QtWidgets import (
 from gui.sherloq_app.bench.detectors import DETECTORS
 from gui.sherloq_app.core import region_test as rt
 from gui.sherloq_app.tools.various.geometry import AnnotationView, _pen
-from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
 
 REGION_COLOR = QColor(255, 60, 60)
 REGION_FILL = QColor(255, 60, 60, 50)
@@ -277,6 +277,7 @@ class RegionTestWidget(ToolWidget):
         self.run_button.setEnabled(False)
         self.summary.setText("Running...")
         self.worker = RegionWorker(self.image, self.mask, names)
+        keep_alive(self.worker)
         self.worker.progress.connect(lambda n: self.summary.setText(f"Running {DETECTORS[n].tool}..."))
         self.worker.result_ready.connect(self.show_results)
         self.worker.error.connect(self._on_error)

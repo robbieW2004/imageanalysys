@@ -429,8 +429,11 @@ class ComparisonWidget(ToolWidget):
         sizes = [256, 256, 256]
         ranges = [0, 256] * 3
         channels = [0, 1, 2]
-        hist1 = cv.calcHist([self.evidence], channels, None, sizes, ranges)
-        hist2 = cv.calcHist([self.reference], channels, None, sizes, ranges)
+        # compareHist sums bin by bin, so a flat column gives the same answer as the
+        # 3-D histogram; OpenCV 5 refuses 3-D arrays here (it reads the last axis as
+        # channels) and OpenCV 4 lost precision in the 3-D correlation.
+        hist1 = cv.calcHist([self.evidence], channels, None, sizes, ranges).reshape(-1, 1)
+        hist2 = cv.calcHist([self.reference], channels, None, sizes, ranges).reshape(-1, 1)
         correlation = cv.compareHist(hist1, hist2, cv.HISTCMP_CORREL)
         progress.setValue(16)
         if self.stopped:

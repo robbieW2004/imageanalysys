@@ -5,6 +5,31 @@ from gui.sherloq_app.core.utility import modify_font
 from gui.sherloq_app.ui.icons import themed_icon
 
 
+_RUNNING: set = set()
+
+
+def keep_alive(thread):
+    """Hold a reference to a running QThread until it finishes.
+
+    A tool window can be closed while its worker still runs; if the last
+    Python reference goes with the window, Qt destroys a running thread and
+    aborts the whole program."""
+    _RUNNING.add(thread)
+    thread.finished.connect(lambda t=thread: _RUNNING.discard(t))
+    return thread
+
+
+def wait_for_workers(timeout_ms: int = 20000) -> bool:
+    """Ask running workers to stop and wait for them; False if some are still running."""
+    for t in list(_RUNNING):
+        t.requestInterruption()
+    ok = True
+    for t in list(_RUNNING):
+        if t.isRunning() and not t.wait(timeout_ms):
+            ok = False
+    return ok
+
+
 class ToolWidget(QWidget):
     info_message = Signal(str)
 
@@ -281,6 +306,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Processing History"),
                 self.tr("Encoder Signature"),
                 self.tr("Claims vs Evidence"),
+                self.tr("Content Credentials"),
             ]
         )
         tool_infos.append(
@@ -291,9 +317,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Reconstruct compression, cropping and resizing steps as a timeline"),
                 self.tr("Identify the software that wrote the JPEG last from its encoder choices"),
                 self.tr("Line up what the metadata claims against what the file shows"),
+                self.tr("Read the C2PA manifest and check the file still matches what was signed"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 3, 3, 3])
+        tool_progress.extend([3, 3, 3, 3, 3, 3, 3])
 
         count = 0
         for i, group in enumerate(group_names):

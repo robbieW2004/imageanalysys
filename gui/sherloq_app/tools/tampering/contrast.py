@@ -122,10 +122,12 @@ class ContrastWidget(ToolWidget):
         for i in range(0, rows, block):
             for j in range(0, cols, block):
                 hist = compute_hist(gray[i : i + block, j : j + block]) * window
-                hist = cv.normalize(hist, None, 0, 1, cv.NORM_MINMAX)
+                # column vector: OpenCV 5 keeps 1-D arrays 1-D, OpenCV 4 made them columns
+                hist = cv.normalize(hist.reshape(-1, 1), None, 0, 1, cv.NORM_MINMAX)
                 dft = np.fft.fftshift(cv.dft(hist, flags=cv.DFT_COMPLEX_OUTPUT))
                 mag = cv.magnitude(dft[:, :, 0], dft[:, :, 1])
                 mag = cv.normalize(mag, None, 0, 1, cv.NORM_MINMAX).flatten()
+                hist = hist.ravel()  # scalars below: NumPy 2.5 no longer turns 1-element arrays into floats
 
                 diff = 0
                 for k in range(2, 254):

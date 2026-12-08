@@ -32,7 +32,7 @@ from PIL import Image
 from gui.sherloq_app.core import prnu
 from gui.sherloq_app.core import prnu_cluster
 from gui.sherloq_app.core.utility import norm_mat
-from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
 from gui.sherloq_app.ui.viewer import ImageViewer
 
 
@@ -371,6 +371,7 @@ class ClusterPage(QWidget):
         self.table.setRowCount(0)
         self.status.setText(f"Processing {n} images, {n * (n - 1) // 2} pairs ...")
         self.worker = ClusterWorker(self.paths, self.threshold.value(), self.crop.value())
+        keep_alive(self.worker)
         self.worker.progress.connect(self._on_progress)
         self.worker.result_ready.connect(self._on_result)
         self.worker.error.connect(self._on_error)
@@ -639,6 +640,7 @@ class PrnuWidget(ToolWidget):
         self.localize_button.setEnabled(False)
         self.status_label.setText(f"Computing tampering map for {cam} ...")
         self.loc_worker = LocalizeWorker(self.image, self.hdf5_path, cam)
+        keep_alive(self.loc_worker)
         self.loc_worker.result_ready.connect(lambda r: self._on_localized(cam, r))
         self.loc_worker.error.connect(self._on_localize_error)
         self.loc_worker.start()
@@ -707,6 +709,7 @@ class PrnuWidget(ToolWidget):
 
         self._h5_existed = os.path.exists(self.hdf5_path)
         self.worker = PrnuWorker(self.image, self.hdf5_path, self.dataset_dir)
+        keep_alive(self.worker)
         self.worker.progress.connect(self._on_progress)
         self.worker.result_ready.connect(self._on_finished)
         self.worker.error.connect(self._on_error)

@@ -62,7 +62,12 @@ class SplicingWidget(ToolWidget):
 
             qf = estimate_qf(self.image, self.filename)
             self.noise = genNoiseprint(self.image0, qf, model_name="net")
-            vmin, vmax, _, _ = cv.minMaxLoc(self.noise[34:-34, 34:-34])
+            # range without the 34 px border the network leaves unreliable; small
+            # images have no interior (and OpenCV 5 aborts on an empty array)
+            inner = self.noise[34:-34, 34:-34]
+            if inner.size == 0:
+                inner = self.noise
+            vmin, vmax = float(np.min(inner)), float(np.max(inner))
             self.noise_viewer.update_processed(
                 norm_mat(self.noise.clip(vmin, vmax), to_bgr=True)
             )

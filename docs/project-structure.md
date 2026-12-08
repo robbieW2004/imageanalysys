@@ -26,6 +26,7 @@ gui/
       dq.py                 Double quantization: first JPEG quality and a block map
       illuminant.py         Local light colour estimates (grey pixels, gray edge)
       hotpixels.py          Dead and hot pixel detection, repair and camera matching
+      c2pa.py               C2PA Content Credentials: JUMBF, CBOR, data hash, COSE signature
       metadata.py           EXIF preview extraction and comparison
       claims.py             Claims versus evidence report
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)

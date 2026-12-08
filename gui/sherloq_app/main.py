@@ -55,10 +55,11 @@ from gui.sherloq_app.tools.evidence.calibrated import CalibratedWidget
 from gui.sherloq_app.tools.evidence.history import HistoryWidget
 from gui.sherloq_app.tools.evidence.encoder import EncoderWidget
 from gui.sherloq_app.tools.evidence.claims import ClaimsWidget
+from gui.sherloq_app.tools.evidence.credentials import CredentialsWidget
 from gui.sherloq_app.tools.various.stereogram import StereoWidget
 from gui.sherloq_app.tools.various.trufor import TruForWidget
 from gui.sherloq_app.ui.icons import themed_icon
-from gui.sherloq_app.ui.tools import ToolTree
+from gui.sherloq_app.ui.tools import wait_for_workers, ToolTree
 from gui.sherloq_app.core.utility import modify_font, load_image
 
 class MainWindow(QMainWindow):
@@ -282,7 +283,12 @@ class MainWindow(QMainWindow):
         settings.setValue("state", self.saveState())
         settings.setValue("recent_files", self.recent_files)
         settings.endGroup()
+        settings.sync()
         super(MainWindow, self).closeEvent(event)
+        if not wait_for_workers():
+            # a long analysis ignored the stop request: leave without Qt's
+            # abort on destroying a running thread
+            os._exit(0)
 
     def update_recent(self):
         if not self.recent_files:
@@ -464,6 +470,8 @@ class MainWindow(QMainWindow):
                 tool_widget = EncoderWidget(self.filename)
             elif tool == 5:
                 tool_widget = ClaimsWidget(self.filename, self.image)
+            elif tool == 6:
+                tool_widget = CredentialsWidget(self.filename)
             else:
                 return
         else:

@@ -23,7 +23,9 @@ class StereoWidget(ToolWidget):
             ],
             np.float32,
         )
-        _, maximum, _, argmax = cv.minMaxLoc(np.ediff1d(diff))
+        steps = np.ediff1d(diff)  # numpy: OpenCV 4 and 5 disagree on 1-D minMaxLoc coordinates
+        best = int(np.argmax(steps))
+        maximum = float(steps[best])
         if maximum < 2:
             error_label = QLabel(self.tr("Unable to detect stereogram!"))
             modify_font(error_label, bold=True)
@@ -34,7 +36,7 @@ class StereoWidget(ToolWidget):
             self.setLayout(main_layout)
             return
 
-        offset = argmax[1] + start
+        offset = best + start
         a = image[:, offset:]
         b = image[:, :-offset]
         self.pattern = norm_img(cv.absdiff(a, b))

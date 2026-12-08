@@ -224,12 +224,24 @@ def median_probability(
 # Copy-move detection -------------------------------------------------------
 
 
+def feature_detector(name: str):
+    """A keypoint detector by name ("BRISK", "ORB", "AKAZE", "SIFT").
+
+    OpenCV 5 moved BRISK, AKAZE and KAZE from the main module to
+    ``cv.xfeatures2d`` (opencv-contrib); ORB and SIFT stay in the main module."""
+    for owner in (cv, getattr(cv, "xfeatures2d", None)):
+        factory = getattr(owner, f"{name}_create", None) if owner is not None else None
+        if factory is not None:
+            return factory()
+    raise RuntimeError(f"OpenCV has no {name} detector; install opencv-contrib-python-headless")
+
+
 def detect_keypoints(gray: np.ndarray, algorithm: int = 0, response: int = 10, mask=None):
     """Keypoints and descriptors, keeping those with normalized response >= ``response``.
 
     ``algorithm``: 0 BRISK, 1 ORB, 2 AKAZE. Returns (kpts, desc, total).
     """
-    detector = [cv.BRISK_create, cv.ORB_create, cv.AKAZE_create][algorithm]()
+    detector = feature_detector(["BRISK", "ORB", "AKAZE"][algorithm])
     kpts, desc = detector.detectAndCompute(gray, mask)
     total = len(kpts)
     if total == 0 or desc is None:
@@ -243,7 +255,7 @@ def match_keypoints(desc, matching: float) -> list:
     """All descriptor pairs within Hamming distance ``matching`` (self matches removed)."""
     if desc is None or len(desc) == 0:
         return []
-    matcher = cv.BFMatcher_create(cv.NORM_HAMMING, True)
+    matcher = cv.BFMatcher(cv.NORM_HAMMING, crossCheck=True)
     found = matcher.radiusMatch(desc, desc, matching)
     if found is None:
         return []

@@ -94,7 +94,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 
 ### Various
 - __Median Filtering__: detect processing traces left by nonlinear median filtering
-- __Illuminant Map__: the light colour of every cell, from its greyest pixels (Yang, Gao and Li, CVPR 2015) or the gray edge estimate, shown as colour, angle to the whole image, or disagreement with neighbouring cells. A pasted object lit by other light, or recoloured to blend in, tends to disagree with its surroundings; surface colours also move the estimates, so test a suspicious object with Region Test
+- __Illuminant Map__: the light colour of every cell, from its greyest pixels (Yang, Gao and Li, CVPR 2015) or the gray edge estimate, shown as colour, angle to the whole image, or disagreement with neighbouring cells. A pasted object lit by other light, or recoloured to blend in, tends to disagree with its surroundings; surface colours also move the estimates, so test a suspicious object with Region Test. On the benchmark's six test photos (18 forgeries per type) its pixel AUC was 0.75 on splices and 0.60 on recoloured regions, against 0.66 and 0.51 for Noiseprint
 - __Dead/Hot Pixels__: find isolated pixels that disagree with all their neighbours (colour channels and luma), repair them, and compare their positions with another photo or a folder: the number of shared positions is tested against the Poisson count expected by chance, so shared sensor defects link a photo to a camera
 - __Stereogram Decoder__: decode 3D images concealed in crossed-eye autostereograms
 - __Shadows & Perspective__: mark cast shadows and parallel edges, then check that one light source explains every shadow and each set of edges meets at one vanishing point. When the file has a capture time and GPS position, the sun's position at that moment (NOAA solar equations) is compared with the light direction the shadows imply, using the EXIF focal length, vertical edges for the camera tilt and the EXIF compass heading for the azimuth
@@ -105,7 +105,8 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Calibrated Scores__: point it at clean photos from the same camera or app; each tool's score for the questioned photo becomes a conformal p value (the share of clean photos scoring at least as high), with an exact false alarm guarantee when the references are comparable, plus warnings when size or JPEG quality differ
 - __Processing History__: orders the clues into a timeline, oldest first: earlier JPEG compression and its quality, cropping (from a shifted 8x8 block grid), upscaling (from interpolation periodicity), the final save with its quantization tables and chroma subsampling, and the EXIF software; each step carries its evidence and strength, and the report lists what the checks cannot see
 - __Encoder Signature__: parses the JPEG marker structure (quantization tables, standard or optimized Huffman tables, progressive coding, chroma subsampling, restart interval, application segment order, comments, data after the end of image) to tell which kind of software wrote the file last, and ranks a library of reference signatures you build from files of known origin
-- __Claims vs Evidence__: one table lining up what the metadata claims (camera, original file, capture time, place) against the checks that confirm or contradict it: encoder signature, processing history, embedded preview versus main image, stored versus actual dimensions, modification versus capture time, GPS versus camera clock; exports an HTML report
+- __Claims vs Evidence__: one table lining up what the metadata claims (camera, original file, capture time, place) against the checks that confirm or contradict it: encoder signature, processing history, embedded preview versus main image, stored versus actual dimensions, modification versus capture time, GPS versus camera clock, Content Credentials; exports an HTML report
+- __Content Credentials__: reads the C2PA manifest embedded in a JPEG without any C2PA library: signer, software, declared source (camera capture or AI generated), recorded edit actions and ingredients. It recomputes the signed SHA-256 data hash, so a file changed after signing is caught, and checks the COSE signature when the optional `cryptography` package is installed. The signer's certificate is not checked against a trust list
 
 
 # Screenshots
@@ -157,15 +158,17 @@ Clone the current repository into a local folder and change current directory to
 
 ## [2/4] Create virtual environment
 
-Sherloq runs on Python 3.11, 3.12, 3.13 and 3.14 (3.11 is the default). The recommended setup uses [uv](https://docs.astral.sh/uv/) because it provides the same workflow on Linux, macOS and Windows, can install Python when needed, and keeps the project environment in the local `.venv` folder.
+Sherloq runs on Python 3.12, 3.13 and 3.14 (3.13 is the default). The current NumPy, SciPy, PyWavelets and XGBoost releases no longer support 3.11. The recommended setup uses [uv](https://docs.astral.sh/uv/) because it provides the same workflow on Linux, macOS and Windows, can install Python when needed, and keeps the project environment in the local `.venv` folder.
 
 Install `uv` following the [official installation guide](https://docs.astral.sh/uv/getting-started/installation/), then create the environment from the Sherloq root folder:
 
 ```console
-$ uv venv --python 3.11
+$ uv venv --python 3.13
 ```
 
-The repository also includes a `.python-version` file, so future `uv` commands use Python 3.11 by default. Plain `pip` ignores that file and uses whichever Python is active; any version from 3.11 to 3.14 works.
+The repository also includes a `.python-version` file, so future `uv` commands use Python 3.13 by default. Plain `pip` ignores that file and uses whichever Python is active; any version from 3.12 to 3.14 works.
+
+The pinned releases (OpenCV 5.1, PySide6 6.12, PyTorch 2.15, Pillow 13, NumPy 2.5) ship wheels for Windows 10/11 (64 bit), Linux with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 and later) and macOS 15 or newer on Apple silicon. PyTorch no longer publishes wheels for Intel Macs.
 
 ## [3/4] Install dependencies
 

@@ -57,6 +57,18 @@ def examine(path: str) -> dict:
             "explained": round(res.gain, 3),
         }
 
+    with open(path, "rb") as f:
+        is_jpeg = f.read(2) == b"\xff\xd8"
+    if is_jpeg:
+        from gui.sherloq_app.core import c2pa
+
+        try:
+            cred = c2pa.read(path)
+            out["content_credentials"] = c2pa.describe(cred)
+            out["content_credentials_ok"] = None if not cred.present else (cred.hash_ok is not False and cred.signature_ok is not False)
+        except Exception as e:
+            out["content_credentials"] = [f"unreadable manifest store: {e}"]
+
     defects = hotpixels.find(image)
     out["isolated_pixels"] = len(defects)
     return out
@@ -86,6 +98,9 @@ def as_text(r: dict) -> str:
             lines.append(f"\nDouble compression: aligned, first quality about {q} ({100 * dqr['explained']:.0f}% of misfit explained)")
         else:
             lines.append("\nDouble compression: no aligned double compression found")
+    if "content_credentials" in r:
+        lines.append("Content Credentials (C2PA):")
+        lines += ["  " + x for x in r["content_credentials"]]
     lines.append(f"Isolated pixels (possible sensor defects): {r['isolated_pixels']}")
     return "\n".join(lines)
 

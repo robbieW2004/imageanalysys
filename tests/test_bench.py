@@ -56,7 +56,7 @@ def test_generate_is_deterministic_and_complete(tmp_path):
     for it in items:
         assert os.path.exists(tmp_path / "d1" / it.image)
         assert (it.mask is None) == (it.type == "pristine")
-    manifest = json.load(open(tmp_path / "d1" / "manifest.json"))
+    manifest = json.loads((tmp_path / "d1" / "manifest.json").read_text())
     assert len(manifest) == len(items)
 
 

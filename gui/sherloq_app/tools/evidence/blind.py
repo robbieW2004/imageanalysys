@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
 
 from gui.sherloq_app.bench.detectors import DETECTORS
 from gui.sherloq_app.core import detectability as dt
-from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
 from gui.sherloq_app.ui.viewer import DynamicView
 
 EDIT_LABELS = {
@@ -183,6 +183,7 @@ class BlindSpotWidget(ToolWidget):
         self.progress.setValue(0)
         self._done = 0
         self.worker = BlindWorker(self.image, names, self.edit_combo.currentData(), cell)
+        keep_alive(self.worker)
         self.worker.progress.connect(self._on_progress)
         self.worker.result_ready.connect(self.show_results)
         self.worker.error.connect(self._on_error)

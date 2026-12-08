@@ -107,9 +107,8 @@ def create_lut(low, high):
 
 
 def compute_hist(image, normalize=False):
-    hist = np.array(
-        [h[0] for h in cv.calcHist([image], [0], None, [256], [0, 256])], int
-    )
+    # OpenCV 5 returns a flat (256,) array, OpenCV 4 a (256, 1) column
+    hist = np.asarray(cv.calcHist([image], [0], None, [256], [0, 256])).ravel().astype(int)
     return hist / image.size if normalize else hist
 
 

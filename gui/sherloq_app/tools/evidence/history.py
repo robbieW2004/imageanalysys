@@ -13,7 +13,7 @@ from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QPushButton, QTextBrowser, QVBoxLayout
 
 from gui.sherloq_app.core import history as H
-from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
 
 COLORS = {"fact": "#3a7", "strong": "#d33", "moderate": "#e80", "weak": "#999", "unknown": "#999"}
 
@@ -73,6 +73,7 @@ class HistoryWidget(ToolWidget):
         layout.addWidget(self.browser)
         layout.addLayout(row)
         self.worker = HistoryWorker(image, filename)
+        keep_alive(self.worker)
         self.worker.result_ready.connect(self.show_history)
         self.worker.error.connect(lambda m: self.browser.setHtml(f"<p>Error: {html.escape(m)}</p>"))
         self.worker.start()

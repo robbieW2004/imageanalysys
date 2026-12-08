@@ -14,7 +14,7 @@ from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QPushButton, QTextBrowser, QVBoxLayout
 
 from gui.sherloq_app.core import claims as C
-from gui.sherloq_app.ui.tools import ToolWidget
+from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
 
 
 class ClaimsWorker(QThread):
@@ -50,6 +50,7 @@ class ClaimsWidget(ToolWidget):
         layout.addWidget(self.browser)
         layout.addLayout(row)
         self.worker = ClaimsWorker(image, filename)
+        keep_alive(self.worker)
         self.worker.result_ready.connect(self.show_report)
         self.worker.error.connect(lambda m: self.browser.setHtml(f"<p>Error: {html.escape(m)}</p>"))
         self.worker.start()
