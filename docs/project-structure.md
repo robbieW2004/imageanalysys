@@ -22,6 +22,8 @@ gui/
       history.py            Processing history: grids, qualities, resampling, metadata
       jpeg.py               JPEG tables and quality estimation
       encoder.py            JPEG marker parser and encoder signature library
+      metadata.py           EXIF preview extraction and comparison
+      claims.py             Claims versus evidence report
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
     tools/                  Feature widgets grouped by toolbox category

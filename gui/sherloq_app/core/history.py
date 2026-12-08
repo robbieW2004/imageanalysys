@@ -218,7 +218,10 @@ def file_facts(path: str) -> dict:
             for tag, key in {0x9003: "datetime_original", 0x9004: "datetime_digitized"}.items():
                 if tag in sub and str(sub[tag]).strip():
                     facts[key] = str(sub[tag]).strip("\x00 ")
-            facts["has_thumbnail"] = bool(exif.get_ifd(0x0001)) if hasattr(exif, "get_ifd") else False
+        with open(path, "rb") as f:
+            from gui.sherloq_app.core.metadata import exif_thumbnail
+
+            facts["has_thumbnail"] = exif_thumbnail(f.read()) is not None
     except Exception as e:  # noqa: BLE001
         facts["error"] = str(e)
     return facts

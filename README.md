@@ -105,6 +105,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Calibrated Scores__: point it at clean photos from the same camera or app; each tool's score for the questioned photo becomes a conformal p value (the share of clean photos scoring at least as high), with an exact false alarm guarantee when the references are comparable, plus warnings when size or JPEG quality differ
 - __Processing History__: orders the clues into a timeline, oldest first: earlier JPEG compression and its quality, cropping (from a shifted 8x8 block grid), upscaling (from interpolation periodicity), the final save with its quantization tables and chroma subsampling, and the EXIF software; each step carries its evidence and strength, and the report lists what the checks cannot see
 - __Encoder Signature__: parses the JPEG marker structure (quantization tables, standard or optimized Huffman tables, progressive coding, chroma subsampling, restart interval, application segment order, comments, data after the end of image) to tell which kind of software wrote the file last, and ranks a library of reference signatures you build from files of known origin
+- __Claims vs Evidence__: one table lining up what the metadata claims (camera, original file, capture time, place) against the checks that confirm or contradict it: encoder signature, processing history, embedded preview versus main image, stored versus actual dimensions, modification versus capture time, GPS versus camera clock; exports an HTML report
 
 
 # Screenshots
