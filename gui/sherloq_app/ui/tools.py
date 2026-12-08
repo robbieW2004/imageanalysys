@@ -282,6 +282,7 @@ class ToolTree(QTreeWidget):
                 self.tr("CFA Traces"),
                 self.tr("Chromatic Aberration"),
                 self.tr("Spectral Fingerprint"),
+                self.tr("JPEG Dimples"),
             ]
         )
         tool_infos.append(
@@ -298,9 +299,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Find regions without the camera's demosaicing (Bayer interpolation) pattern"),
                 self.tr("Check that the colour fringes of every region agree with one lens"),
                 self.tr("Find periodic noise patterns left by image generators and upscaling"),
+                self.tr("Find regions without the corner pixel that camera JPEG encoders leave in every block"),
             ]
         )
-        tool_progress.extend([2, 3, 3, 3, 3, 3, 3, 3])
+        tool_progress.extend([2, 3, 3, 3, 3, 3, 3, 3, 3])
 
         # [10]
         group_names.append(self.tr("[Evidence]"))
