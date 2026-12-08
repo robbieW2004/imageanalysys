@@ -60,7 +60,12 @@ class MagnifierWidget(ToolWidget):
         y2 = rect.bottom()
         x1 = rect.left()
         x2 = rect.right()
+        h, w = self.image.shape[:2]
+        y1, y2 = max(0, min(y1, h)), max(0, min(y2, h))
+        x1, x2 = max(0, min(x1, w)), max(0, min(x2, w))
         roi = self.image[y1:y2, x1:x2]
+        if roi.size == 0:  # the view rectangle lies outside a small image
+            return
         if self.equalize_radio.isChecked():
             self.centile_spin.setEnabled(False)
             self.channel_check.setEnabled(False)

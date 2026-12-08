@@ -206,7 +206,40 @@ def assess(image: np.ndarray, path: str) -> Report:
     elif not original:
         rep.add(tclaim, "Metadata", INFO, "No capture time stored.")
 
-    # 3. place and device ------------------------------------------------------------------
+    # 3. content credentials ---------------------------------------------------------------
+    if is_jpeg:
+        from gui.sherloq_app.core import c2pa
+
+        try:
+            cred = c2pa.from_bytes(data)
+        except Exception as e:  # damaged store: say so rather than fail the report
+            cred = None
+            rep.add("Content Credentials", "C2PA manifest", UNVERIFIED, f"A manifest store could not be parsed: {e}")
+        if cred is not None and cred.present and cred.active is not None:
+            m = cred.active
+            st = cred.source_type
+            cclaim = "Content Credentials" + (f": {c2pa.AI_SOURCE_TYPES.get(st, st)}" if st else "")
+            who = m.signer or "an unnamed signer"
+            rep.add(cclaim, "C2PA manifest", INFO,
+                    f"Signed by {who} with {m.generator or 'unknown software'}; "
+                    f"{len(m.actions)} recorded action(s): " + (", ".join(a.action for a in m.actions) or "none") + ".")
+            if st in ("trainedAlgorithmicMedia", "compositeWithTrainedAlgorithmicMedia", "algorithmicMedia"):
+                rep.add(cclaim, "Declared source", INCONSISTENT if camera else INFO,
+                        "The credentials declare generated content"
+                        + (f", while the EXIF names a camera ({camera})." if camera else "."))
+            if cred.hash_ok is True:
+                rep.add(cclaim, "Data hash", CONSISTENT, "The file bytes still match the signed hash.")
+            elif cred.hash_ok is False:
+                rep.add(cclaim, "Data hash", INCONSISTENT, cred.hash_detail[0].upper() + cred.hash_detail[1:] + ".")
+            if cred.signature_ok is True:
+                rep.add(cclaim, "Signature", CONSISTENT,
+                        "Valid for the embedded certificate. Whether the signer is trusted is not checked.")
+            elif cred.signature_ok is False:
+                rep.add(cclaim, "Signature", INCONSISTENT, cred.signature_detail[0].upper() + cred.signature_detail[1:] + ".")
+            else:
+                rep.add(cclaim, "Signature", UNVERIFIED, cred.signature_detail[0].upper() + cred.signature_detail[1:] + ".")
+
+    # 4. place and device ------------------------------------------------------------------
     if capture.has_place:
         rep.add(f"Taken at {capture.lat:.5f}, {capture.lon:.5f}", "GPS", INFO,
                 "Position from the metadata; the sun check in Shadows & Perspective tests it together with the time.")
