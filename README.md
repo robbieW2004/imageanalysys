@@ -97,7 +97,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Illuminant Map__: estimate scene local light direction on estimated 3D surfaces
 - __Dead/Hot Pixels__: detect and fix dead/hot pixels caused by sensor imperfections
 - __Stereogram Decoder__: decode 3D images concealed in crossed-eye autostereograms
-- __Shadows & Perspective__: mark cast shadows and parallel edges, then check that one light source explains every shadow and each set of edges meets at one vanishing point
+- __Shadows & Perspective__: mark cast shadows and parallel edges, then check that one light source explains every shadow and each set of edges meets at one vanishing point. When the file has a capture time and GPS position, the sun's position at that moment (NOAA solar equations) is compared with the light direction the shadows imply, using the EXIF focal length, vertical edges for the camera tilt and the EXIF compass heading for the azimuth
 
 ### Evidence
 - __Region Test__: outline the area you suspect; every selected tool runs once and the region's mean score is ranked against the same shape placed everywhere else in the image, giving one p value per tool and a combined (Bonferroni) verdict

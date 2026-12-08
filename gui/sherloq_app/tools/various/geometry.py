@@ -16,6 +16,7 @@ from PySide6.QtGui import QBrush, QColor, QPen, QPolygonF
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QDoubleSpinBox,
     QFileDialog,
     QGraphicsEllipseItem,
     QGraphicsLineItem,
@@ -26,12 +27,14 @@ from PySide6.QtWidgets import (
     QLabel,
     QListWidget,
     QPushButton,
+    QScrollArea,
     QSpinBox,
     QVBoxLayout,
     QWidget,
 )
 
 from gui.sherloq_app.core import geometry as geo
+from gui.sherloq_app.core import sun
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.ui.viewer import DynamicView
 
@@ -75,9 +78,10 @@ def _pen(color, width=2.0, dashed=False):
 
 
 class GeometryWidget(ToolWidget):
-    def __init__(self, image, parent=None):
+    def __init__(self, image, filename=None, parent=None):
         super().__init__(parent)
         self.image = image
+        self.filename = filename
         self.height, self.width = image.shape[:2]
         self.shadows: list[geo.ShadowConstraint] = []
         self.segments: dict[int, list[geo.Segment]] = {0: [], 1: [], 2: []}
@@ -147,6 +151,51 @@ class GeometryWidget(ToolWidget):
         ll.addWidget(self.line_list)
         ll.addWidget(self.line_result)
 
+        # sun versus metadata panel
+        sun_box = QGroupBox("Sun versus metadata")
+        self.capture = sun.read_capture(filename) if filename else sun.Capture()
+        self.sun_info = QLabel()
+        self.sun_info.setWordWrap(True)
+        self.focal = QDoubleSpinBox()
+        self.focal.setRange(50, 100000)
+        self.focal.setDecimals(0)
+        self.focal.setSuffix(" px")
+        self.focal.setToolTip("Focal length in pixels; filled from EXIF FocalLengthIn35mmFilm when present.")
+        if self.capture.focal_35mm:
+            self.focal.setValue(sun.focal_from_35mm(self.capture.focal_35mm, self.width, self.height))
+            self.focal_known = True
+        else:
+            self.focal.setValue(1.2 * max(self.width, self.height))  # about a 43 mm equivalent lens
+            self.focal_known = False
+        self.focal.valueChanged.connect(self._update_sun)
+        self.vertical_combo = QComboBox()
+        self.vertical_combo.addItems(["Assume level camera", "Set 1 is vertical", "Set 2 is vertical", "Set 3 is vertical"])
+        self.vertical_combo.setToolTip(
+            "Scene up direction: mark vertical edges (poles, walls) in a line set for a tilted camera."
+        )
+        self.vertical_combo.currentIndexChanged.connect(self._update_sun)
+        self.heading = QDoubleSpinBox()
+        self.heading.setRange(-1, 360)
+        self.heading.setDecimals(0)
+        self.heading.setSuffix("°")
+        self.heading.setSpecialValueText("unknown")
+        self.heading.setValue(self.capture.heading if self.capture.heading is not None else -1)
+        self.heading.setToolTip("Compass direction the camera faced (EXIF GPSImgDirection); needed for the azimuth test.")
+        self.heading.valueChanged.connect(self._update_sun)
+        self.sun_result = QLabel()
+        self.sun_result.setWordWrap(True)
+        self.sun_result.setTextFormat(Qt.RichText)
+        row = QHBoxLayout()
+        row.addWidget(QLabel("Focal:"))
+        row.addWidget(self.focal)
+        row.addWidget(QLabel("Heading:"))
+        row.addWidget(self.heading)
+        sun_layout = QVBoxLayout(sun_box)
+        sun_layout.addWidget(self.sun_info)
+        sun_layout.addLayout(row)
+        sun_layout.addWidget(self.vertical_combo)
+        sun_layout.addWidget(self.sun_result)
+
         delete = QPushButton("Delete Selected")
         delete.clicked.connect(self._delete_selected)
         clear = QPushButton("Clear All")
@@ -168,15 +217,21 @@ class GeometryWidget(ToolWidget):
         panel = QVBoxLayout()
         panel.addWidget(shadow_box, 1)
         panel.addWidget(line_box, 1)
+        panel.addWidget(sun_box)
         panel.addLayout(buttons)
         panel.addWidget(help_label)
         side = QWidget()
         side.setLayout(panel)
-        side.setMaximumWidth(380)
+        scroll = QScrollArea()
+        scroll.setWidget(side)
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll.setMinimumWidth(400)
+        scroll.setMaximumWidth(420)
 
         main = QHBoxLayout(self)
         main.addWidget(self.view, 1)
-        main.addWidget(side)
+        main.addWidget(scroll)
         self.update_results()
 
     # interaction -------------------------------------------------------------
@@ -278,6 +333,7 @@ class GeometryWidget(ToolWidget):
         self.line_checks = {k: geo.check_vanishing(s) for k, s in self.segments.items() if s}
         self._refresh_lists()
         self._write_summary()
+        self._update_sun()
         self.redraw()
 
     def _refresh_lists(self):
@@ -345,6 +401,60 @@ class GeometryWidget(ToolWidget):
         if self.shadow_check and len(self.shadows) > 1:
             state = "consistent" if self.shadow_check.consistent else "INCONSISTENT"
             self.info_message.emit(f"Shadows: {state} ({len(self.shadows)} constraints)")
+
+    def measured_light(self) -> list[sun.LightRange]:
+        c = self.shadow_check
+        if not self.shadows or c is None or not c.consistent:
+            return []
+        K = sun.intrinsics(self.width, self.height, self.focal.value())
+        vp = None
+        k = self.vertical_combo.currentIndex() - 1
+        if k >= 0:
+            res = self.line_checks.get(k)
+            if res is None or not res.enough or res.vanishing_point is None:
+                return []
+            vp = res.vanishing_point
+        up = sun.up_direction(K, vp)
+        out = []
+        for poly, behind in ((c.front, False), (c.behind, True)):
+            if len(poly) >= 3:
+                out.append(sun.light_range(poly, behind, K, up))
+        return out
+
+    def _update_sun(self):
+        cap = self.capture
+        facts = []
+        if cap.local_time:
+            facts.append(f"taken {cap.local_time:%Y-%m-%d %H:%M:%S}")
+        if cap.has_place:
+            facts.append(f"at {cap.lat:.5f}, {cap.lon:.5f}")
+        if cap.heading is not None:
+            facts.append(f"facing {cap.heading:.0f}° ({'true' if cap.heading_ref != 'M' else 'magnetic'} north)")
+        info = "EXIF: " + (", ".join(facts) if facts else "no capture time or position") + "."
+        if not self.focal_known:
+            info += " No focal length in EXIF: the value below is a guess; set it if you know the lens."
+        if cap.heading_ref == "M":
+            info += " The heading is magnetic: add the local declination for a true heading."
+        self.sun_info.setText(info + "".join(f" {n}" for n in cap.notes))
+        k = self.vertical_combo.currentIndex() - 1
+        if k >= 0:
+            res = self.line_checks.get(k)
+            if res is None or not res.enough:
+                self.sun_result.setText(f"Set {k + 1} needs at least 3 vertical edges.")
+                return
+        heading = self.heading.value() if self.heading.value() >= 0 else None
+        result = sun.check(cap, self.measured_light(), heading)
+        text = "<br>".join(result.lines)
+        if result.consistent is True:
+            text += "<br><b>Consistent</b>: the shadows agree with the sun at the stated time and place."
+        elif result.consistent is False:
+            text += (
+                "<br><b style='color:#d00'>Inconsistent</b>: the shadows do not match the sun at the stated time "
+                "and place. Check the focal length and vertical set before concluding the time, place or shadows are false."
+            )
+        if self.vertical_combo.currentIndex() == 0 and result.measured:
+            text += "<br><i>Elevation assumes a level camera; mark vertical edges for a tilted one.</i>"
+        self.sun_result.setText(text)
 
     # drawing -------------------------------------------------------------------
 

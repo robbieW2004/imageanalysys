@@ -440,7 +440,7 @@ class MainWindow(QMainWindow):
             elif tool == 3:
                 tool_widget = StereoWidget(self.image)
             elif tool == 4:
-                tool_widget = GeometryWidget(self.image)
+                tool_widget = GeometryWidget(self.image, self.filename)
             else:
                 return
         elif group == 10:
