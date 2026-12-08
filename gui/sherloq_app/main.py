@@ -59,6 +59,7 @@ TOOLS = {
     (9, 2): ("gui.sherloq_app.tools.various.hotpixels", "HotPixelWidget", ('image', 'filename')),
     (9, 3): ("gui.sherloq_app.tools.various.stereogram", "StereoWidget", ('image',)),
     (9, 4): ("gui.sherloq_app.tools.various.geometry", "GeometryWidget", ('image', 'filename')),
+    (9, 5): ("gui.sherloq_app.tools.various.cfa", "CfaWidget", ('image',)),
     (10, 0): ("gui.sherloq_app.tools.evidence.region", "RegionTestWidget", ('image',)),
     (10, 1): ("gui.sherloq_app.tools.evidence.blind", "BlindSpotWidget", ('image',)),
     (10, 2): ("gui.sherloq_app.tools.evidence.calibrated", "CalibratedWidget", ('filename', 'image')),

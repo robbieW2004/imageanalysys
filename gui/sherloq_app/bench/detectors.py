@@ -157,6 +157,15 @@ def illuminant(img):
     return score, float(np.percentile(score, 99))
 
 
+def cfa_traces(img):
+    from gui.sherloq_app.core import cfa
+
+    if img.ndim != 3:
+        return np.zeros(img.shape[:2], np.float32), 0.0
+    score = cfa.score_map(img, 32)
+    return score, robust_peak(score)
+
+
 def double_quant(img):
     from gui.sherloq_app.core import dq
     from gui.sherloq_app.core.jpeg import get_tables, quality_from_pixels
@@ -180,6 +189,7 @@ DETECTORS: dict[str, Detector] = {
         Detector("median_filter", "Median Filtering", "block probability, flat blocks zeroed; image score = max", median_filter),
         Detector("copy_move", "Copy-Move Forgery", "disks at clustered keypoints; image score = clustered matches", copy_move),
         Detector("illuminant", "Illuminant Map", "cell light colour angle to its neighbours (grey pixels); image score = 99th percentile", illuminant),
+        Detector("cfa", "CFA Traces", "probability a 32 x 32 block lacks the demosaicing trace (0 when the image has none); image score = robust peak", cfa_traces),
         Detector("double_quant", "Multiple Compression", "probability a block was compressed once (aligned double JPEG); image score = share of misfit a first libjpeg table explains", double_quant),
     ]
 }
