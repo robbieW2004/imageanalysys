@@ -287,6 +287,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Chromatic Aberration"),
                 self.tr("Spectral Fingerprint"),
                 self.tr("JPEG Dimples"),
+                self.tr("Light Direction"),
             ]
         )
         tool_infos.append(
@@ -304,9 +305,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Check that the colour fringes of every region agree with one lens"),
                 self.tr("Find periodic noise patterns left by image generators and upscaling"),
                 self.tr("Find regions without the corner pixel that camera JPEG encoders leave in every block"),
+                self.tr("Trace object outlines: the shading along each gives the light direction, objects lit from elsewhere stand out"),
             ]
         )
-        tool_progress.extend([2, 3, 3, 3, 3, 3, 3, 3, 3])
+        tool_progress.extend([2, 3, 3, 3, 3, 3, 3, 3, 3, 3])
 
         # [10]
         group_names.append(self.tr("[Evidence]"))
