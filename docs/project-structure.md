@@ -21,6 +21,7 @@ gui/
       calibration.py        Conformal p values against clean reference photos
       history.py            Processing history: grids, qualities, resampling, metadata
       jpeg.py               JPEG tables and quality estimation
+      encoder.py            JPEG marker parser and encoder signature library
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
     tools/                  Feature widgets grouped by toolbox category

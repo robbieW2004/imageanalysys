@@ -283,6 +283,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Blind Spots"),
                 self.tr("Calibrated Scores"),
                 self.tr("Processing History"),
+                self.tr("Encoder Signature"),
             ]
         )
         tool_infos.append(
@@ -291,9 +292,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Map where each tool could have caught an edit, so clean areas can be trusted"),
                 self.tr("Turn tool scores into p values against clean photos from the same camera or app"),
                 self.tr("Reconstruct compression, cropping and resizing steps as a timeline"),
+                self.tr("Identify the software that wrote the JPEG last from its encoder choices"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 3])
+        tool_progress.extend([3, 3, 3, 3, 3])
 
         count = 0
         for i, group in enumerate(group_names):

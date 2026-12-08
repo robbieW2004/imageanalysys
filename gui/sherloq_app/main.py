@@ -51,6 +51,7 @@ from gui.sherloq_app.tools.evidence.region import RegionTestWidget
 from gui.sherloq_app.tools.evidence.blind import BlindSpotWidget
 from gui.sherloq_app.tools.evidence.calibrated import CalibratedWidget
 from gui.sherloq_app.tools.evidence.history import HistoryWidget
+from gui.sherloq_app.tools.evidence.encoder import EncoderWidget
 from gui.sherloq_app.tools.various.stereogram import StereoWidget
 from gui.sherloq_app.tools.various.trufor import TruForWidget
 from gui.sherloq_app.ui.icons import themed_icon
@@ -452,6 +453,8 @@ class MainWindow(QMainWindow):
                 tool_widget = CalibratedWidget(self.filename, self.image)
             elif tool == 3:
                 tool_widget = HistoryWidget(self.filename, self.image)
+            elif tool == 4:
+                tool_widget = EncoderWidget(self.filename)
             else:
                 return
         else:
