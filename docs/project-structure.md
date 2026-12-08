@@ -18,6 +18,8 @@ gui/
       region_test.py        Location p values for a suspected region
       detectability.py      Blind spot maps from planted synthetic edits
       calibration.py        Conformal p values against clean reference photos
+      history.py            Processing history: grids, qualities, resampling, metadata
+      jpeg.py               JPEG tables and quality estimation
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
     tools/                  Feature widgets grouped by toolbox category

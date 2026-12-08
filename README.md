@@ -103,6 +103,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Region Test__: outline the area you suspect; every selected tool runs once and the region's mean score is ranked against the same shape placed everywhere else in the image, giving one p value per tool and a combined (Bonferroni) verdict
 - __Blind Spots__: plants small synthetic edits of a chosen kind across the image, reruns the tools and colours every cell green where the edit would have stood out and red where the tools are blind, so a clean map can be read as evidence only where it is green
 - __Calibrated Scores__: point it at clean photos from the same camera or app; each tool's score for the questioned photo becomes a conformal p value (the share of clean photos scoring at least as high), with an exact false alarm guarantee when the references are comparable, plus warnings when size or JPEG quality differ
+- __Processing History__: orders the clues into a timeline, oldest first: earlier JPEG compression and its quality, cropping (from a shifted 8x8 block grid), upscaling (from interpolation periodicity), the final save with its quantization tables and chroma subsampling, and the EXIF software; each step carries its evidence and strength, and the report lists what the checks cannot see
 
 
 # Screenshots

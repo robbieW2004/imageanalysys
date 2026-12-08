@@ -18,10 +18,11 @@ from gui.sherloq_app.ui.viewer import ImageViewer
 
 
 class SplicingWidget(ToolWidget):
-    def __init__(self, image, parent=None):
+    def __init__(self, image, filename=None, parent=None):
         super(SplicingWidget, self).__init__(parent)
 
         self.image = image
+        self.filename = filename  # lets Noiseprint read the file's real JPEG tables
         self.image0 = (
             cv.cvtColor(self.image, cv.COLOR_BGR2GRAY).astype(np.float32) / 255
         )
@@ -59,7 +60,7 @@ class SplicingWidget(ToolWidget):
             modify_font(self.noise_button, bold=False, italic=True)
             QCoreApplication.processEvents()
 
-            qf = estimate_qf(self.image)
+            qf = estimate_qf(self.image, self.filename)
             self.noise = genNoiseprint(self.image0, qf, model_name="net")
             vmin, vmax, _, _ = cv.minMaxLoc(self.noise[34:-34, 34:-34])
             self.noise_viewer.update_processed(

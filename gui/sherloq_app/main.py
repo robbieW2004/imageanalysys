@@ -50,6 +50,7 @@ from gui.sherloq_app.tools.various.geometry import GeometryWidget
 from gui.sherloq_app.tools.evidence.region import RegionTestWidget
 from gui.sherloq_app.tools.evidence.blind import BlindSpotWidget
 from gui.sherloq_app.tools.evidence.calibrated import CalibratedWidget
+from gui.sherloq_app.tools.evidence.history import HistoryWidget
 from gui.sherloq_app.tools.various.stereogram import StereoWidget
 from gui.sherloq_app.tools.various.trufor import TruForWidget
 from gui.sherloq_app.ui.icons import themed_icon
@@ -423,7 +424,7 @@ class MainWindow(QMainWindow):
             elif tool == 1:
                 tool_widget = CloningWidget(self.image)
             elif tool == 2:
-                tool_widget = SplicingWidget(self.image)
+                tool_widget = SplicingWidget(self.image, self.filename)
             elif tool == 3:
                 tool_widget = ResamplingWidget(self.filename, self.image)
             else:
@@ -449,6 +450,8 @@ class MainWindow(QMainWindow):
                 tool_widget = BlindSpotWidget(self.image)
             elif tool == 2:
                 tool_widget = CalibratedWidget(self.filename, self.image)
+            elif tool == 3:
+                tool_widget = HistoryWidget(self.filename, self.image)
             else:
                 return
         else:

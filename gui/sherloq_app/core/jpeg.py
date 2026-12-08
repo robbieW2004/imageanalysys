@@ -86,10 +86,6 @@ def loss_curve(image, qualities=tuple(range(1, 101)), normalize=True):
     return c
 
 
-def estimate_qf(image):
-    return np.argmin(loss_curve(image))
-
-
 def get_tables(quality):
     luma = np.array(
         [
@@ -123,3 +119,97 @@ def get_tables(quality):
     tables = np.concatenate((luma[:, :, np.newaxis], chroma[:, :, np.newaxis]), axis=2)
     tables = (tables * quality + 50) / 100
     return np.clip(tables, 1, 255).astype(int)
+
+
+# Quality estimation ---------------------------------------------------------
+#
+# Two sources, best first:
+# 1. The file's own quantization tables, matched against the IJG (libjpeg)
+#    formula for qualities 1 to 100. Exact for files written by libjpeg based
+#    encoders such as OpenCV and Pillow; camera firmware and some editors use
+#    their own tables, which then get the nearest IJG quality.
+# 2. Pixels only: recompress at every quality and find the sharpest dip in
+#    the difference curve. Recompressing at the quality the image was last
+#    saved with reproduces it almost exactly, so the curve drops at that
+#    quality and rises again on both sides. (The global minimum is useless:
+#    quality 100 changes any image very little.)
+
+
+def ijg_quality_from_tables(luma: np.ndarray, chroma: np.ndarray | None = None) -> tuple[int, float]:
+    """Closest IJG quality for 8x8 tables in natural order, and the mean error.
+
+    An error of 0 means the tables are exactly libjpeg's at that quality.
+    """
+    luma = np.asarray(luma, np.float64).reshape(8, 8)
+    best, best_err = 0, np.inf
+    for q in range(1, 101):
+        t = get_tables(q)
+        err = np.abs(t[:, :, 0] - luma).mean()
+        if chroma is not None:
+            err = (err + np.abs(t[:, :, 1] - np.asarray(chroma, np.float64).reshape(8, 8)).mean()) / 2
+        if err < best_err:
+            best, best_err = q, err
+    return best, float(best_err)
+
+
+def file_tables(path: str) -> dict[int, np.ndarray] | None:
+    """Quantization tables of a JPEG file (natural order), or None."""
+    try:
+        from PIL import Image
+
+        with Image.open(path) as im:
+            if im.format != "JPEG":
+                return None
+            return {k: np.asarray(v, np.int32).reshape(8, 8) for k, v in im.quantization.items()}
+    except Exception:  # noqa: BLE001, unreadable or not an image
+        return None
+
+
+def dip_ratio(curve: np.ndarray, i: int, width: int = 2) -> float:
+    """Depth of a local minimum at ``i``: the lower of the highest values within
+    ``width`` steps on each side, over the value at ``i``. 0 if not a minimum.
+
+    Looking two steps out matters: at low qualities neighbouring tables are so
+    close that the dip spans two qualities.
+    """
+    lo, hi = max(i - width, 0), min(i + width, len(curve) - 1)
+    if i == 0 or i == len(curve) - 1 or curve[i] > curve[lo:hi + 1].min():
+        return 0.0
+    left, right = curve[lo:i].max(), curve[i + 1 : hi + 1].max()
+    return float(min(left, right) / max(curve[i], 1e-9))
+
+
+def quality_from_pixels(image: np.ndarray) -> tuple[int | None, float]:
+    """Quality with the sharpest dip in the recompression curve, and the dip ratio.
+
+    The ratio is (smaller neighbour) / (value at the dip); values below 1.3
+    (2.0 above quality 95) mean no clear dip, i.e. probably never JPEG
+    compressed (quality None).
+    """
+    c = loss_curve(image, normalize=False)  # c[i] belongs to quality i + 1
+    best, best_ratio = None, 1.0
+    for i in range(1, 99):
+        ratio = dip_ratio(c, i)
+        if ratio > best_ratio:
+            best, best_ratio = i + 1, ratio
+    # above 95 the tables of neighbouring qualities barely differ and natural
+    # images show shallow dips there, so demand a deeper one
+    if best_ratio < 1.3 or (best is not None and best > 95 and best_ratio < 2.0):
+        return None, float(best_ratio)
+    return best, float(best_ratio)
+
+
+def estimate_qf(image, path: str | None = None) -> int:
+    """Best guess of the last JPEG quality, or 101 when there is no sign of JPEG.
+
+    101 follows Noiseprint's convention for uncompressed images; Noiseprint
+    picks its network by this number. ``ijg_quality_from_tables`` and
+    ``quality_from_pixels`` give the estimates with their evidence.
+    """
+    if path:
+        tables = file_tables(path)
+        if tables:
+            q, _ = ijg_quality_from_tables(tables[0], tables.get(1))
+            return q
+    q, _ = quality_from_pixels(image)
+    return 101 if q is None else q
