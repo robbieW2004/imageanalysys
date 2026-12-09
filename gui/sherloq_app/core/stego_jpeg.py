@@ -227,9 +227,7 @@ def outguess_embed(coef: np.ndarray, rate: float, rng: np.random.Generator) -> n
     return flat.reshape(coef.shape)
 
 
-def outguess_score(
-    y: np.ndarray, table: np.ndarray, seeds=OG_SEEDS, exact: np.ndarray | None = None
-) -> tuple[float, float, float]:
+def outguess_score(y: np.ndarray, table: np.ndarray, seeds=OG_SEEDS) -> tuple[float, float, float]:
     """Fridrich, Goljan and Hogea's OutGuess attack: the score (about 0 clean,
     close to the share of the capacity used, OG_FULL at full capacity), the relative blockiness slope of the
     calibrated image (how much a full embedding adds) and the spread of the
@@ -239,16 +237,12 @@ def outguess_score(
         top = (max(h - OG_MAX_SIDE, 0) // 2) // 8 * 8
         left = (max(w - OG_MAX_SIDE, 0) // 2) // 8 * 8
         y = y[top : top + OG_MAX_SIDE, left : left + OG_MAX_SIDE]
-        if exact is not None:
-            exact = exact[top // 8 : (top + OG_MAX_SIDE) // 8, left // 8 : (left + OG_MAX_SIDE) // 8]
     y = y[: y.shape[0] // 8 * 8, : y.shape[1] // 8 * 8]
     yc = y[4:, 4:]
     yc = yc[: yc.shape[0] // 8 * 8, : yc.shape[1] // 8 * 8]
     if min(yc.shape) < 64:
         return 0.0, 0.0, 0.0
     coef, _ = coefficients(y, table)
-    if exact is not None and exact.shape[0] * exact.shape[1] == len(coef):
-        coef = exact.reshape(-1, 8, 8).astype(np.int32)
     cal, _ = coefficients(yc, table)
     bs = blockiness(_idct_blocks(coef, table, y.shape))
     bc = blockiness(_idct_blocks(cal, table, yc.shape))
@@ -365,7 +359,11 @@ def analyse(
     used instead of the luminance of ``image`` when given (it also ignores
     the EXIF orientation, which the coefficients do not follow). ``exact``:
     the file's own luminance coefficients (file_coefficients), used instead
-    of recovering them from the pixels."""
+    of recovering them from the pixels for the JSteg chi square attack. The
+    F5 and OutGuess attacks keep the recovered coefficients: their calibrated
+    reference comes from the pixels too, and exact coefficients on one side
+    only add a bias (on 102 clean camera files exact coefficients raised the
+    F5 false flags from 7 to 9 and the OutGuess ones from 2 to 6)."""
     if table is None:
         from gui.sherloq_app.core.jpeg import get_tables, quality_from_pixels
 
@@ -380,15 +378,17 @@ def analyse(
         y = luminance(image)
     coef, err = coefficients(y, table)
     cal, err_off = coefficients(y[4:, 4:], table)
+    beta, betas = f5_beta(coef, cal)
     if exact is not None:
         grid = np.asarray(exact)
         rows, cols = min(grid.shape[0], y.shape[0] // 8), min(grid.shape[1], y.shape[1] // 8)
         coef = grid[:rows, :cols].reshape(-1, 8, 8).astype(np.int32)
         err = 0.0
-        quality_note = (quality_note + " " if quality_note else "") + "Coefficients read from the file itself (exact)."
+        quality_note = (quality_note + " " if quality_note else "") + (
+            "Coefficients read from the file itself (exact) for the JSteg test."
+        )
     ac = coef.reshape(len(coef), 64)[:, 1:]
-    beta, betas = f5_beta(coef, cal)
-    og, slope, spread = outguess_score(y, table, exact=exact)
+    og, slope, spread = outguess_score(y, table)
     return JpegStegoReport(
         quality_note or "the file's own table.",
         err,
