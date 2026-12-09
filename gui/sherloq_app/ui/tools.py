@@ -367,6 +367,9 @@ class ToolTree(QTreeWidget):
                 self.tr("JPEG Steganalysis"),
                 self.tr("Palette Steganalysis"),
                 self.tr("Printer Tracking Dots"),
+                self.tr("Invisible Watermark"),
+                self.tr("PVD Steganalysis"),
+                self.tr("BPCS Steganalysis"),
             ]
         )
         tool_infos.append(
@@ -378,9 +381,12 @@ class ToolTree(QTreeWidget):
                 self.tr("Detect messages hidden in JPEG coefficients (JSteg and F5 style)"),
                 self.tr("GIF and 8 bit PNG: messages in the palette positions (EzStego style), the palette order and unused entries"),
                 self.tr("Scans of colour laser prints: find the hidden yellow dot code and decode the Xerox DocuColor pattern"),
+                self.tr("Read the invisible DWT DCT watermark Stable Diffusion tools embed and name the generator"),
+                self.tr("Detect and read messages hidden by pixel value differencing (Wu and Tsai PVD)"),
+                self.tr("Detect and read data hidden in the noisy blocks of every bit plane (BPCS)"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 3, 3, 3, 3])
+        tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
 
         count = 0
         for i, group in enumerate(group_names):
