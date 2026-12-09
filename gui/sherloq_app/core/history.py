@@ -231,7 +231,7 @@ def file_facts(path: str) -> dict:
             facts["format"] = im.format
             facts["size"] = im.size
             facts["mode"] = im.mode
-            if im.format == "JPEG":
+            if im.format in ("JPEG", "MPO"):
                 facts["subsampling"] = SUBSAMPLING.get(JpegImagePlugin.get_sampling(im))
                 facts["progressive"] = bool(im.info.get("progressive") or im.info.get("progression"))
             exif = im.getexif()
@@ -284,7 +284,7 @@ def reconstruct(image: np.ndarray, path: str | None = None) -> History:
     """Ordered steps: capture, earlier compression, crop, resize, final save."""
     gray = image if image.ndim == 2 else cv.cvtColor(image, cv.COLOR_BGR2GRAY)
     facts = file_facts(path) if path else {"format": None}
-    is_jpeg = facts.get("format") == "JPEG"
+    is_jpeg = facts.get("format") in ("JPEG", "MPO")
     steps: list[Step] = []
     blind = [
         "Downscaling leaves almost no periodic trace; a downscaled photo looks unresampled.",

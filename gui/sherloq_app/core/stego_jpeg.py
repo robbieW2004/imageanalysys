@@ -72,7 +72,7 @@ def file_luma(filename: str) -> np.ndarray | None:
         from PIL import Image
 
         with Image.open(filename) as im:
-            if im.format != "JPEG":
+            if im.format not in ("JPEG", "MPO"):  # MPO: camera JPEG with a preview
                 return None
             if im.mode in ("RGB", "YCbCr"):
                 im.draft("YCbCr", im.size)

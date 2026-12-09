@@ -135,3 +135,22 @@ def test_jpeg_widget(app, tmp_path):
         assert w.result.data[:2] == b"\xff\xd8"
         ok, text = w.result.verify()
         assert ok, text
+
+
+def test_mpo_camera_file(tmp_path):
+    """Cameras that store a preview write MPO files (APP2 MPF): Pillow names
+    them MPO, and the codec, tables and exact coefficients must still read."""
+    from gui.sherloq_app.core.jpeg import file_tables
+
+    img = Image.fromarray(cv.cvtColor(_photo(3), cv.COLOR_BGR2RGB))
+    path = str(tmp_path / "camera.jpg")
+    img.save(path, format="MPO", save_all=True, append_images=[img.resize((160, 120))], quality=90)
+    with Image.open(path) as im:
+        assert im.format == "MPO"
+    tables = file_tables(path)
+    assert tables is not None and 0 in tables
+    assert SJ.file_luma(path) is not None
+    exact = SJ.file_coefficients(path)
+    assert exact is not None
+    j = J.read(open(path, "rb").read())
+    assert HJ.extract(J.read(J.write((HJ.embed(j, "JSteg", b"mpo", ""), j)[1])), "JSteg", "") == b"mpo"

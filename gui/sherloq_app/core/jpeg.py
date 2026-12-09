@@ -187,7 +187,7 @@ def file_tables(path: str) -> dict[int, np.ndarray] | None:
         from PIL import Image
 
         with Image.open(path) as im:
-            if im.format != "JPEG":
+            if im.format not in ("JPEG", "MPO"):  # MPO: camera JPEG with a preview
                 return None
             return {k: np.asarray(v, np.int32).reshape(8, 8) for k, v in im.quantization.items()}
     except Exception:  # noqa: BLE001, unreadable or not an image
