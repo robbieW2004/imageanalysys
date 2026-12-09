@@ -50,7 +50,7 @@ gui/
       stego_visual.py       Hidden content in the pixels: random colour maps, transparency, palettes
       stego_lsb.py          LSB steganalysis: chi square, RS and sample pair analysis
       stego_extract.py      LSB message extraction over every common layout
-      stego_jpeg.py         JPEG steganalysis: coefficient recovery, JSteg chi square, F5 calibration
+      stego_jpeg.py         JPEG steganalysis: coefficient recovery, JSteg chi square, F5 calibration, OutGuess blockiness
       stego_palette.py      Palette steganalysis: position LSB tests in three palette orders, palette checks
       trackdots.py          Printer tracking dots: yellow dot lattice, folded tile, DocuColor decoding
       invisible_wm.py       Invisible watermark: invisible-watermark dwtDct votes, known generator messages, crop search

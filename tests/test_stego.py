@@ -146,6 +146,7 @@ def test_jpeg_cover_is_clean_and_coefficients_recover():
     assert r.reliable and r.error < 0.03
     assert r.jsteg_extent == 0 and abs(r.beta) < SJ.BETA_FLAG
     assert "No JSteg" in r.summary() and "No F5" in r.summary()
+    assert r.og_measurable and r.og_score < SJ.OG_FLAG and "No OutGuess" in r.summary()
     assert not SJ.analyse(_natural(6), t).reliable  # never compressed: no grid
 
 
@@ -168,6 +169,43 @@ def test_jpeg_f5_and_jsteg_are_detected():
     r = SJ.analyse(_decode(c.reshape(-1, 8, 8), im.shape, t), t)
     assert abs(r.jsteg_extent - 0.5) < 0.08
     assert "JSteg style LSB embedding found" in r.summary()
+
+
+def test_jpeg_outguess_simulation_keeps_histogram_and_is_detected():
+    t = get_tables(75)[:, :, 0]
+    im = _gray_jpeg()
+    coef, _ = SJ.coefficients(im.astype(np.float32), t)
+    st = SJ.outguess_embed(coef, 1.0, np.random.default_rng(5))
+    ac0, ac1 = coef.reshape(-1, 64)[:, 1:], st.reshape(-1, 64)[:, 1:]
+    changed = np.count_nonzero(ac0 != ac1)
+    assert changed > 0.2 * np.count_nonzero((ac0 != 0) & (ac0 != 1))
+    h0 = np.bincount(np.clip(ac0.ravel(), -50, 50) + 50, minlength=101)
+    h1 = np.bincount(np.clip(ac1.ravel(), -50, 50) + 50, minlength=101)
+    assert np.abs(h0 - h1).sum() < 0.02 * changed  # corrections restore the histogram
+    back = np.abs(SJ._idct_blocks(coef, t, im.shape) - im)
+    assert back.max() <= 1 and back.mean() < 0.05  # matches the decoder up to its integer IDCT
+    r = SJ.analyse(SJ._idct_blocks(st, t, im.shape).astype(np.uint8), t)
+    assert r.jsteg_extent == 0  # the chi square attack misses it
+    assert r.og_score >= SJ.OG_STRONG and "OutGuess style embedding found" in r.summary()
+    assert abs(r.og_share - 1) < 0.15
+    half = SJ.outguess_embed(coef, 0.5, np.random.default_rng(6))
+    r2 = SJ.analyse(SJ._idct_blocks(half, t, im.shape).astype(np.uint8), t)
+    assert 0.3 < r2.og_score < 0.6
+
+
+def test_jpeg_file_luma_is_the_decoder_plane(tmp_path):
+    t = get_tables(75)[:, :, 0]
+    img = _natural(5, (256, 320))
+    path = str(tmp_path / "c.jpg")
+    cv.imwrite(path, img, [cv.IMWRITE_JPEG_QUALITY, 75])
+    y = SJ.file_luma(path)
+    assert y.shape == (256, 320)
+    from_y = SJ.analyse(cv.imread(path), t, y=y)
+    from_rgb = SJ.analyse(cv.imread(path), t)
+    assert from_y.error < from_rgb.error and from_y.error < 0.03
+    png = str(tmp_path / "c.png")
+    cv.imwrite(png, img)
+    assert SJ.file_luma(png) is None
 
 
 # File container ----------------------------------------------------------------------------
