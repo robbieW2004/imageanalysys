@@ -97,6 +97,7 @@ TOOLS = {
     (11, 8): ("gui.sherloq_app.tools.stego.pvd", "PVDWidget", ('filename', 'image')),
     (11, 9): ("gui.sherloq_app.tools.stego.bpcs", "BPCSWidget", ('filename', 'image')),
     (11, 10): ("gui.sherloq_app.tools.stego.text_stego", "TextStegoWidget", ('filename',)),
+    (11, 11): ("gui.sherloq_app.tools.stego.hidden_codes", "HiddenCodesWidget", ('filename', 'image')),
 }
 
 

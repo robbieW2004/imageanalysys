@@ -384,6 +384,7 @@ class ToolTree(QTreeWidget):
                 self.tr("PVD Steganalysis"),
                 self.tr("BPCS Steganalysis"),
                 self.tr("Text Steganography"),
+                self.tr("Hidden Codes"),
             ]
         )
         tool_infos.append(
@@ -399,9 +400,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Detect and read messages hidden by pixel value differencing (Wu and Tsai PVD)"),
                 self.tr("Detect and read data hidden in the noisy blocks of every bit plane (BPCS)"),
                 self.tr("Find and decode text hidden in the file's text fields: invisible Unicode, zero width encoders, whitespace, homoglyphs"),
+                self.tr("Find and decode QR codes and barcodes hidden in bit planes, alpha, palette parity or low contrast"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+        tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
 
         count = 0
         for i, group in enumerate(group_names):

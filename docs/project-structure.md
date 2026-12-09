@@ -57,6 +57,7 @@ gui/
       stego_pvd.py          PVD steganalysis: pair difference histogram steps, embedded share, message read out
       stego_bpcs.py         BPCS steganalysis: emptied complexity band above alpha0 per bit plane, block read out
       stego_text.py         Text steganography: tag characters, variation selectors, zero width, SNOW, homoglyphs
+      hidden_codes.py       Hidden codes: QR and barcodes in bit planes, alpha, palette parity, contrast residual
       c2pa.py               C2PA Content Credentials in JPEG, PNG, WebP, TIFF: JUMBF, CBOR, data hash, COSE signature
       dwt.py                2D wavelet transforms on all cores (same results as PyWavelets)
       metadata.py           EXIF preview extraction and comparison
