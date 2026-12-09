@@ -60,6 +60,7 @@ TOOLS = {
     (7, 4): ("gui.sherloq_app.tools.tampering.dense_cloning", "DenseCloningWidget", ('image',)),
     (7, 5): ("gui.sherloq_app.tools.tampering.glyphs", "GlyphsWidget", ('image',)),
     (7, 6): ("gui.sherloq_app.tools.tampering.textlines", "TextLinesWidget", ('image',)),
+    (7, 7): ("gui.sherloq_app.tools.tampering.halftone", "HalftoneWidget", ('filename', 'image')),
     (8, 0): ("gui.sherloq_app.tools.various.trufor", "TruForWidget", ('filename', 'image')),
     (9, 0): ("gui.sherloq_app.tools.various.median", "MedianWidget", ('image',)),
     (9, 1): ("gui.sherloq_app.tools.various.illuminant", "IlluminantWidget", ('image',)),

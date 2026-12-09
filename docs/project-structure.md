@@ -36,6 +36,7 @@ gui/
       copymove.py           Dense copy-move: Zernike disks, PatchMatch and affine field fitting
       glyphs.py             Glyph clones: characters copied within a scanned or photographed page
       textlines.py          Text line consistency: baseline, tilt, ink and sharpness of each word
+      halftone.py           Halftone screen consistency in scans of printed matter
       nlf.py                Noise level function: block noise against the image's noise versus brightness curve
       lighting.py           Light direction from the shading along traced object outlines
       heights.py            Single view metrology: object heights from the horizon and vertical vanishing point

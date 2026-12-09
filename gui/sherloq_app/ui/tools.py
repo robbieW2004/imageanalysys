@@ -250,6 +250,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Dense Copy-Move"),
                 self.tr("Glyph Clones"),
                 self.tr("Text Lines"),
+                self.tr("Halftone Screen"),
             ]
         )
         tool_infos.append(
@@ -263,9 +264,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Match every pixel (rotation invariant disks) to find small, smooth or rotated clones and object removal"),
                 self.tr("Find characters copied within a scanned or photographed document (edited figures on invoices, statements)"),
                 self.tr("Find words on a document that sit off their baseline, are tilted, or differ in ink darkness or sharpness"),
+                self.tr("In a scan of printed matter, find regions without the print's dot screen or with another one"),
             ]
         )
-        tool_progress.extend([3, 2, 3, 2, 3, 3, 3])
+        tool_progress.extend([3, 2, 3, 2, 3, 3, 3, 3])
 
 
         # [8]
