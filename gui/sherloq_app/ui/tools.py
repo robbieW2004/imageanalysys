@@ -288,6 +288,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Spectral Fingerprint"),
                 self.tr("JPEG Dimples"),
                 self.tr("Light Direction"),
+                self.tr("Object Heights"),
             ]
         )
         tool_infos.append(
@@ -306,9 +307,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Find periodic noise patterns left by image generators and upscaling"),
                 self.tr("Find regions without the corner pixel that camera JPEG encoders leave in every block"),
                 self.tr("Trace object outlines: the shading along each gives the light direction, objects lit from elsewhere stand out"),
+                self.tr("Measure heights of people and objects on the ground from the horizon: wrongly scaled insertions stand out"),
             ]
         )
-        tool_progress.extend([2, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+        tool_progress.extend([2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
 
         # [10]
         group_names.append(self.tr("[Evidence]"))
