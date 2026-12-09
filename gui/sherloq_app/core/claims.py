@@ -10,6 +10,8 @@ lined up with the independent checks that can confirm or contradict it:
 * stored pixel dimensions versus the actual size
 * modification time versus capture time
 * GPS clock versus camera clock
+* scene light from the exposure settings versus the sun at that time and
+  place (``core.daylight``)
 
 Every row says which check produced it and how strong it is. Checks that need
 the analyst (shadows against the sun, sensor fingerprint against the claimed
@@ -200,6 +202,13 @@ def assess(image: np.ndarray, path: str) -> Report:
             rep.add(tclaim, "GPS clock", status,
                     f"Camera clock minus GPS clock (UTC) is {diff / 3600:+.2f} h; a time zone explains it "
                     + ("well." if status == CONSISTENT else "poorly: one of the clocks or the date was changed."))
+    from gui.sherloq_app.core import daylight
+
+    day = daylight.check(path, capture) if original else None
+    if day is not None and day.times:
+        rep.add(tclaim, "Exposure against the sun", day.status, day.detail)
+    elif day is not None:
+        rep.add(tclaim, "Exposure", INFO, day.detail)
     if original and capture.has_place:
         rep.add(tclaim, "Sun position", UNVERIFIED,
                 "Time and place are known: mark cast shadows in Shadows & Perspective to test them against the sun.")

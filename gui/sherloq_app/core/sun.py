@@ -203,6 +203,9 @@ def read_capture(path: str) -> Capture:
         if 2 in gps and 4 in gps:
             cap.lat = _dms(gps[2], gps.get(1, "N"))
             cap.lon = _dms(gps[4], gps.get(3, "E"))
+            if not (math.isfinite(cap.lat) and math.isfinite(cap.lon)) or (cap.lat == 0 and cap.lon == 0):
+                cap.notes.append("GPS position empty (zero or undefined values)")
+                cap.lat = cap.lon = None
         if 29 in gps and 7 in gps:
             date = datetime.strptime(str(gps[29]).strip("\x00 "), "%Y:%m:%d")
             h, m, s = (_rational(x) for x in gps[7])

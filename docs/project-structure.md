@@ -60,6 +60,7 @@ gui/
       dwt.py                2D wavelet transforms on all cores (same results as PyWavelets)
       metadata.py           EXIF preview extraction and comparison
       claims.py             Claims versus evidence report
+      daylight.py           Scene light from the exposure settings against the sun elevation at the claimed time and place
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
       mplimage.py           Large images on matplotlib axes (visible region only)
