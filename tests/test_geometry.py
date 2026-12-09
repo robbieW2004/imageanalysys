@@ -105,3 +105,34 @@ def test_parallel_lines_vanishing_at_infinity():
 def test_two_segments_not_enough():
     res = g.check_vanishing(_segments((0, -900), n=2))
     assert not res.enough and res.flagged == []
+
+
+def _mirror_scene(seed=0, fake=None):
+    """Object points in front of a wall mirror and their mirror images, seen by
+    a pinhole camera; fake: index of a reflection drawn for another mirror."""
+    rng = np.random.default_rng(seed)
+    K = np.array([[700.0, 0, W / 2], [0, 700.0, H / 2], [0, 0, 1]])
+    n = np.array([0.35, 0.1, -0.93])  # mirror normal, facing the camera
+    n /= np.linalg.norm(n)
+    p0 = np.array([0.0, 0.0, 9.0])  # a point on the mirror
+
+    def proj(X):
+        q = K @ X
+        return q[:2] / q[2]
+
+    out = []
+    for k in range(6):
+        X = p0 + np.array([rng.uniform(-2, 2), rng.uniform(-1.5, 1.5), 0]) + n * rng.uniform(0.5, 2.5)
+        X = X - n * ((X - p0) @ n) + n * abs((X - p0) @ n)  # keep in front of the mirror
+        normal = n if k != fake else np.array([-0.5, 0.3, -0.81]) / np.linalg.norm([-0.5, 0.3, -0.81])
+        Xr = X - 2 * ((X - p0) @ normal) * normal
+        out.append(g.ShadowConstraint(tuple(proj(Xr)), tuple(proj(X) + rng.normal(0, 0.5, 2)), tolerance=4))
+    return out
+
+
+def test_reflections_share_the_mirror_normal_vanishing_point():
+    ok = g.check_reflections(_mirror_scene(), W, H)
+    assert ok.consistent
+    bad = g.check_reflections(_mirror_scene(fake=2), W, H)
+    assert not bad.consistent
+    assert 2 in bad.suspects

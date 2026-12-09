@@ -18,6 +18,12 @@ Feasibility is computed exactly by intersecting the half planes of all wedges
 projection lies farther than the box (light nearly parallel to the image
 plane) is approximated by the box edge.
 
+Reflections
+-----------
+Lines from reflected points to the object points they show meet at the
+vanishing point of the mirror's normal; the same wedge test applies with that
+point in place of the light (O'Brien and Farid, ACM TOG 2012).
+
 Vanishing points
 ----------------
 Lines that are parallel in the scene meet at one vanishing point in the
@@ -179,6 +185,22 @@ def check_shadows(constraints: list[ShadowConstraint], width: float, height: flo
         if not len(f) and not len(b):
             result.conflicts.append((i, j))
     return result
+
+
+def check_reflections(constraints: list[ShadowConstraint], width: float, height: float) -> ShadowResult:
+    """Test whether one planar mirror (or water surface) explains every reflection.
+
+    Each constraint holds a reflected point (in ``shadow``) and the object
+    point it shows (in ``obj``). In 3D, the segments joining points to their
+    mirror images are all parallel to the mirror's normal, so in the image
+    their lines meet at the normal's vanishing point, on the ray from the
+    reflection through the object (normal facing away from the camera) or on
+    the opposite ray (facing the camera) for all of them alike: exactly the
+    wedge test of cast shadows with the light replaced by that vanishing point
+    (J. F. O'Brien and H. Farid, "Exposing photo manipulation with inconsistent
+    reflections", ACM Transactions on Graphics 31(1), 2012).
+    """
+    return check_shadows(constraints, width, height)
 
 
 # Vanishing points -----------------------------------------------------------

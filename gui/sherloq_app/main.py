@@ -24,6 +24,7 @@ TOOLS = {
     (0, 1): ("gui.sherloq_app.tools.general.digest", "DigestWidget", ('filename', 'image')),
     (0, 2): ("gui.sherloq_app.tools.general.editor", "EditorWidget", ()),
     (0, 3): ("gui.sherloq_app.tools.general.reverse", "ReverseWidget", ()),
+    (0, 4): ("gui.sherloq_app.tools.general.donor", "DonorWidget", ('filename', 'image')),
     (1, 0): ("gui.sherloq_app.tools.metadata.header", "HeaderWidget", ('filename',)),
     (1, 1): ("gui.sherloq_app.tools.metadata.exif", "ExifWidget", ('filename',)),
     (1, 2): ("gui.sherloq_app.tools.metadata.thumbnail", "ThumbWidget", ('filename', 'image')),

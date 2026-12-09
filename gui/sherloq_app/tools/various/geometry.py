@@ -1,7 +1,7 @@
 """Interactive shadow and perspective consistency checks.
 
-The user marks cast shadows (shadow point, then the object point casting it)
-and line segments that are parallel in the scene. The tool reports whether a
+The user marks cast shadows (shadow point, then the object point casting it),
+reflections in a flat mirror (reflected point, then the object point) and line segments that are parallel in the scene. The tool reports whether a
 single light source explains every shadow and whether each set of lines meets
 at one vanishing point. When the line sets follow perpendicular scene
 directions, their vanishing points also give the camera's focal length and
@@ -49,6 +49,8 @@ BAD_COLOR = QColor(255, 40, 40)
 FRONT_FILL = QColor(0, 220, 0, 60)
 BEHIND_FILL = QColor(60, 120, 255, 60)
 CAMERA_COLOR = QColor(255, 140, 0)
+REFLECT_COLOR = QColor(120, 255, 220)
+REFLECT_FILL = QColor(120, 255, 220, 50)
 
 
 class AnnotationView(DynamicView):
@@ -90,6 +92,8 @@ class GeometryWidget(ToolWidget):
         self.filename = filename
         self.height, self.width = image.shape[:2]
         self.shadows: list[geo.ShadowConstraint] = []
+        self.reflections: list[geo.ShadowConstraint] = []  # shadow = reflected point, obj = object point
+        self.reflect_check = None
         self.segments: dict[int, list[geo.Segment]] = {0: [], 1: [], 2: []}
         self.pending = None  # first click of the constraint being placed
         self.overlay = []
@@ -126,6 +130,32 @@ class GeometryWidget(ToolWidget):
         sl.addWidget(self.show_region)
         sl.addWidget(self.shadow_list)
         sl.addWidget(self.shadow_result)
+
+        # reflections panel
+        reflect_box = QGroupBox("Reflections (one flat mirror or water surface)")
+        self.add_reflection = QPushButton("Add Reflection")
+        self.add_reflection.setCheckable(True)
+        self.add_reflection.setToolTip("Click a point in the reflection, then the same point on the object.")
+        self.add_reflection.toggled.connect(lambda on: self._mode_changed(self.add_reflection, on))
+        self.reflect_tol = QSpinBox()
+        self.reflect_tol.setRange(1, 100)
+        self.reflect_tol.setValue(5)
+        self.reflect_tol.setSuffix(" px")
+        self.reflect_tol.setToolTip("How far off the object point may be (sets the wedge width).")
+        self.reflect_tol.valueChanged.connect(self._tolerance_changed)
+        self.reflect_list = QListWidget()
+        self.reflect_list.itemClicked.connect(lambda _: setattr(self, "last_list", "reflection"))
+        self.reflect_result = QLabel()
+        self.reflect_result.setWordWrap(True)
+        self.reflect_result.setTextFormat(Qt.RichText)
+        row = QHBoxLayout()
+        row.addWidget(self.add_reflection)
+        row.addWidget(QLabel("Tolerance:"))
+        row.addWidget(self.reflect_tol)
+        rl = QVBoxLayout(reflect_box)
+        rl.addLayout(row)
+        rl.addWidget(self.reflect_list)
+        rl.addWidget(self.reflect_result)
 
         # vanishing lines panel
         line_box = QGroupBox("Parallel lines (vanishing points)")
@@ -244,6 +274,7 @@ class GeometryWidget(ToolWidget):
 
         panel = QVBoxLayout()
         panel.addWidget(shadow_box, 1)
+        panel.addWidget(reflect_box, 1)
         panel.addWidget(line_box, 1)
         panel.addWidget(camera_box)
         panel.addWidget(sun_box)
@@ -266,14 +297,15 @@ class GeometryWidget(ToolWidget):
     # interaction -------------------------------------------------------------
 
     def _mode_changed(self, button, on):
-        other = self.add_line if button is self.add_shadow else self.add_shadow
-        if on and other.isChecked():
-            other.setChecked(False)
+        if on:
+            for other in (self.add_shadow, self.add_reflection, self.add_line):
+                if other is not button and other.isChecked():
+                    other.setChecked(False)
         self.pending = None
         self.redraw()
 
     def _on_click(self, x, y):
-        if not (self.add_shadow.isChecked() or self.add_line.isChecked()):
+        if not (self.add_shadow.isChecked() or self.add_reflection.isChecked() or self.add_line.isChecked()):
             return
         if self.pending is None:
             self.pending = (x, y)
@@ -282,6 +314,8 @@ class GeometryWidget(ToolWidget):
         first, self.pending = self.pending, None
         if self.add_shadow.isChecked():
             self.shadows.append(geo.ShadowConstraint(first, (x, y), self.shadow_tol.value()))
+        elif self.add_reflection.isChecked():
+            self.reflections.append(geo.ShadowConstraint(first, (x, y), self.reflect_tol.value()))
         else:
             self.current_set().append(geo.Segment(first, (x, y), self.line_tol.value()))
         self.update_results()
@@ -298,6 +332,8 @@ class GeometryWidget(ToolWidget):
     def _tolerance_changed(self):
         for c in self.shadows:
             c.tolerance = self.shadow_tol.value()
+        for c in self.reflections:
+            c.tolerance = self.reflect_tol.value()
         for segs in self.segments.values():
             for s in segs:
                 s.tolerance = self.line_tol.value()
@@ -308,6 +344,10 @@ class GeometryWidget(ToolWidget):
             row = self.shadow_list.currentRow()
             if 0 <= row < len(self.shadows):
                 del self.shadows[row]
+        elif self.last_list == "reflection":
+            row = self.reflect_list.currentRow()
+            if 0 <= row < len(self.reflections):
+                del self.reflections[row]
         elif self.last_list == "line":
             row = self.line_list.currentRow()
             if 0 <= row < len(self.current_set()):
@@ -317,6 +357,7 @@ class GeometryWidget(ToolWidget):
 
     def _clear(self):
         self.shadows.clear()
+        self.reflections.clear()
         for segs in self.segments.values():
             segs.clear()
         self.pending = None
@@ -331,11 +372,18 @@ class GeometryWidget(ToolWidget):
                 for k, segs in self.segments.items()
             },
             "perpendicular_sets": self.camera_check.isChecked(),
+            "reflections": [
+                {"reflection": list(c.shadow), "object": list(c.obj), "tolerance": c.tolerance} for c in self.reflections
+            ],
         }
 
     def from_dict(self, data: dict):
         self.shadows = [
             geo.ShadowConstraint(tuple(d["shadow"]), tuple(d["object"]), d.get("tolerance", 5)) for d in data.get("shadows", [])
+        ]
+        self.reflections = [
+            geo.ShadowConstraint(tuple(d["reflection"]), tuple(d["object"]), d.get("tolerance", 5))
+            for d in data.get("reflections", [])
         ]
         for k in self.segments:
             self.segments[k] = [
@@ -363,6 +411,7 @@ class GeometryWidget(ToolWidget):
 
     def update_results(self):
         self.shadow_check = geo.check_shadows(self.shadows, self.width, self.height) if self.shadows else None
+        self.reflect_check = geo.check_reflections(self.reflections, self.width, self.height) if self.reflections else None
         self.line_checks = {k: geo.check_vanishing(s) for k, s in self.segments.items() if s}
         self._refresh_lists()
         self._write_summary()
@@ -402,6 +451,12 @@ class GeometryWidget(ToolWidget):
         for i, c in enumerate(self.shadows):
             mark = "  <- suspect" if i in bad_shadows else ""
             self.shadow_list.addItem(f"#{i + 1}  shadow ({c.shadow[0]:.0f}, {c.shadow[1]:.0f})  wedge ±{np.degrees(c.half_angle):.1f}°{mark}")
+        rc = self.reflect_check
+        bad_reflections = set(rc.suspects) | {i for pair in rc.conflicts for i in pair} if rc and not rc.consistent else set()
+        self.reflect_list.clear()
+        for i, c in enumerate(self.reflections):
+            mark = "  <- suspect" if i in bad_reflections else ""
+            self.reflect_list.addItem(f"#{i + 1}  reflection ({c.shadow[0]:.0f}, {c.shadow[1]:.0f})  wedge ±{np.degrees(c.half_angle):.1f}°{mark}")
         k = self.set_combo.currentIndex()
         self.line_list.clear()
         res = self.line_checks.get(k)
@@ -439,6 +494,25 @@ class GeometryWidget(ToolWidget):
                 text += " Pairs that contradict each other: " + ", ".join(f"#{i + 1}/#{j + 1}" for i, j in c.conflicts) + "."
             self.shadow_result.setText(text)
         self.shadow_result.setTextFormat(Qt.RichText)
+
+        rc = self.reflect_check
+        if rc is None:
+            self.reflect_result.setText("No reflections marked.")
+        elif len(self.reflections) == 1:
+            self.reflect_result.setText("1 reflection: add at least one more to test consistency.")
+        elif rc.consistent:
+            self.reflect_result.setText(
+                f"<b>Consistent</b>: one flat mirror can explain all {len(self.reflections)} reflections "
+                "(their lines share the vanishing point of its normal)."
+            )
+        else:
+            text = f"<b style='color:#d00'>Inconsistent</b>: no single flat mirror explains all {len(self.reflections)} reflections."
+            if rc.suspects:
+                text += " Removing any one of " + ", ".join(f"#{i + 1}" for i in rc.suspects) + " restores consistency."
+            if rc.conflicts:
+                text += " Pairs that contradict each other: " + ", ".join(f"#{i + 1}/#{j + 1}" for i, j in rc.conflicts) + "."
+            text += " A curved or tilted second surface also breaks this test."
+            self.reflect_result.setText(text)
 
         parts = []
         for k, res in self.line_checks.items():
@@ -572,6 +646,22 @@ class GeometryWidget(ToolWidget):
             self._point(*s.shadow, color, True)
             self._point(*s.obj, color, False)
             self._label(*s.shadow, f"#{i + 1}", color)
+        rc = self.reflect_check
+        bad_r = set(rc.suspects) | {i for pair in rc.conflicts for i in pair} if rc and not rc.consistent else set()
+        if rc and rc.consistent and self.show_region.isChecked() and len(self.reflections) > 1:
+            if len(rc.front):
+                self._polygon(rc.front, REFLECT_FILL)
+            if len(rc.behind):
+                self._polygon(rc.behind, REFLECT_FILL)
+        for i, s in enumerate(self.reflections):
+            color = BAD_COLOR if i in bad_r else REFLECT_COLOR
+            behind = bool(rc and rc.consistent and not len(rc.front) and len(rc.behind))
+            for ray in s.boundary_rays(behind):
+                self._line(s.shadow, np.asarray(s.shadow) + ray * 3 * diag, color, 1.0, dashed=True)
+            self._line(s.shadow, s.obj, color, 2.5)
+            self._point(*s.shadow, color, False)
+            self._point(*s.obj, color, True)
+            self._label(*s.obj, f"R{i + 1}", color)
         for k, segs in self.segments.items():
             res = self.line_checks.get(k)
             base = SET_COLORS[k]
@@ -608,5 +698,11 @@ class GeometryWidget(ToolWidget):
                 for a, b in zip(ring[:-1], ring[1:]):
                     self._line(a, b, color, 1.5, z=3)
         if self.pending is not None:
-            color = SHADOW_COLOR if self.add_shadow.isChecked() else SET_COLORS[self.set_combo.currentIndex()]
+            color = (
+                SHADOW_COLOR
+                if self.add_shadow.isChecked()
+                else REFLECT_COLOR
+                if self.add_reflection.isChecked()
+                else SET_COLORS[self.set_combo.currentIndex()]
+            )
             self._point(*self.pending, color, True, 5)

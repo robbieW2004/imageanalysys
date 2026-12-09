@@ -53,6 +53,7 @@ class ToolTree(QTreeWidget):
                 self.tr("File Digest"),
                 self.tr("Hex Editor"),
                 self.tr("Similarity Search"),
+                self.tr("Donor Search"),
             ]
         )
         tool_infos.append(
@@ -67,9 +68,10 @@ class ToolTree(QTreeWidget):
                 self.tr(
                     "Browse online search services to find visually similar images"
                 ),
+                self.tr("Find the photo in a folder that a region was pasted from, where it sits there and how it was scaled and turned"),
             ]
         )
-        tool_progress.extend([3, 3, 2, 2])
+        tool_progress.extend([3, 3, 2, 2, 3])
 
         # [1]
         group_names.append(self.tr("[Metadata]"))
@@ -306,7 +308,7 @@ class ToolTree(QTreeWidget):
                     "Decode 3D images concealed inside crossed-eye autostereograms"
                 ),
                 self.tr(
-                    "Check that cast shadows share one light source and parallel edges one vanishing point; perpendicular edge sets give the focal length and optical centre (crops)"
+                    "Check that cast shadows share one light source, reflections one mirror and parallel edges one vanishing point; perpendicular edge sets give the focal length and optical centre (crops)"
                 ),
                 self.tr("Find regions without the camera's demosaicing (Bayer interpolation) pattern"),
                 self.tr("Check that the colour fringes of every region agree with one lens"),
