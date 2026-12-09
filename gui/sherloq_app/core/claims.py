@@ -12,6 +12,8 @@ lined up with the independent checks that can confirm or contradict it:
 * GPS clock versus camera clock
 * scene light from the exposure settings versus the sun at that time and
   place (``core.daylight``)
+* the editing record in the XMP metadata (``core.xmp_history``): saves that
+  wrote the image, pasted documents, retouched areas, AI source type
 
 Every row says which check produced it and how strong it is. Checks that need
 the analyst (shadows against the sun, sensor fingerprint against the claimed
@@ -247,7 +249,22 @@ def assess(image: np.ndarray, path: str) -> Report:
         else:
             rep.add(cclaim, "Signature", UNVERIFIED, cred.signature_detail[0].upper() + cred.signature_detail[1:] + ".")
 
-    # 4. place and device ------------------------------------------------------------------
+    # 4. XMP edit history ------------------------------------------------------------------
+    from gui.sherloq_app.core import xmp_history
+
+    xmp = xmp_history.analyse(data, facts)
+    strong = [f for f in xmp.findings if f.severity in (xmp_history.COMPOSITE, xmp_history.EDITED, xmp_history.INCONSISTENT)]
+    generated = [f for f in xmp.findings if f.severity == xmp_history.GENERATED]
+    for f in generated:
+        rep.add("Content source", "XMP " + f.title.lower(), INCONSISTENT if camera else INFO,
+                f.detail + (f" The EXIF names a camera ({camera})." if camera else ""))
+    for f in strong[:4]:
+        rep.add(claim, "XMP: " + f.title.lower(), INCONSISTENT, f.detail)
+    if not strong and xmp.severity == xmp_history.METADATA:
+        f = next(f for f in xmp.findings if f.severity == xmp_history.METADATA)
+        rep.add(claim, "XMP edit history", INFO, f.detail)
+
+    # 5. place and device ------------------------------------------------------------------
     if capture.has_place:
         rep.add(f"Taken at {capture.lat:.5f}, {capture.lon:.5f}", "GPS", INFO,
                 "Position from the metadata; the sun check in Shadows & Perspective tests it together with the time.")

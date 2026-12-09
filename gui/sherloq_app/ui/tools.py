@@ -81,6 +81,7 @@ class ToolTree(QTreeWidget):
                 self.tr("EXIF Full Dump"),
                 self.tr("Thumbnail Analysis"),
                 self.tr("Geolocation data"),
+                self.tr("XMP Edit History"),
             ]
         )
         tool_infos.append(
@@ -97,9 +98,13 @@ class ToolTree(QTreeWidget):
                 self.tr(
                     "Retrieve optional geolocation data and show it on a world map"
                 ),
+                self.tr(
+                    "Read the editing record in the XMP metadata: saves and what they changed, pasted documents, "
+                    "retouched areas, AI source type and disagreements with the EXIF"
+                ),
             ]
         )
-        tool_progress.extend([3, 3, 3, 2])
+        tool_progress.extend([3, 3, 3, 2, 3])
 
         # [2]
         group_names.append(self.tr("[Inspection]"))

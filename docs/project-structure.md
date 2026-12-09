@@ -61,12 +61,13 @@ gui/
       metadata.py           EXIF preview extraction and comparison
       claims.py             Claims versus evidence report
       daylight.py           Scene light from the exposure settings against the sun elevation at the claimed time and place
+      xmp_history.py        XMP edit history: saves and changed parts, document ancestors, retouch areas, IPTC source type
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
       mplimage.py           Large images on matplotlib axes (visible region only)
     tools/                  Feature widgets grouped by toolbox category
       general/
-      metadata/
+      metadata/             Header, EXIF, thumbnail, geolocation, XMP edit history
       inspection/
       detail/
       colors/
