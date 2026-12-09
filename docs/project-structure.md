@@ -42,6 +42,7 @@ gui/
       heights.py            Single view metrology: object heights from the horizon and vertical vanishing point
       intrinsics.py         Focal length and optical centre from orthogonal vanishing points
       plane.py              Plane rectification, measurements and rectangle checks from one rectangle
+      distortion.py         Lens distortion (division model) per straight edge and their consistency
       provenance.py         Donor search: RootSIFT matching of a region against a folder of photos
       eyes.py               Light direction from the specular highlights on the eyes
       signatures.py         File signatures, text and entropy checks for hidden data
