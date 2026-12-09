@@ -12,7 +12,9 @@ skips is invisible on screen yet travels with the file:
   bytes between segments that no decoder reads;
 * PNG specifics: chunk checksums that no longer match, data after the end of
   the compressed stream, rows beyond the declared height (the image is taller
-  than the header says), invalid row filter bytes;
+  than the header says), invalid row filter bytes, and messages spelled by
+  the sequence of row filter types (each row's filter is the encoder's free
+  choice and leaves the pixels unchanged);
 * BMP specifics: a gap between the headers and the pixels, nonzero row
   padding.
 
@@ -416,13 +418,78 @@ def _png_stream(report: FileReport, ihdr: tuple, stream: bytes) -> None:
         report.add(NOTE, f"Image data is {expected - len(raw):,} bytes short", "The file is truncated or damaged.")
     pos = 0
     bad = 0
+    types = []
     for r in rows:
-        if pos < len(raw) and raw[pos] > 4:
-            bad += 1
+        if pos < len(raw):
+            types.append(raw[pos])
+            if raw[pos] > 4:
+                bad += 1
         pos += r
     if bad:
         report.add(ALERT, f"{bad:,} rows with an invalid filter byte",
                    "Filter bytes must be 0 to 4; other values hold data that decoders reject or ignore.")
+    for label, kind, text in filter_messages(types):
+        report.add(ALERT, f"Message in the row filter types: {kind}",
+                   f"Read as {label}: {text!r}. Every row's filter type is the encoder's free choice and does not change "
+                   "the pixels, so a sequence of them can carry bits; encoders choose by a fixed rule or by size, which "
+                   "never spells out text.")
+        break
+    used = sorted(set(types))
+    if len(types) >= 16 and len(used) > 1:
+        counts = ", ".join(f"{_FILTER_NAMES.get(t, t)} {types.count(t):,}" for t in used)
+        report.structure.append(f"{'':>10}  row filters: {counts}")
+
+
+_FILTER_NAMES = {0: "None", 1: "Sub", 2: "Up", 3: "Average", 4: "Paeth"}
+
+
+def _wordy(text: bytes) -> bool:
+    """Text made of words: varied letters and spaces, not a repeated pattern."""
+    head = text[:64]
+    if len(head) < 12 or len(set(head)) < 8:
+        return False
+    letters = sum(1 for b in head if 65 <= b <= 90 or 97 <= b <= 122 or b == 32)
+    return letters >= 0.7 * len(head) and (b" " in head or len(set(head)) >= 16)
+
+
+def filter_messages(types: list[int]) -> list[tuple[str, str, str]]:
+    """Readable content in a PNG's sequence of row filter types, read as bits
+    in the usual ways (lowest bit of each type, type not None, two bits per
+    type, the second of two used types as 1), most or least significant bit
+    of each byte first: (reading, content kind, preview) per hit."""
+    from gui.sherloq_app.core.stego_extract import _classify
+
+    if len(types) < 64:
+        return []
+    t = [min(x, 255) for x in types]
+    used = sorted(set(t))
+    streams = [
+        ("lowest bit of each filter type", [x & 1 for x in t]),
+        ("filter type other than None as 1", [int(x != 0) for x in t]),
+        ("two bits per filter type", [b for x in t for b in ((x >> 1) & 1, x & 1)]),
+    ]
+    if len(used) == 2:
+        streams.append((f"{_FILTER_NAMES.get(used[1], used[1])} as 1, {_FILTER_NAMES.get(used[0], used[0])} as 0", [int(x == used[1]) for x in t]))
+    out = []
+    for label, bits in streams:
+        n = len(bits) // 8 * 8
+        if n < 64:
+            continue
+        for msb in (True, False):
+            data = bytearray()
+            for i in range(0, n, 8):
+                byte = 0
+                for j in range(8):
+                    byte |= bits[i + j] << (7 - j if msb else j)
+                data.append(byte)
+            kind, _score, start, _length = _classify(bytes(data), len(data))
+            body = bytes(data[start:])
+            if kind.startswith("text") and not _wordy(body[: max(printable_run(body), 1)]):
+                continue  # runs of one filter type read as 'UUUU' or 'TQTU': printable, but not words
+            if kind:
+                text = body[: max(printable_run(body), 16)].decode("latin-1")[:120]
+                out.append((f"{label}, {'most' if msb else 'least'} significant bit first", kind, text))
+    return out
 
 
 def _encoded(raw: bytes) -> bool:
