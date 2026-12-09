@@ -248,6 +248,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Composite Splicing"),
                 self.tr("Image Resampling"),
                 self.tr("Dense Copy-Move"),
+                self.tr("Glyph Clones"),
             ]
         )
         tool_infos.append(
@@ -259,9 +260,10 @@ class ToolTree(QTreeWidget):
                     "Estimate 2D pixel interpolation for detecting resampling traces"
                 ),
                 self.tr("Match every pixel (rotation invariant disks) to find small, smooth or rotated clones and object removal"),
+                self.tr("Find characters copied within a scanned or photographed document (edited figures on invoices, statements)"),
             ]
         )
-        tool_progress.extend([3, 2, 3, 2, 3])
+        tool_progress.extend([3, 2, 3, 2, 3, 3])
 
 
         # [8]
