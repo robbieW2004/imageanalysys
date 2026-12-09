@@ -89,6 +89,7 @@ TOOLS = {
     (11, 3): ("gui.sherloq_app.tools.stego.extract", "ExtractWidget", ('filename', 'image')),
     (11, 4): ("gui.sherloq_app.tools.stego.jpeg_stego", "JpegStegoWidget", ('filename', 'image')),
     (11, 5): ("gui.sherloq_app.tools.stego.palette", "PaletteWidget", ('filename', 'image')),
+    (11, 6): ("gui.sherloq_app.tools.stego.trackdots", "TrackingDotsWidget", ('filename', 'image')),
 }
 
 

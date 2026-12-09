@@ -52,6 +52,7 @@ gui/
       stego_extract.py      LSB message extraction over every common layout
       stego_jpeg.py         JPEG steganalysis: coefficient recovery, JSteg chi square, F5 calibration
       stego_palette.py      Palette steganalysis: position LSB tests in three palette orders, palette checks
+      trackdots.py          Printer tracking dots: yellow dot lattice, folded tile, DocuColor decoding
       c2pa.py               C2PA Content Credentials in JPEG, PNG, WebP, TIFF: JUMBF, CBOR, data hash, COSE signature
       dwt.py                2D wavelet transforms on all cores (same results as PyWavelets)
       metadata.py           EXIF preview extraction and comparison
@@ -70,7 +71,7 @@ gui/
       tampering/
       various/
       evidence/             Statistical tools that turn tool output into p values
-      stego/                Steganography: hidden data, hidden content, LSB, JPEG and palette steganalysis
+      stego/                Steganography: hidden data, hidden content, LSB, JPEG and palette steganalysis, printer tracking dots
   icons/                    Qt icons and static image assets
   models/                   Lightweight bundled ML models
   noiseprint/               Bundled Noiseprint implementation and weights
