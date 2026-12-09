@@ -17,6 +17,7 @@ import cv2 as cv
 import numpy as np
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QFileDialog,
     QFormLayout,
@@ -130,14 +131,17 @@ class HideWidget(ToolWidget):
         return H.png_bytes(self.cover)
 
     def run(self):
+        QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
             self.result = self.make()
         except Exception as e:  # noqa: BLE001, a setting the method cannot honour
+            QApplication.restoreOverrideCursor()
             self.result = None
             self.status.setText(f"<b>Cannot hide:</b> {html.escape(str(e))}")
             self.save_button.setEnabled(False)
             self.verify_button.setEnabled(False)
             return
+        QApplication.restoreOverrideCursor()
         n = ""
         if self.result.image is not None and self.result.image.shape == self.cover.shape:
             changed = int(np.count_nonzero(np.any((self.result.image != self.cover).reshape(self.cover.shape[0], self.cover.shape[1], -1), axis=2)))

@@ -417,6 +417,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Hide in Text Field"),
                 self.tr("Append Hidden File"),
                 self.tr("Classic Embedders"),
+                self.tr("Hide in JPEG Coefficients"),
+                self.tr("Hide in Palette"),
+                self.tr("Print Tracking Dots"),
+                self.tr("Adaptive Hiding (STC)"),
             ]
         )
         tool_infos.append(
@@ -429,9 +433,13 @@ class ToolTree(QTreeWidget):
                 self.tr("Hide a message in the file's text with invisible Unicode, zero width characters, whitespace or homoglyphs"),
                 self.tr("Append a file or a ZIP archive after the end of the image, where viewers ignore it"),
                 self.tr("Pixel value differencing, BPCS, stealth pnginfo and the dwtDct invisible watermark"),
+                self.tr("Write a JPEG whose DCT coefficients hold a message, the JSteg, F5 or OutGuess way"),
+                self.tr("EzStego: a message in the pixels' positions in a sorted palette (8 bit PNG)"),
+                self.tr("Print a Xerox DocuColor date, time and serial number code as faint yellow dots"),
+                self.tr("Content adaptive plus or minus one embedding with HILL costs and syndrome trellis codes"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3])
+        tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
 
         count = 0
         for i, group in enumerate(group_names):

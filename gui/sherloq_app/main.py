@@ -106,6 +106,10 @@ TOOLS = {
     (12, 5): ("gui.sherloq_app.tools.hiding.methods", "HideTextWidget", ('filename', 'image')),
     (12, 6): ("gui.sherloq_app.tools.hiding.methods", "HideAppendWidget", ('filename', 'image')),
     (12, 7): ("gui.sherloq_app.tools.hiding.methods", "HideClassicWidget", ('filename', 'image')),
+    (12, 8): ("gui.sherloq_app.tools.hiding.methods", "HideJpegWidget", ('filename', 'image')),
+    (12, 9): ("gui.sherloq_app.tools.hiding.methods", "HidePaletteWidget", ('filename', 'image')),
+    (12, 10): ("gui.sherloq_app.tools.hiding.methods", "HideDotsWidget", ('filename', 'image')),
+    (12, 11): ("gui.sherloq_app.tools.hiding.methods", "HideAdaptiveWidget", ('filename', 'image')),
 }
 HIDING_GROUP = 12
 

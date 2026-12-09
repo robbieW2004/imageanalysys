@@ -453,3 +453,165 @@ def verify_file(data: bytes) -> tuple[bool, str]:
 
     r = stego_file.analyse_bytes(data)
     return bool(r.findings), r.summary()
+
+
+# palette positions (EzStego) -----------------------------------------------------------
+
+
+def to_palette(image: np.ndarray, colors: int = 256) -> tuple[np.ndarray, np.ndarray]:
+    """Index map and RGB palette: quantized (median cut, Floyd Steinberg) unless
+    the image already has at most ``colors`` colours."""
+    from PIL import Image
+
+    from gui.sherloq_app.core import stego_palette as SP
+
+    img = np.asarray(image)
+    src = SP.load(None, img)
+    if src is not None and len(src.palette) <= colors:
+        return src.index.astype(np.int64), src.palette
+    rgb = img[..., 2::-1] if img.ndim == 3 else np.dstack([img] * 3)
+    p = Image.fromarray(np.ascontiguousarray(rgb)).quantize(colors=colors, method=Image.Quantize.MEDIANCUT)
+    pal = np.asarray(p.getpalette(), np.uint8).reshape(-1, 3)
+    idx = np.asarray(p).astype(np.int64)
+    return idx, pal[: max(int(idx.max()) + 1, 2)]
+
+
+def palette_png(index: np.ndarray, palette: np.ndarray) -> bytes:
+    from PIL import Image
+
+    im = Image.fromarray(index.astype(np.uint8), "P")
+    im.putpalette(palette.astype(np.uint8).ravel().tolist())
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=False)
+    return buf.getvalue()
+
+
+def _palette_slots(index: np.ndarray, palette: np.ndarray, order_name: str, password: str):
+    """Ranks of every pixel in the chosen order, the pixels that can carry a
+    bit (their rank has a partner) in embedding order, and the order."""
+    from gui.sherloq_app.core import stego_palette as SP
+
+    order = SP.path_order(palette) if order_name == "colour path" else SP.luminance_order(palette)
+    n = len(order)
+    rank = np.empty(n, np.int64)
+    rank[order] = np.arange(n)
+    r = rank[index.ravel()]
+    slots = np.flatnonzero(r < n - n % 2)
+    if password:
+        slots = np.random.default_rng(np.frombuffer(hashlib.sha256(b"EzStego" + password.encode()).digest(), np.uint32)).permutation(slots)
+    return r, slots, order
+
+
+def palette_embed(index: np.ndarray, palette: np.ndarray, payload: bytes, order_name: str = "colour path", password: str = "") -> np.ndarray:
+    """EzStego: every pixel's position in a sorted copy of the palette gets a
+    message bit in its lowest bit (the pixel then points at the neighbouring
+    colour of the sorted order). From the first pixel on, or in an order set
+    by a password. A 4 byte length comes first."""
+    r, slots, order = _palette_slots(index, palette, order_name, password)
+    bits = np.unpackbits(np.frombuffer(len(payload).to_bytes(4, "big") + payload, np.uint8)).astype(np.int64)
+    if len(bits) > len(slots):
+        raise ValueError(f"the message needs {len(bits) // 8:,} bytes, the image holds {len(slots) // 8 - 4:,}")
+    p = slots[: len(bits)]
+    flat = index.ravel().copy()
+    flat[p] = order[(r[p] & ~1) | bits]
+    return flat.reshape(index.shape)
+
+
+def palette_extract(index: np.ndarray, palette: np.ndarray, order_name: str = "colour path", password: str = "") -> bytes | None:
+    r, slots, _ = _palette_slots(index, palette, order_name, password)
+    if len(slots) < 32:
+        return None
+    n = int.from_bytes(np.packbits((r[slots[:32]] & 1).astype(np.uint8)).tobytes(), "big")
+    if 32 + 8 * n > len(slots):
+        return None
+    return np.packbits((r[slots[32 : 32 + 8 * n]] & 1).astype(np.uint8)).tobytes()
+
+
+def verify_palette(png: bytes, order_name: str) -> tuple[bool, str]:
+    """Palette Steganalysis on the file, and whether it flags the order used."""
+    import os
+    import tempfile
+
+    from gui.sherloq_app.core import stego_palette as SP
+
+    fd, path = tempfile.mkstemp(suffix=".png")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(png)
+        rep = SP.analyse(path)
+    finally:
+        os.remove(path)
+    name = "shortest colour path" if order_name == "colour path" else "luminance"
+    hit = next((o for o in rep.orders if o.name == name), None)
+    return bool(hit is not None and hit.flagged), rep.summary()
+
+
+# printer tracking dots ----------------------------------------------------------------
+
+
+def docucolor_grid(minute: int, hour: int, day: int, month: int, year: int, serial: str) -> np.ndarray:
+    """The Xerox DocuColor 8 x 15 dot grid as the EFF decoded it: row 0 and
+    column 0 hold odd parity, rows 1 to 7 carry weights 64 to 1, and the
+    columns (EFF numbering 1 to 15) minute 2, hour 5, day 6, month 7, year 8
+    and the serial number in two digit groups in columns 13, 12, 11 (and 14
+    for an eight digit serial)."""
+    digits = "".join(ch for ch in serial if ch.isdigit())
+    if len(digits) not in (6, 8):
+        raise ValueError("the serial number needs 6 or 8 digits")
+    groups = [int(digits[i : i + 2]) for i in range(0, len(digits), 2)]
+    vals = {2: minute, 5: hour, 6: day, 7: month, 8: year % 100, 13: groups[-3], 12: groups[-2], 11: groups[-1]}
+    if len(groups) == 4:
+        vals[14] = groups[0]
+    g = np.zeros((8, 15), np.uint8)
+    for c, v in vals.items():
+        if not 0 <= v < 128:
+            raise ValueError(f"value {v} does not fit 7 bits")
+        for k in range(7):
+            g[1 + k, c - 1] = (v >> (6 - k)) & 1
+    for r in range(1, 8):
+        if g[r, 1:].sum() % 2 == 0:
+            g[r, 0] = 1
+    for c in range(15):
+        if g[1:, c].sum() % 2 == 0:
+            g[0, c] = 1
+    return g
+
+
+def tracking_dots(
+    image: np.ndarray, grid: np.ndarray, dpi: float = 600, pitch_mm: float = 1.0, period=(20, 12), strength: int = 40,
+    dot_mm: float = 0.1,
+) -> np.ndarray:
+    """Print the grid as faint yellow dots (blue lowered by ``strength``) on
+    a lattice of ``pitch_mm``, repeated every ``period`` cells over the page,
+    as a colour laser printer does. Dots fall on paper only: on ink a yellow
+    dot is invisible anyway."""
+    img = np.asarray(image)
+    if img.ndim == 2:
+        img = cv.cvtColor(img, cv.COLOR_GRAY2BGR)
+    img = img[:, :, :3]
+    h, w = img.shape[:2]
+    p = dpi / 25.4 * pitch_mm
+    r = max(dpi / 25.4 * dot_mm, 0.6)
+    lay = np.zeros((h, w), np.uint8)
+    ys, xs = np.nonzero(grid)
+    off = p * 2
+    for ty in range(int(h / p / period[1]) + 2):
+        for tx in range(int(w / p / period[0]) + 2):
+            for gy, gx in zip(ys, xs):
+                x = (tx * period[0] + gx) * p + off
+                y = (ty * period[1] + gy) * p + off
+                if x < w and y < h:
+                    cv.circle(lay, (round(x * 4), round(y * 4)), round(r * 4), 255, -1, cv.LINE_AA, shift=2)
+    out = img.astype(np.float32)
+    paper = (out[:, :, 1] > 150) & (out[:, :, 2] > 150)
+    out[:, :, 0] -= strength * lay.astype(np.float32) / 255 * paper
+    return np.clip(np.rint(out), 0, 255).astype(np.uint8)
+
+
+def verify_dots(image: np.ndarray, dpi: float, expected: tuple) -> tuple[bool, str]:
+    from gui.sherloq_app.core import trackdots as TD
+
+    res = TD.analyse(image, dpi)
+    d = res.docucolor
+    got = None if d is None else (d.minute, d.hour, d.day, d.month, d.year, d.serial)
+    return got == expected, res.summary()

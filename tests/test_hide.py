@@ -132,8 +132,16 @@ def test_hiding_widgets_make_and_verify(app, tmp_path):
         M.HideTextWidget,
         M.HideAppendWidget,
         M.HideClassicWidget,
+        M.HidePaletteWidget,
+        M.HideDotsWidget,
+        M.HideAdaptiveWidget,
     ):
-        w = cls(path, img)
+        if cls is M.HideDotsWidget:
+            page = np.full((900, 1300, 3), (238, 243, 246), np.uint8)
+            cv.putText(page, "invoice total", (40, 200), cv.FONT_HERSHEY_SIMPLEX, 1.3, (30, 30, 30), 2)
+            w = cls(None, page)
+        else:
+            w = cls(path, img)
         if cls is M.HideImageWidget:
             w.secret.path = secret
         if cls is M.HideFaintWidget:
@@ -150,3 +158,33 @@ def test_hiding_widgets_make_and_verify(app, tmp_path):
             if w.result.verify is not None:
                 ok, text = w.result.verify()
                 assert ok, (cls.__name__, mode, text)
+
+
+@pytest.mark.parametrize("order", ["colour path", "luminance"])
+@pytest.mark.parametrize("password", ["", "pw"])
+def test_palette_embed_reads_back_and_is_flagged(order, password):
+    idx, pal = H.to_palette(_photo(12, (300, 400)), 128)
+    cap = int(np.count_nonzero(idx >= 0)) // 8 - 4
+    msg = bytes(np.random.default_rng(3).integers(0, 256, cap // 2, dtype=np.uint8))
+    out = H.palette_embed(idx, pal, msg, order, password)
+    # every pixel moves at most to the neighbouring colour of the order
+    assert np.count_nonzero(out != idx) <= 8 * (len(msg) + 4)
+    assert H.palette_extract(out, pal, order, password) == msg
+    if password:
+        assert H.palette_extract(out, pal, order, password + "x") != msg
+    flagged, text = H.verify_palette(H.palette_png(out, pal), order)
+    assert flagged, text
+    clean, _ = H.verify_palette(H.palette_png(idx, pal), order)
+    assert not clean
+
+
+@pytest.mark.parametrize("dpi", [300, 600])
+def test_tracking_dots_decode(dpi):
+    page = np.full((900, 1300, 3), (238, 243, 246), np.uint8)
+    for y in range(100, 880, 110):
+        cv.putText(page, "invoice total 1234.56 paid", (40, y), cv.FONT_HERSHEY_SIMPLEX, 1.3, (30, 30, 30), 2, cv.LINE_AA)
+    grid = H.docucolor_grid(42, 14, 9, 11, 2024, "21052857")
+    out = H.tracking_dots(page, grid, dpi, strength=30)
+    assert np.abs(out[..., 1:].astype(int) - page[..., 1:]).max() == 0  # only blue changes: yellow
+    ok, text = H.verify_dots(out, dpi, (42, 14, 9, 11, 2024, "21052857"))
+    assert ok, text

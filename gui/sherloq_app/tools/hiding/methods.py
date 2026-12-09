@@ -11,6 +11,7 @@ import numpy as np
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QLabel,
     QLineEdit,
     QPlainTextEdit,
     QPushButton,
@@ -436,4 +437,250 @@ class HideClassicWidget(HideWidget):
         return ok, (
             f"Invisible Watermark read at {len(bits)} bits: {wrong} wrong, match z {z:.1f}, text {html.escape(repr(text))}. "
             "The tool's blind search may report another period: ASCII text repeats every 8 bits."
+        )
+
+
+class HideJpegWidget(HideWidget):
+    title = "Hide in JPEG Coefficients"
+    explanation = (
+        "Hides a message in the quantized DCT coefficients and writes a JPEG, the way JSteg (LSB of every "
+        "coefficient but 0 and 1, from the first block on), F5 (password order, matrix encoding, magnitudes only "
+        "lowered) and OutGuess (password order, then the histogram restored) do. A JPEG cover keeps its own "
+        "coefficients; other images are compressed first. JPEG Steganalysis attacks all three."
+    )
+
+    def build(self, form):
+        from gui.sherloq_app.core import hide_jpeg as HJ
+
+        self.method = _combo(list(HJ.METHODS), "F5")
+        self.message = QPlainTextEdit("This message lives in the DCT coefficients.")
+        self.message.setMaximumHeight(90)
+        self.file = FilePicker("Hide a file instead...")
+        self.password = QLineEdit("correct horse battery staple")
+        self.quality = _spin(50, 98, 90, " (non JPEG covers)")
+        self.capacity = QLabel("")
+        self.capacity.setWordWrap(True)
+        form.addRow("Method", self.method)
+        form.addRow("Message", self.message)
+        form.addRow("File", self.file)
+        form.addRow("Password", self.password)
+        form.addRow("Quality", self.quality)
+        form.addRow("Capacity", self.capacity)
+        self.method.currentIndexChanged.connect(self.show_capacity)
+        self.quality.valueChanged.connect(self.show_capacity)
+        self._jpeg = None
+        self.show_capacity()
+
+    def _cover_jpeg(self):
+        from gui.sherloq_app.core import jpeg_codec as J
+
+        key = self.quality.value()
+        if self._jpeg is None or (self._jpeg[2] and self._jpeg[3] != key):
+            data = self.source_bytes() if self.filename else None
+            j, note = J.load_cover(data, self.cover[:, :, :3] if self.cover.ndim == 3 else self.cover, key)
+            self._jpeg = (J.write(j), note, "compressed" in note or "pixels" in note, key)
+        return self._jpeg
+
+    def show_capacity(self):
+        from gui.sherloq_app.core import hide_jpeg as HJ
+        from gui.sherloq_app.core import jpeg_codec as J
+
+        try:
+            data, note, _, _ = self._cover_jpeg()
+            cap = HJ.capacity(J.read(data), self.method.currentText())
+            self.capacity.setText(f"about {cap:,} bytes with {self.method.currentText()}; cover: {note}.")
+        except Exception as e:  # noqa: BLE001
+            self.capacity.setText(f"no capacity: {e}")
+
+    def make(self):
+        from gui.sherloq_app.core import hide_jpeg as HJ
+        from gui.sherloq_app.core import jpeg_codec as J
+
+        payload = message_bytes(self.message.toPlainText(), self.file.path)
+        method = self.method.currentText()
+        pw = self.password.text()
+        if method != "JSteg" and not pw:
+            raise ValueError("enter a password")
+        cover_data, note, _, _ = self._cover_jpeg()
+        j = J.read(cover_data)
+        what = HJ.embed(j, method, payload, pw)
+        data = J.write(j)
+        out = J.decode(data)
+
+        def verify():
+            back = HJ.extract(J.read(data), method, pw)
+            return back == payload, f"Read back: {len(back or b''):,} bytes.<br>" + _jpeg_detector(data, method)
+
+        return Result(data, "jpg", out, verify, f"{what} Cover: {note}.")
+
+
+def _jpeg_detector(data: bytes, method: str) -> str:
+    """JPEG Steganalysis on the written file, and whether it flags the method."""
+    import tempfile
+
+    from gui.sherloq_app.core import stego_jpeg as SJ
+    from gui.sherloq_app.core.jpeg import file_tables
+
+    fd, path = tempfile.mkstemp(suffix=".jpg")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        tables = file_tables(path)
+        r = SJ.analyse(cv.imread(path), tables[0], "the file's own table.", SJ.file_luma(path))
+    finally:
+        os.remove(path)
+    flagged = {
+        "JSteg": r.jsteg_extent >= 0.05,
+        "F5": r.beta >= SJ.BETA_FLAG,
+        "OutGuess": r.og_measurable and r.og_score >= SJ.OG_FLAG,
+    }[method]
+    head = (
+        f"<b>JPEG Steganalysis flags the {method} embedding.</b>"
+        if flagged
+        else f"<b>JPEG Steganalysis does not flag the {method} embedding</b> (short messages, and F5 with matrix "
+        "encoding, change too few coefficients)."
+    )
+    return head + "<br>" + r.summary()
+
+
+class HidePaletteWidget(HideWidget):
+    title = "Hide in Palette"
+    explanation = (
+        "EzStego: the palette is sorted so neighbours look alike, and each pixel's position in that order gets a "
+        "message bit in its lowest bit, so a pixel only ever moves to the neighbouring colour. Writes an 8 bit "
+        "PNG; true colour images are reduced to a palette first. Without a password the bits run from the first "
+        "pixel on, as EzStego does. Palette Steganalysis tests the same orders (its colour path approximates "
+        "EzStego's own sort)."
+    )
+
+    def build(self, form):
+        self.order = _combo(["colour path", "luminance"])
+        self.message = QPlainTextEdit("Hidden in the order of the palette.")
+        self.message.setMaximumHeight(90)
+        self.file = FilePicker("Hide a file instead...")
+        self.password = QLineEdit("")
+        self.password.setPlaceholderText("empty: sequential, as EzStego")
+        self.colors = _spin(16, 256, 256, " colours")
+        form.addRow("Sorted by", self.order)
+        form.addRow("Message", self.message)
+        form.addRow("File", self.file)
+        form.addRow("Password", self.password)
+        form.addRow("Palette size", self.colors)
+
+    def make(self):
+        payload = message_bytes(self.message.toPlainText(), self.file.path)
+        idx, pal = H.to_palette(self.cover[:, :, :3] if self.cover.ndim == 3 else self.cover, self.colors.value())
+        order, pw = self.order.currentText(), self.password.text()
+        out_idx = H.palette_embed(idx, pal, payload, order, pw)
+        png = H.palette_png(out_idx, pal)
+        out = cv.cvtColor(pal[out_idx].astype(np.uint8), cv.COLOR_RGB2BGR)
+        changed = int(np.count_nonzero(out_idx != idx))
+
+        def verify():
+            import io
+
+            from PIL import Image
+
+            with Image.open(io.BytesIO(png)) as im:
+                back_idx = np.asarray(im).astype(np.int64)
+                back_pal = np.asarray(im.getpalette(), np.uint8).reshape(-1, 3)[: len(pal)]
+            back = H.palette_extract(back_idx, back_pal, order, pw)
+            flagged, text = H.verify_palette(png, order)
+            head = (
+                f"<b>Palette Steganalysis flags the {order} order.</b>"
+                if flagged
+                else f"<b>Palette Steganalysis does not flag the {order} order</b> (too short a message)."
+            )
+            return back == payload, f"Read back: {len(back or b''):,} bytes.<br>{head}<br>{text}"
+
+        return Result(png, "png", out, verify, f"{len(pal)} colours; {changed:,} pixels moved to the neighbouring colour.")
+
+
+class HideDotsWidget(HideWidget):
+    title = "Print Tracking Dots"
+    explanation = (
+        "Prints the Xerox DocuColor tracking code over the page as faint yellow dots on a 1 mm lattice, repeated "
+        "across the page as a colour laser printer does: date, time and serial number in a 15 x 8 grid with odd "
+        "parity (the layout the EFF decoded). Use it on a scan or document image; Printer Tracking Dots reads it "
+        "back. Saved as PNG: JPEG chroma subsampling smears dots this small."
+    )
+
+    def build(self, form):
+        from PySide6.QtCore import QDateTime
+        from PySide6.QtWidgets import QDateTimeEdit
+
+        self.when = QDateTimeEdit(QDateTime.currentDateTime())
+        self.when.setDisplayFormat("yyyy-MM-dd HH:mm")
+        self.serial = QLineEdit("21052857")
+        self.dpi = _spin(150, 1200, 600, " dpi")
+        self.strength = _spin(5, 120, 30, " levels of blue")
+        form.addRow("Printed", self.when)
+        form.addRow("Serial (6 or 8 digits)", self.serial)
+        form.addRow("Page resolution", self.dpi)
+        form.addRow("Dot strength", self.strength)
+
+    def make(self):
+        dt = self.when.dateTime()
+        d, t = dt.date(), dt.time()
+        serial = "".join(ch for ch in self.serial.text() if ch.isdigit())
+        grid = H.docucolor_grid(t.minute(), t.hour(), d.day(), d.month(), d.year(), serial)
+        dpi = self.dpi.value()
+        rgb = self.cover if self.cover.ndim == 2 else self.cover[:, :, 1:3].min(axis=2)
+        if np.mean(rgb > 150) < 0.2:
+            raise ValueError("the image has little light paper area: the dots go on paper, use a scan of a page")
+        out = H.tracking_dots(self.cover, grid, dpi, strength=self.strength.value())
+        expected = (t.minute(), t.hour(), d.day(), d.month(), d.year(), serial[2:] if serial[:2] == "00" and len(serial) == 8 else serial)
+        return Result(
+            H.png_bytes(out), "png", out, lambda: H.verify_dots(out, dpi, expected), "Dots only fall on paper (light) areas."
+        )
+
+
+class HideAdaptiveWidget(HideWidget):
+    title = "Adaptive Hiding (STC)"
+    explanation = (
+        "Modern content adaptive steganography: every pixel gets a cost (HILL: cheap in noisy texture, dear in "
+        "smooth areas) and a syndrome trellis code finds the cheapest plus or minus one changes that carry the "
+        "message, often several bits per change. Only the password reads it back. Sherloq has no detector for "
+        "this: LSB Steganalysis targets LSB replacement. Show the changes amplified to see where it writes."
+    )
+
+    def build(self, form):
+        from gui.sherloq_app.core import hide_adaptive as A
+
+        self.message = QPlainTextEdit("Written where the picture is busiest.")
+        self.message.setMaximumHeight(90)
+        self.file = FilePicker("Hide a file instead...")
+        self.password = QLineEdit("correct horse battery staple")
+        cap = QLabel(f"about {A.capacity(self.cover):,} bytes (half a bit per pixel and channel used, at most "
+                     f"{A.MAX_ELEMENTS:,} values); short messages are far harder to find")
+        cap.setWordWrap(True)
+        form.addRow("Message", self.message)
+        form.addRow("File", self.file)
+        form.addRow("Password", self.password)
+        form.addRow("Capacity", cap)
+
+    def make(self):
+        from gui.sherloq_app.core import hide_adaptive as A
+
+        payload = message_bytes(self.message.toPlainText(), self.file.path)
+        pw = self.password.text()
+        if not pw:
+            raise ValueError("enter a password")
+        base = self.cover[:, :, :3] if self.cover.ndim == 3 and self.cover.shape[2] == 4 else self.cover
+        out, changed, rate = A.embed(base, payload, pw)
+        if self.cover.ndim == 3 and self.cover.shape[2] == 4:
+            out = np.dstack([out, self.cover[:, :, 3]])
+
+        def verify():
+            back = A.extract(out[:, :, :3] if out.ndim == 3 and out.shape[2] == 4 else out, pw)
+            return back == payload, (
+                f"Read back with the password: {len(back or b''):,} bytes.<br><b>LSB Steganalysis</b> (made for LSB "
+                "replacement, blind to plus or minus one changes):<br>" + H.verify_lsb_estimate(out)
+            )
+
+        bits = 8 * len(payload)
+        return Result(
+            H.png_bytes(out), "png", out, verify,
+            f"{changed:,} values changed for {bits:,} bits ({bits / max(changed, 1):.1f} bits per change), "
+            f"{rate:.3f} bits per used value.",
         )
