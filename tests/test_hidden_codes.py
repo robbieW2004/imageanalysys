@@ -92,3 +92,14 @@ def test_barcode_in_lsb_and_visible_qr_is_not_hidden():
     r = H.search(vis)
     assert r.codes and not r.hidden and r.codes[0].text == "visible code"
     assert "visible in Image" in r.summary_lines()[0]
+
+
+def test_one_pixel_module_qr_found_through_finder_patterns():
+    img = _photo(4)
+    q = _qr("tiny modules", 1)
+    r = H.search(_put_lsb(img, q, 77, 133, 1))
+    assert [c.text for c in r.hidden] == ["tiny modules"]
+    x0, y0, x1, y1 = r.hidden[0].box
+    assert abs(x0 - 133) < 8 and abs(y0 - 77) < 8
+    noise = ((np.random.default_rng(0).random((400, 400)) > 0.5) * 255).astype(np.uint8)
+    assert H.small_module_regions(noise) == []

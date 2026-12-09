@@ -6,7 +6,9 @@ picture at a contrast of a few levels. Each is invisible in the image and
 plain in the right view. Every view below is searched with OpenCV's QR code
 detector (finder patterns, with an ArUco based fallback) and its 1D barcode
 detector (EAN, UPC, Code 128 and others, at full, half and quarter size since
-it only reads bars of a certain width); a code that decodes is reported
+it only reads bars of a certain width; only in the image and the exact bit
+planes, since striped texture in other views can pass a barcode's mod 10
+check digit); a code that decodes is reported
 with the view and position.
 
 Views: the image and each channel as they are; bit planes 0 to 3 of every
@@ -14,6 +16,11 @@ channel and all planes of a non constant alpha channel, also inverted
 (a code stored with 1 for dark modules shows reversed); palette index
 parity; and a contrast view (the residual against a wide blur, cut at zero)
 that shows codes added at a few levels where the picture is flat.
+
+QR codes with one pixel per module are too fine for the detector: bit
+planes are also searched for the QR finder pattern itself (9 x 9 pixels with
+its separator, matched exactly), and where three sit together that region
+is enlarged four times and decoded.
 
 QR codes and EAN or UPC barcodes carry error detection, so random texture
 does not decode as a code by chance.
@@ -117,7 +124,7 @@ class _Detectors:
         self.qr_plain = cv.QRCodeDetector()
         self.bar = cv.barcode.BarcodeDetector()
 
-    def run(self, img: np.ndarray) -> list[tuple[str, str, np.ndarray]]:
+    def run(self, img: np.ndarray, barcodes: bool = True) -> list[tuple[str, str, np.ndarray]]:
         out = []
         for det in (self.qr, self.qr_plain):
             try:
@@ -131,7 +138,7 @@ class _Detectors:
             if out:
                 break
         # the 1D detector only decodes bars of a certain width: try three scales
-        for scale in (1.0, 0.5, 0.25):
+        for scale in (1.0, 0.5, 0.25) if barcodes else ():
             if min(img.shape[:2]) * scale < 48:
                 break
             small = img if scale == 1 else cv.resize(img, None, fx=scale, fy=scale, interpolation=cv.INTER_AREA)
@@ -150,6 +157,61 @@ class _Detectors:
         return out
 
 
+def _finder_template() -> np.ndarray:
+    """A QR finder pattern at one pixel per module with its light separator,
+    as image values (dark 0, light 255)."""
+    t = np.full((9, 9), 255, np.float32)
+    t[1:8, 1:8] = 0
+    t[2:7, 2:7] = 255
+    t[3:6, 3:6] = 0
+    return t
+
+
+FINDER = _finder_template()
+FINDER_MISMATCH = 2  # pixels of the 81 that may differ
+
+
+def small_module_regions(plane: np.ndarray, pad: int = 12) -> list[tuple[int, int, int, int]]:
+    """Regions holding three or more exact QR finder patterns at one pixel
+    per module (random bits match all 81 pixels with probability 2^-81)."""
+    if min(plane.shape) < 21:
+        return []
+    d = cv.matchTemplate(plane.astype(np.float32), FINDER, cv.TM_SQDIFF) / (255.0**2)
+    ys, xs = np.nonzero(d <= FINDER_MISMATCH + 0.5)
+    if len(ys) < 3:
+        return []
+    pts = np.stack([xs + 4, ys + 4], 1)
+    regions = []
+    used = np.zeros(len(pts), bool)
+    for i in range(len(pts)):  # group finder centres lying within a code's span
+        if used[i]:
+            continue
+        near = np.flatnonzero(np.abs(pts - pts[i]).max(1) <= 180)
+        used[near] = True
+        if len(near) >= 3:
+            x0, y0 = pts[near].min(0) - 4 - pad
+            x1, y1 = pts[near].max(0) + 5 + pad
+            regions.append((max(0, x0), max(0, y0), min(plane.shape[1], x1), min(plane.shape[0], y1)))
+    return regions[:8]
+
+
+def _small_codes(det: "_Detectors", plane: np.ndarray) -> list[tuple[str, str, np.ndarray]]:
+    out = []
+    for x0, y0, x1, y1 in small_module_regions(plane):
+        crop = cv.copyMakeBorder(plane[y0:y1, x0:x1], 8, 8, 8, 8, cv.BORDER_CONSTANT, value=255)
+        big = cv.resize(crop, None, fx=4, fy=4, interpolation=cv.INTER_NEAREST)
+        for kind, text, pts in det.run(big):
+            if kind == "QR":
+                out.append((kind, text, pts / 4 - 8 + np.array([x0, y0], np.float32)))
+    return out
+
+
+def _inside(pts: np.ndarray, shape, margin: float = 0.02) -> bool:
+    h, w = shape[:2]
+    m = margin * max(h, w)
+    return bool((pts[:, 0] >= -m).all() and (pts[:, 0] <= w + m).all() and (pts[:, 1] >= -m).all() and (pts[:, 1] <= h + m).all())
+
+
 def search(image: np.ndarray, palette_index: np.ndarray | None = None, progress=None) -> CodeReport:
     img = np.asarray(image)
     scale = 1.0
@@ -163,7 +225,14 @@ def search(image: np.ndarray, palette_index: np.ndarray | None = None, progress=
     all_views = list(views(img, palette_index))
     for i, (name, v, plain) in enumerate(all_views):
         report.views.append(name)
-        for kind, text, pts in det.run(v):
+        # barcodes have only a mod 10 check digit, and striped texture in the
+        # channel and contrast views can read as one: they are searched in the
+        # image itself and in the exact bit planes only
+        exact = "bit plane" in name or "parity" in name
+        found = [f for f in det.run(v, barcodes=plain or exact) if _inside(f[2], v.shape)]
+        if not found and not plain and ("bit plane" in name or "parity" in name):
+            found = _small_codes(det, v)
+        for kind, text, pts in found:
             key = (kind, text)
             code = Code(name, kind, text, pts / scale, not plain)
             if key not in seen:
