@@ -54,6 +54,8 @@ MIN_SNOW_LINES = 2
 
 # Latin look-alikes in Cyrillic and Greek
 HOMOGLYPHS = set("аеорсухіјѕԁԛԝӏһԍАВЕКМНОРСТУХІЈЅοαυνκιτρΑΒΕΖΗΙΚΜΝΟΡΤΥΧ")
+# the substitution the encoder uses (each Latin letter here carries one bit)
+SUBSTITUTE = dict(zip("aeopcyxijsdqwhABEKMHOPCTXIJS", "аеорсухіјѕԁԛԝһАВЕКМНОРСТХІЈЅ"))
 
 # SNOW's fixed Huffman table for ASCII (codes for bytes 0 to 255), from
 # huffcode.h of SNOW by Matthew Kwan, Copyright (C) 1999, Apache License 2.0
@@ -549,8 +551,8 @@ def analyse_text(source: str, text: str, report: TextReport) -> None:
         report.hidden.append(Hidden(source, "Trailing whitespace (SNOW)", lines, msg, note))
     words = homoglyph_words(text)
     if words:
-        bits = [1 if c in HOMOGLYPHS else 0 for w in re.findall(r"\w+", text) for c in w if c in HOMOGLYPHS or c.lower() in "aeopcyxijsdqwlhgbkmnt"]
-        msg = _utf8(_bits_to_bytes(bits))
+        bits = [1 if c in HOMOGLYPHS else 0 for c in text if c in HOMOGLYPHS or c in SUBSTITUTE]
+        msg = _utf8(_bits_to_bytes(bits).rstrip(b"\x00"))  # unused letters read as zero bits
         report.hidden.append(
             Hidden(source, "Homoglyphs (Cyrillic or Greek letters in Latin words)", sum(c in HOMOGLYPHS for w in words for c in w), msg, ", ".join(words[:6]))
         )
@@ -621,3 +623,81 @@ def visible(text: str, limit: int = 2000) -> str:
             out.append(c)
     s = "".join(out)
     return re.sub(r" +(?=\n|$)", lambda m: "·" * len(m.group()), s) + ("…" if len(text) > limit else "")
+
+
+# encoders (the Hiding tools write with these) ------------------------------------
+
+
+def encode_tags(cover: str, message: str) -> str:
+    """ASCII message as tag characters after the first word of the cover."""
+    tags = "".join(chr(0xE0000 + ord(c)) for c in message if 0x20 <= ord(c) < 0x7F)
+    i = cover.find(" ")
+    return cover + tags if i < 0 else cover[:i] + tags + cover[i:]
+
+
+def encode_selectors(cover: str, data: bytes, base: str = "\U0001f600") -> str:
+    """Paul Butler's scheme: one variation selector per byte after a base character."""
+    sel = "".join(chr(0xFE00 + b) if b < 16 else chr(0xE0100 + b - 16) for b in data)
+    return cover + " " + base + sel
+
+
+def encode_zero_width(cover: str, data: bytes, zero: str = "\u200b", one: str = "\u200c") -> str:
+    """Binary, most significant bit first, inside the cover after its first word."""
+    seq = "".join(one if b == "1" else zero for byte in data for b in format(byte, "08b"))
+    i = cover.find(" ")
+    return cover + seq if i < 0 else cover[:i] + seq + cover[i:]
+
+
+def encode_stegcloak(cover: str, message: str) -> str:
+    """A StegCloak stream without encryption: LZUTF8 (literals only, a valid
+    stream), complemented, two bits per character after the mode flag, with
+    the run compression of the pair U+200C, U+200D. Needs two words."""
+    if " " not in cover.strip():
+        raise ValueError("StegCloak needs a cover of at least two words")
+    z = [chr(c) for c in STEGCLOAK]
+    payload = bytes(255 - b for b in message.encode("utf-8"))
+    bits = "".join(format(b, "08b") for b in payload)
+    stream = z[2] + "".join(z[int(bits[i : i + 2], 2)] for i in range(0, len(bits), 2))
+    shrunk = z[0] + stream.replace(z[1] * 2, z[5]).replace(z[0] * 2, z[4])
+    words = cover.split(" ")
+    return " ".join(words[:1] + [shrunk + words[1]] + words[2:])
+
+
+def encode_snow(cover: str, data: bytes, per_line: int = 6) -> str:
+    """SNOW without compression or encryption: a start tab, then three bits
+    (first bit lowest) per run of 0 to 7 spaces, tabs between runs. Lines are
+    added to the cover as needed."""
+    bits = [int(b) for byte in data for b in format(byte, "08b")]
+    bits += [0] * (-len(bits) % 3)
+    groups = [bits[i] | bits[i + 1] << 1 | bits[i + 2] << 2 for i in range(0, len(bits), 3)]
+    lines = cover.split("\n")
+    need = -(-len(groups) // per_line)
+    lines += [""] * max(0, need - len(lines))
+    out = []
+    for i, line in enumerate(lines):
+        chunk = groups[i * per_line : (i + 1) * per_line]
+        ws = "\t" if i == 0 else ""
+        ws += "\t".join(" " * g for g in chunk)
+        if chunk and chunk[-1] == 0:
+            ws += "\t"
+        out.append(line.rstrip(" \t") + ws)
+    return "\n".join(out)
+
+
+def homoglyph_capacity(cover: str) -> int:
+    return sum(c in SUBSTITUTE for c in cover)
+
+
+def encode_homoglyphs(cover: str, data: bytes) -> str:
+    """One bit per substitutable Latin letter: 1 = its Cyrillic look-alike."""
+    bits = [int(b) for byte in data for b in format(byte, "08b")]
+    if len(bits) > homoglyph_capacity(cover):
+        raise ValueError(f"the cover holds {homoglyph_capacity(cover) // 8} bytes; {len(data)} needed")
+    out, k = [], 0
+    for c in cover:
+        if c in SUBSTITUTE and k < len(bits):
+            out.append(SUBSTITUTE[c] if bits[k] else c)
+            k += 1
+        else:
+            out.append(c)
+    return "".join(out)

@@ -405,6 +405,34 @@ class ToolTree(QTreeWidget):
         )
         tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
 
+        # [12]
+        group_names.append(self.tr("[Hiding]"))
+        tool_names.append(
+            [
+                self.tr("Hide QR Code"),
+                self.tr("Hide LSB Message"),
+                self.tr("Hide with Password"),
+                self.tr("Hide Image in Image"),
+                self.tr("Faint Overlay"),
+                self.tr("Hide in Text Field"),
+                self.tr("Append Hidden File"),
+                self.tr("Classic Embedders"),
+            ]
+        )
+        tool_infos.append(
+            [
+                self.tr("Write a QR code or EAN-13 barcode into one bit plane of a channel or the alpha channel"),
+                self.tr("Write a message or file into the lowest bits, in any channel order and bit layout, by replacement or LSB matching"),
+                self.tr("Scatter a message over pixels chosen by a password; only the password reads it back"),
+                self.tr("Hide a picture in the top bits of another picture's low bits"),
+                self.tr("Add text or a QR code at a contrast too low to see, where a contrast stretch reveals it"),
+                self.tr("Hide a message in the file's text with invisible Unicode, zero width characters, whitespace or homoglyphs"),
+                self.tr("Append a file or a ZIP archive after the end of the image, where viewers ignore it"),
+                self.tr("Pixel value differencing, BPCS, stealth pnginfo and the dwtDct invisible watermark"),
+            ]
+        )
+        tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3])
+
         count = 0
         for i, group in enumerate(group_names):
             group_item = QTreeWidgetItem()

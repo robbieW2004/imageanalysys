@@ -58,6 +58,7 @@ gui/
       stego_bpcs.py         BPCS steganalysis: emptied complexity band above alpha0 per bit plane, block read out
       stego_text.py         Text steganography: tag characters, variation selectors, zero width, SNOW, homoglyphs
       hidden_codes.py       Hidden codes: QR and barcodes in bit planes, alpha, palette parity, contrast residual
+      hide.py               Hiding: codes in bit planes, LSB layouts, password scattering, image in image, text fields, appended files
       c2pa.py               C2PA Content Credentials in JPEG, PNG, WebP, TIFF: JUMBF, CBOR, data hash, COSE signature
       dwt.py                2D wavelet transforms on all cores (same results as PyWavelets)
       metadata.py           EXIF preview extraction and comparison
@@ -81,6 +82,7 @@ gui/
       various/
       evidence/             Statistical tools that turn tool output into p values
       stego/                Steganography: hidden data, hidden content, LSB, JPEG and palette steganalysis, printer tracking dots, invisible watermark, PVD and BPCS
+      hiding/               Hiding (also the Hide menu): tools that hide data in the image, each verified by its detector
   icons/                    Qt icons and static image assets
   models/                   Lightweight bundled ML models
   noiseprint/               Bundled Noiseprint implementation and weights

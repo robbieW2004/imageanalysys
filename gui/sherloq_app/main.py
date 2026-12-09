@@ -98,7 +98,16 @@ TOOLS = {
     (11, 9): ("gui.sherloq_app.tools.stego.bpcs", "BPCSWidget", ('filename', 'image')),
     (11, 10): ("gui.sherloq_app.tools.stego.text_stego", "TextStegoWidget", ('filename',)),
     (11, 11): ("gui.sherloq_app.tools.stego.hidden_codes", "HiddenCodesWidget", ('filename', 'image')),
+    (12, 0): ("gui.sherloq_app.tools.hiding.methods", "HideCodeWidget", ('filename', 'image')),
+    (12, 1): ("gui.sherloq_app.tools.hiding.methods", "HideLsbWidget", ('filename', 'image')),
+    (12, 2): ("gui.sherloq_app.tools.hiding.methods", "HideKeyedWidget", ('filename', 'image')),
+    (12, 3): ("gui.sherloq_app.tools.hiding.methods", "HideImageWidget", ('filename', 'image')),
+    (12, 4): ("gui.sherloq_app.tools.hiding.methods", "HideFaintWidget", ('filename', 'image')),
+    (12, 5): ("gui.sherloq_app.tools.hiding.methods", "HideTextWidget", ('filename', 'image')),
+    (12, 6): ("gui.sherloq_app.tools.hiding.methods", "HideAppendWidget", ('filename', 'image')),
+    (12, 7): ("gui.sherloq_app.tools.hiding.methods", "HideClassicWidget", ('filename', 'image')),
 }
+HIDING_GROUP = 12
 
 
 class MainWindow(QMainWindow):
@@ -255,6 +264,18 @@ class MainWindow(QMainWindow):
         window_menu.addSeparator()
         window_menu.addAction(close_action)
 
+        # the Hiding group again as a menu: tools that hide data in the loaded image
+        self.hide_menu = self.menuBar().addMenu(self.tr("H&ide"))
+        hiding = self.tree_widget.topLevelItem(HIDING_GROUP)
+        for j in range(hiding.childCount()):
+            item = hiding.child(j)
+            action = QAction(item.text(0), self)
+            action.setToolTip(item.toolTip(0))
+            action.setStatusTip(item.toolTip(0))
+            action.triggered.connect(lambda _=False, it=item: self.open_tool(it, None))
+            self.hide_menu.addAction(action)
+        self.hide_menu.setEnabled(False)
+
         help_menu = self.menuBar().addMenu(self.tr("&Help"))
         help_menu.addAction(help_action)
         help_menu.addSeparator()
@@ -358,6 +379,7 @@ class MainWindow(QMainWindow):
         self.findChild(QAction, "cascade_action").setEnabled(True)
         self.findChild(QAction, "close_action").setEnabled(True)
         self.findChild(QAction, "tabbed_action").setEnabled(True)
+        self.hide_menu.setEnabled(True)
         self.setWindowTitle(
             f"({basename}) - {QApplication.applicationName()} {QApplication.applicationVersion()}"
         )

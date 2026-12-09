@@ -112,10 +112,46 @@ def views(image: np.ndarray, palette_index: np.ndarray | None = None):
         if p.min() != p.max():
             yield "Palette index parity", p * 255, False
             yield "Palette index parity inverted", (1 - p) * 255, False
-    g = gray.astype(np.float32)
+    yield from contrast_views(gray)
+
+
+def contrast_views(image: np.ndarray):
+    """The residual against a wide blur, cut at zero, and its inverse."""
+    g = image if image.ndim == 2 else cv.cvtColor(np.ascontiguousarray(image[:, :, :3]), cv.COLOR_BGR2GRAY)
+    g = g.astype(np.float32)
     r = cv.GaussianBlur(g, (0, 0), 0.7) - cv.GaussianBlur(g, (0, 0), 6)
     yield "Contrast residual", ((r > 0) * 255).astype(np.uint8), False
     yield "Contrast residual inverted", ((r <= 0) * 255).astype(np.uint8), False
+
+
+BAR_MIN_CONSISTENCY = 0.8  # genuine barcodes score 0.99 or more, texture misreads 0.7 or less
+
+
+def bar_consistency(img: np.ndarray, pts: np.ndarray) -> float:
+    """How alike the scan lines across a decoded 1D barcode are at different
+    heights of its bars (mean correlation of six lines, the better of the two
+    axes of the quad). Real bars are straight extrusions and score near 1;
+    striped texture that happens to pass the check digit does not."""
+    g = img if img.ndim == 2 else cv.cvtColor(img[:, :, :3], cv.COLOR_BGR2GRAY)
+    p = np.asarray(pts, np.float32).reshape(-1, 2)
+    if len(p) != 4:
+        return 0.0
+    best = 0.0
+    for k in range(2):
+        q = np.roll(p, k, 0)
+        w = int(max(np.linalg.norm(q[1] - q[0]), 8))
+        h = int(max(np.linalg.norm(q[2] - q[1]), 8))
+        m = cv.getPerspectiveTransform(q, np.float32([[0, 0], [w, 0], [w, h], [0, h]]))
+        r = cv.warpPerspective(g, m, (w, h), flags=cv.INTER_LINEAR).astype(np.float32)
+        rows = r[int(h * 0.15) : int(h * 0.85)]
+        if len(rows) < 3 or rows.std() < 1:
+            continue
+        rows = rows[np.linspace(0, len(rows) - 1, 6).astype(int)]
+        rows = rows - rows.mean(1, keepdims=True)
+        n = np.linalg.norm(rows, axis=1) + 1e-6
+        c = (rows @ rows.T) / np.outer(n, n)
+        best = max(best, float(c[np.triu_indices(len(rows), 1)].mean()))
+    return best
 
 
 class _Detectors:
@@ -149,8 +185,9 @@ class _Detectors:
             found = False
             if ok and pts is not None:
                 for t, k, p in zip(texts, types, pts):
-                    if t:
-                        out.append((str(k), t, np.asarray(p, np.float32).reshape(-1, 2) / scale))
+                    q = np.asarray(p, np.float32).reshape(-1, 2) / scale
+                    if t and bar_consistency(img, q) >= BAR_MIN_CONSISTENCY:
+                        out.append((str(k), t, q))
                         found = True
             if found:
                 break
