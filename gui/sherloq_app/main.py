@@ -96,6 +96,7 @@ TOOLS = {
     (11, 7): ("gui.sherloq_app.tools.stego.watermark", "InvisibleWatermarkWidget", ('filename', 'image')),
     (11, 8): ("gui.sherloq_app.tools.stego.pvd", "PVDWidget", ('filename', 'image')),
     (11, 9): ("gui.sherloq_app.tools.stego.bpcs", "BPCSWidget", ('filename', 'image')),
+    (11, 10): ("gui.sherloq_app.tools.stego.text_stego", "TextStegoWidget", ('filename',)),
 }
 
 
