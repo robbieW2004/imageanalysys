@@ -145,6 +145,20 @@ def edit_relight(img, mask, rng):
     return _paste(img, out, mask), {"gains_bgr": [round(float(x), 3) for x in gains]}
 
 
+def edit_blur(img, mask, rng):
+    """Region Gaussian blurred (a seam or detail smoothed away)."""
+    s = float(rng.uniform(1.0, 2.5))
+    return _paste(img, cv.GaussianBlur(img, (0, 0), s), mask), {"sigma": round(s, 2)}
+
+
+def edit_sharpen(img, mask, rng):
+    """Region sharpened by unsharp masking."""
+    s, amount = float(rng.uniform(1.0, 2.0)), float(rng.uniform(0.8, 2.0))
+    f = img.astype(np.float32)
+    out = np.clip(f + amount * (f - cv.GaussianBlur(f, (0, 0), s)), 0, 255).astype(np.uint8)
+    return _paste(img, out, mask), {"sigma": round(s, 2), "amount": round(amount, 2)}
+
+
 EDITS: dict[str, Callable] = {
     "resample": edit_resample,
     "median": edit_median,
@@ -152,6 +166,8 @@ EDITS: dict[str, Callable] = {
     "noise": edit_noise,
     "recompress": edit_recompress,
     "relight": edit_relight,
+    "blur": edit_blur,
+    "sharpen": edit_sharpen,
 }
 
 
@@ -176,6 +192,10 @@ noise = _random_edit("noise")
 noise.__doc__ = "Gaussian noise added to a region."
 relight = _random_edit("relight")
 relight.__doc__ = "Region recoloured as if under a different light."
+blur = _random_edit("blur")
+blur.__doc__ = "Region Gaussian blurred."
+sharpen = _random_edit("sharpen")
+sharpen.__doc__ = "Region sharpened by unsharp masking."
 
 
 def double_jpeg(img, rng, donor=None):
@@ -193,6 +213,8 @@ OPERATIONS: dict[str, Callable] = {
     "contrast": contrast,
     "noise": noise,
     "relight": relight,
+    "blur": blur,
+    "sharpen": sharpen,
     "double_jpeg": double_jpeg,
 }
 NEEDS_JPEG = {"double_jpeg"}

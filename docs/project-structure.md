@@ -63,6 +63,7 @@ gui/
       daylight.py           Scene light from the exposure settings against the sun elevation at the claimed time and place
       xmp_history.py        XMP edit history: saves and changed parts, document ancestors, retouch areas, IPTC source type
       gen_metadata.py       Generator metadata: A1111, ComfyUI, InvokeAI, NovelAI, Midjourney recipes, stealth pnginfo
+      blur.py               Blur and sharpness: edge re-blur ratio blur width, unsharp mask rims, cell deviation maps
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
       mplimage.py           Large images on matplotlib axes (visible region only)

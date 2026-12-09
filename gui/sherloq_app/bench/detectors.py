@@ -234,6 +234,21 @@ def double_quant(img):
     return score, float(res.gain)
 
 
+def blur_consistency(img):
+    from gui.sherloq_app.core import blur
+
+    r = blur.analyse(img)
+    return _upsample(r.blur_z, img.shape[:2], r.cell), float(np.percentile(r.blur_z, 99))
+
+
+def sharpen_consistency(img):
+    from gui.sherloq_app.core import blur
+
+    r = blur.analyse(img)
+    z = np.maximum(r.sharp_z, 0)
+    return _upsample(z, img.shape[:2], r.cell), float(np.percentile(z, 99))
+
+
 DETECTORS: dict[str, Detector] = {
     d.name: d
     for d in [
@@ -253,6 +268,8 @@ DETECTORS: dict[str, Detector] = {
         Detector("dense_copy_move", "Dense Copy-Move", "copy and source regions 1, self-matching regions (repeating patterns) 0.5 (Zernike disks, PatchMatch, affine field fit); image score = share of the image in separate copied pairs", dense_copy_move),
         Detector("jpeg_compat", "JPEG Compatibility", "8 x 8 blocks off the estimated earlier JPEG lattice (lossless files only, 0 without JPEG history); image score = share of incompatible blocks", jpeg_compat),
         Detector("nlf", "Noise Level Function", "|log ratio| of 3 x 3 block (96 px) noise to the image's noise curve at the same brightness, capped at 1; image score = 99th percentile", noise_level),
+        Detector("blur", "Blur & Sharpness", "|log edge blur width - median of a 21 x 21 window of 32 px cells| in robust units, cells without edges filled from their neighbours; image score = 99th percentile", blur_consistency),
+        Detector("sharpen", "Blur & Sharpness", "sharpening rim height above the median of a 21 x 21 cell window, in robust units; image score = 99th percentile", sharpen_consistency),
         Detector("double_quant", "Multiple Compression", "probability a block was compressed once (aligned double JPEG); image score = share of misfit a first libjpeg table explains", double_quant),
     ]
 }
