@@ -55,6 +55,7 @@ TOOLS = {
     (7, 1): ("gui.sherloq_app.tools.tampering.cloning", "CloningWidget", ('image',)),
     (7, 2): ("gui.sherloq_app.tools.tampering.splicing", "SplicingWidget", ('image', 'filename')),
     (7, 3): ("gui.sherloq_app.tools.tampering.resampling", "ResamplingWidget", ('filename', 'image')),
+    (7, 4): ("gui.sherloq_app.tools.tampering.dense_cloning", "DenseCloningWidget", ('image',)),
     (8, 0): ("gui.sherloq_app.tools.various.trufor", "TruForWidget", ('filename', 'image')),
     (9, 0): ("gui.sherloq_app.tools.various.median", "MedianWidget", ('image',)),
     (9, 1): ("gui.sherloq_app.tools.various.illuminant", "IlluminantWidget", ('image',)),

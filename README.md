@@ -92,6 +92,7 @@ This list contains the functions that the toolkit will (hopefully) provide once 
 - __Copy-Move Forgery__: use invariant feature descriptors for cloned area detection
 - __Composite Splicing__: Noiseprint (Cozzolino and Verdoliva, IEEE TIFS 2020), a CNN that extracts a camera model fingerprint from the noise residual; the blind step clusters its local statistics and maps regions whose fingerprint differs from the rest of the image (pasted from another camera, generated, heavily retouched). Ported from TensorFlow 1 to PyTorch; slow on CPU, seconds on a GPU
 - __Image Resampling__: estimate 2D pixel interpolation for detecting resampling traces
+- __Dense Copy-Move__: every pixel is matched instead of keypoints, so clones of smooth or weakly textured content, small clones and patches copied to hide an object are found too. Rotation invariant Zernike moments of a 17 px disk describe each pixel; PatchMatch with first order propagation and hashing seeds finds the most similar disk elsewhere; a copied region shows as a smooth (affine) offset field, verified by dense linear fitting (Cozzolino, Poggi and Verdoliva, IEEE TIFS 2015). Both copy and source are marked and paired, with the shift, rotation and scale of the copy. Measured on 102 untouched camera photos at 1.5 megapixels with one planted clone each, JPEG saved at quality 75 to 95: 30 of 33 unscaled clones of 96 px or more on textured content were found, 46 of 72 over all sizes, rotations and 5% scaling on textured content (64 px clones: 4 of 24), and 5 of 102 clean photos showed a false copied pair (a symmetric sun glow, repeated printed text, facade panels). Repeating patterns that match themselves are listed separately. Features are not scale invariant (scaled clones are for Copy-Move Forgery), flat areas cannot be matched, and a 1.5 megapixel image takes about 10 s
 
 
 ### Various
@@ -313,6 +314,7 @@ $ uv pip install --upgrade -r gui/requirements_ai_solutions.txt
 
 # References for Algorithms Implemented in Sherloq
 - Image Resampling: "Exposing Digital Forgeries by Detecting Traces of Re-sampling" (Alin C. Popescu and Hany Farid) [[paper](https://farid.berkeley.edu/downloads/publications/sp05.pdf)]
+- Dense Copy-Move: "Efficient Dense-Field Copy-Move Forgery Detection" (Davide Cozzolino, Giovanni Poggi, Luisa Verdoliva), IEEE TIFS 10(11), 2015 [[doi](https://doi.org/10.1109/TIFS.2015.2455334)]
 - JPEG Ghosts: "Exposing Digital Forgeries from JPEG Ghosts" (H. Farid) [[paper](https://farid.berkeley.edu/downloads/publications/tifs09.pdf)]
 - Noise Wavelet Blocking: "Using noise inconsistencies for blind image forensics" (Babak Mahdian and Stanislav Saic) [[paper](https://www.utia.cas.cz/files/Soutez_09/Saic/Mahdian%20Saic%20_2009_Image-and-Vision-Computingfinal%20final%20version%20.pdf)]
 - CFA Traces: "Image Forgery Localization via Fine-Grained Analysis of CFA Artifacts" (Pasquale Ferrara, Tiziano Bianchi, Alessia De Rosa, Alessandro Piva), IEEE TIFS 2012 [[paper](https://iris.polito.it/bitstream/11583/2505936/2/ferr_TIFS12_OA.pdf)]

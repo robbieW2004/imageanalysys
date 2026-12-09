@@ -243,6 +243,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Copy-Move Forgery"),
                 self.tr("Composite Splicing"),
                 self.tr("Image Resampling"),
+                self.tr("Dense Copy-Move"),
             ]
         )
         tool_infos.append(
@@ -253,9 +254,10 @@ class ToolTree(QTreeWidget):
                 self.tr(
                     "Estimate 2D pixel interpolation for detecting resampling traces"
                 ),
+                self.tr("Match every pixel (rotation invariant disks) to find small, smooth or rotated clones and object removal"),
             ]
         )
-        tool_progress.extend([3, 2, 3, 2])
+        tool_progress.extend([3, 2, 3, 2, 3])
 
 
         # [8]
