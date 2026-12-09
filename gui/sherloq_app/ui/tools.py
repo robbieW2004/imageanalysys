@@ -365,6 +365,7 @@ class ToolTree(QTreeWidget):
                 self.tr("LSB Steganalysis"),
                 self.tr("LSB Extraction"),
                 self.tr("JPEG Steganalysis"),
+                self.tr("Palette Steganalysis"),
             ]
         )
         tool_infos.append(
@@ -374,9 +375,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Estimate how much of the pixels' lowest bits carry a hidden message"),
                 self.tr("Read messages and files out of the pixels' lowest bits"),
                 self.tr("Detect messages hidden in JPEG coefficients (JSteg and F5 style)"),
+                self.tr("GIF and 8 bit PNG: messages in the palette positions (EzStego style), the palette order and unused entries"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 3, 3])
+        tool_progress.extend([3, 3, 3, 3, 3, 3])
 
         count = 0
         for i, group in enumerate(group_names):

@@ -88,6 +88,7 @@ TOOLS = {
     (11, 2): ("gui.sherloq_app.tools.stego.lsb", "LsbWidget", ('filename', 'image')),
     (11, 3): ("gui.sherloq_app.tools.stego.extract", "ExtractWidget", ('filename', 'image')),
     (11, 4): ("gui.sherloq_app.tools.stego.jpeg_stego", "JpegStegoWidget", ('filename', 'image')),
+    (11, 5): ("gui.sherloq_app.tools.stego.palette", "PaletteWidget", ('filename', 'image')),
 }
 
 
