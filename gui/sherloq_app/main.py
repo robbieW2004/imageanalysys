@@ -51,6 +51,7 @@ TOOLS = {
     (6, 2): ("gui.sherloq_app.tools.jpeg.multiple", "MultipleWidget", ('image', 'filename')),
     (6, 3): ("gui.sherloq_app.tools.jpeg.ghostmmaps", "GhostmapWidget", ('filename', 'image')),
     (6, 4): ("gui.sherloq_app.tools.jpeg.grid", "GridWidget", ('image',)),
+    (6, 5): ("gui.sherloq_app.tools.jpeg.compat", "CompatWidget", ('filename', 'image')),
     (7, 0): ("gui.sherloq_app.tools.tampering.contrast", "ContrastWidget", ('image',)),
     (7, 1): ("gui.sherloq_app.tools.tampering.cloning", "CloningWidget", ('image',)),
     (7, 2): ("gui.sherloq_app.tools.tampering.splicing", "SplicingWidget", ('image', 'filename')),

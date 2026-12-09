@@ -216,6 +216,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Multiple Compression"),
                 self.tr("JPEG Ghost Maps"),
                 self.tr("JPEG Grid Map"),
+                self.tr("JPEG Compatibility"),
             ]
         )
         tool_infos.append(
@@ -231,9 +232,10 @@ class ToolTree(QTreeWidget):
                     "Highlight traces of different compressions in difference images"
                 ),
                 self.tr("Find the 8 x 8 grid of every region from its DCT zeros: missing or shifted grids mark pasted content"),
+                self.tr("For PNG/TIFF files that were once JPEG: recover the old quantization table and mark blocks edited since"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 2, 3])
+        tool_progress.extend([3, 3, 3, 2, 3, 3])
 
         # [7]
         group_names.append(self.tr("[Tampering]"))
