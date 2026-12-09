@@ -294,6 +294,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Light Direction"),
                 self.tr("Object Heights"),
                 self.tr("Eye Highlights"),
+                self.tr("Plane Rectification"),
             ]
         )
         tool_infos.append(
@@ -314,9 +315,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Trace object outlines: the shading along each gives the light direction, objects lit from elsewhere stand out"),
                 self.tr("Measure heights of people and objects on the ground from the horizon: wrongly scaled insertions stand out"),
                 self.tr("Mark iris edges and their light reflections: the 3D light direction of each eye, pasted faces disagree"),
+                self.tr("Straight-on view and real measurements of a plane from one rectangle of known size; pasted text and signs off its perspective stand out"),
             ]
         )
-        tool_progress.extend([2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+        tool_progress.extend([2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
 
         # [10]
         group_names.append(self.tr("[Evidence]"))

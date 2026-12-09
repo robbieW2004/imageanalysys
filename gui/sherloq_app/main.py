@@ -70,6 +70,7 @@ TOOLS = {
     (9, 9): ("gui.sherloq_app.tools.various.lighting", "LightingWidget", ('image',)),
     (9, 10): ("gui.sherloq_app.tools.various.heights", "HeightsWidget", ('image',)),
     (9, 11): ("gui.sherloq_app.tools.various.eyes", "EyesWidget", ('image',)),
+    (9, 12): ("gui.sherloq_app.tools.various.plane", "PlaneWidget", ('filename', 'image')),
     (10, 0): ("gui.sherloq_app.tools.evidence.region", "RegionTestWidget", ('image',)),
     (10, 1): ("gui.sherloq_app.tools.evidence.blind", "BlindSpotWidget", ('image',)),
     (10, 2): ("gui.sherloq_app.tools.evidence.calibrated", "CalibratedWidget", ('filename', 'image')),

@@ -38,6 +38,7 @@ gui/
       lighting.py           Light direction from the shading along traced object outlines
       heights.py            Single view metrology: object heights from the horizon and vertical vanishing point
       intrinsics.py         Focal length and optical centre from orthogonal vanishing points
+      plane.py              Plane rectification, measurements and rectangle checks from one rectangle
       eyes.py               Light direction from the specular highlights on the eyes
       signatures.py         File signatures, text and entropy checks for hidden data
       stego_file.py         Hidden data in the container: appended files, chunks, segments, hidden rows
