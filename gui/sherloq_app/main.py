@@ -30,6 +30,7 @@ TOOLS = {
     (1, 2): ("gui.sherloq_app.tools.metadata.thumbnail", "ThumbWidget", ('filename', 'image')),
     (1, 3): ("gui.sherloq_app.tools.metadata.location", "LocationWidget", ('filename',)),
     (1, 4): ("gui.sherloq_app.tools.metadata.xmp", "XMPWidget", ('filename', 'image')),
+    (1, 5): ("gui.sherloq_app.tools.metadata.generator", "GeneratorWidget", ('filename', 'image')),
     (2, 0): ("gui.sherloq_app.tools.inspection.magnifier", "MagnifierWidget", ('image',)),
     (2, 1): ("gui.sherloq_app.tools.inspection.histogram", "HistWidget", ('image',)),
     (2, 2): ("gui.sherloq_app.tools.inspection.adjust", "AdjustWidget", ('image',)),

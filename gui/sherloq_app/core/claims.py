@@ -14,6 +14,7 @@ lined up with the independent checks that can confirm or contradict it:
   place (``core.daylight``)
 * the editing record in the XMP metadata (``core.xmp_history``): saves that
   wrote the image, pasted documents, retouched areas, AI source type
+* generation settings stored by AI image tools (``core.gen_metadata``)
 
 Every row says which check produced it and how strong it is. Checks that need
 the analyst (shadows against the sun, sensor fingerprint against the claimed
@@ -263,6 +264,17 @@ def assess(image: np.ndarray, path: str) -> Report:
     if not strong and xmp.severity == xmp_history.METADATA:
         f = next(f for f in xmp.findings if f.severity == xmp_history.METADATA)
         rep.add(claim, "XMP edit history", INFO, f.detail)
+
+    from gui.sherloq_app.core import gen_metadata
+
+    gen = gen_metadata.analyse(data, image, facts)
+    if gen.tool is not None:
+        rep.add("Content source", "Generator metadata", INCONSISTENT if camera else INFO,
+                f"Generation settings of {gen.tool}" + (f" (seed {gen.fields['Seed']})" if "Seed" in gen.fields else "")
+                + (f"; the EXIF names a camera ({camera})." if camera else "."))
+        for sev, title, detail in gen.findings:
+            if sev in (gen_metadata.FACE, gen_metadata.EDITED):
+                rep.add("Content source", "Generator recipe: " + title.lower(), INFO, detail)
 
     # 5. place and device ------------------------------------------------------------------
     if capture.has_place:

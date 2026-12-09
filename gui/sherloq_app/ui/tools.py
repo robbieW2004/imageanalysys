@@ -82,6 +82,7 @@ class ToolTree(QTreeWidget):
                 self.tr("Thumbnail Analysis"),
                 self.tr("Geolocation data"),
                 self.tr("XMP Edit History"),
+                self.tr("Generator Metadata"),
             ]
         )
         tool_infos.append(
@@ -102,9 +103,14 @@ class ToolTree(QTreeWidget):
                     "Read the editing record in the XMP metadata: saves and what they changed, pasted documents, "
                     "retouched areas, AI source type and disagreements with the EXIF"
                 ),
+                self.tr(
+                    "Read the generation recipe stored by AI image tools (AUTOMATIC1111, ComfyUI, InvokeAI, NovelAI, "
+                    "Midjourney), also when hidden in the alpha or colour bits: prompt, seed, models, source images, "
+                    "inpainting and face swaps"
+                ),
             ]
         )
-        tool_progress.extend([3, 3, 3, 2, 3])
+        tool_progress.extend([3, 3, 3, 2, 3, 3])
 
         # [2]
         group_names.append(self.tr("[Inspection]"))
