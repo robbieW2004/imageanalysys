@@ -526,7 +526,8 @@ def _jpeg_detector(data: bytes, method: str) -> str:
         with os.fdopen(fd, "wb") as f:
             f.write(data)
         tables = file_tables(path)
-        r = SJ.analyse(cv.imread(path), tables[0], "the file's own table.", SJ.file_luma(path))
+        exact = SJ.file_coefficients(path)
+        r = SJ.analyse(cv.imread(path), tables[0], "the file's own table.", SJ.file_luma(path), exact[0] if exact else None)
     finally:
         os.remove(path)
     flagged = {

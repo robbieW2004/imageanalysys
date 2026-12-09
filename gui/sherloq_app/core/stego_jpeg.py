@@ -86,6 +86,27 @@ def file_luma(filename: str) -> np.ndarray | None:
     return (a[:, :, 0] if a.ndim == 3 else a).astype(np.float32)
 
 
+def file_coefficients(filename: str) -> tuple[np.ndarray, np.ndarray] | None:
+    """The luminance coefficients exactly as the file stores them, for the
+    blocks lying fully inside the image ((rows, columns, 8, 8), natural
+    order), and their quantization table; None for progressive, arithmetic
+    coded and other files. Recovering them from decoded pixels is close but
+    not exact, and on large files the chi square attack is sensitive enough
+    for the difference to hide a JSteg message."""
+    from gui.sherloq_app.core import jpeg_codec
+
+    try:
+        with open(filename, "rb") as f:
+            j = jpeg_codec.read(f.read())
+    except (OSError, jpeg_codec.JpegCodecError, ValueError, IndexError, KeyError):
+        return None
+    rows, cols = j.visible_blocks(0)
+    table = j.tables.get(j.luma.tq)
+    if table is None or rows == 0 or cols == 0:
+        return None
+    return j.luma.coef[:rows, :cols].copy(), table
+
+
 def _dct_blocks(y: np.ndarray) -> np.ndarray:
     h, w = y.shape[0] // 8 * 8, y.shape[1] // 8 * 8
     blocks = (y[:h, :w] - 128).reshape(h // 8, 8, w // 8, 8).transpose(0, 2, 1, 3).reshape(-1, 8, 8)
@@ -206,7 +227,9 @@ def outguess_embed(coef: np.ndarray, rate: float, rng: np.random.Generator) -> n
     return flat.reshape(coef.shape)
 
 
-def outguess_score(y: np.ndarray, table: np.ndarray, seeds=OG_SEEDS) -> tuple[float, float, float]:
+def outguess_score(
+    y: np.ndarray, table: np.ndarray, seeds=OG_SEEDS, exact: np.ndarray | None = None
+) -> tuple[float, float, float]:
     """Fridrich, Goljan and Hogea's OutGuess attack: the score (about 0 clean,
     close to the share of the capacity used, OG_FULL at full capacity), the relative blockiness slope of the
     calibrated image (how much a full embedding adds) and the spread of the
@@ -216,12 +239,16 @@ def outguess_score(y: np.ndarray, table: np.ndarray, seeds=OG_SEEDS) -> tuple[fl
         top = (max(h - OG_MAX_SIDE, 0) // 2) // 8 * 8
         left = (max(w - OG_MAX_SIDE, 0) // 2) // 8 * 8
         y = y[top : top + OG_MAX_SIDE, left : left + OG_MAX_SIDE]
+        if exact is not None:
+            exact = exact[top // 8 : (top + OG_MAX_SIDE) // 8, left // 8 : (left + OG_MAX_SIDE) // 8]
     y = y[: y.shape[0] // 8 * 8, : y.shape[1] // 8 * 8]
     yc = y[4:, 4:]
     yc = yc[: yc.shape[0] // 8 * 8, : yc.shape[1] // 8 * 8]
     if min(yc.shape) < 64:
         return 0.0, 0.0, 0.0
     coef, _ = coefficients(y, table)
+    if exact is not None and exact.shape[0] * exact.shape[1] == len(coef):
+        coef = exact.reshape(-1, 8, 8).astype(np.int32)
     cal, _ = coefficients(yc, table)
     bs = blockiness(_idct_blocks(coef, table, y.shape))
     bc = blockiness(_idct_blocks(cal, table, yc.shape))
@@ -327,12 +354,18 @@ class JpegStegoReport:
 
 
 def analyse(
-    image: np.ndarray, table: np.ndarray | None = None, quality_note: str = "", y: np.ndarray | None = None
+    image: np.ndarray,
+    table: np.ndarray | None = None,
+    quality_note: str = "",
+    y: np.ndarray | None = None,
+    exact: np.ndarray | None = None,
 ) -> JpegStegoReport:
     """``table``: the file's luminance table (natural order); estimated from the
     pixels when None. ``y``: the decoder's own luminance plane (file_luma),
     used instead of the luminance of ``image`` when given (it also ignores
-    the EXIF orientation, which the coefficients do not follow)."""
+    the EXIF orientation, which the coefficients do not follow). ``exact``:
+    the file's own luminance coefficients (file_coefficients), used instead
+    of recovering them from the pixels."""
     if table is None:
         from gui.sherloq_app.core.jpeg import get_tables, quality_from_pixels
 
@@ -347,9 +380,15 @@ def analyse(
         y = luminance(image)
     coef, err = coefficients(y, table)
     cal, err_off = coefficients(y[4:, 4:], table)
+    if exact is not None:
+        grid = np.asarray(exact)
+        rows, cols = min(grid.shape[0], y.shape[0] // 8), min(grid.shape[1], y.shape[1] // 8)
+        coef = grid[:rows, :cols].reshape(-1, 8, 8).astype(np.int32)
+        err = 0.0
+        quality_note = (quality_note + " " if quality_note else "") + "Coefficients read from the file itself (exact)."
     ac = coef.reshape(len(coef), 64)[:, 1:]
     beta, betas = f5_beta(coef, cal)
-    og, slope, spread = outguess_score(y, table)
+    og, slope, spread = outguess_score(y, table, exact=exact)
     return JpegStegoReport(
         quality_note or "the file's own table.",
         err,

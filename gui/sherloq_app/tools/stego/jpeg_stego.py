@@ -23,7 +23,8 @@ def _analyse(filename, image):
     if tables and 0 in tables:
         q, err = ijg_quality_from_tables(tables[0], tables.get(1))
         note = f"the file's own table (nearest IJG quality {q}{', exact' if err == 0 else ''})."
-        return SJ.analyse(image, tables[0], note, SJ.file_luma(filename))
+        exact = SJ.file_coefficients(filename)
+        return SJ.analyse(image, tables[0], note, SJ.file_luma(filename), exact[0] if exact else None)
     return SJ.analyse(image, None)
 
 

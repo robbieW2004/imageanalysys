@@ -158,7 +158,10 @@ def read(data: bytes) -> Jpeg:
         length = struct.unpack(">H", data[pos + 2 : pos + 4])[0]
         body = data[pos + 4 : pos + 2 + length]
         if 0xE0 <= marker <= 0xEF or marker == 0xFE:
-            app.append(data[pos : pos + 2 + length])
+            # the MPF index points at images stored after the end of this one,
+            # which a rewritten file does not carry
+            if not (marker == 0xE2 and body[:4] == b"MPF\x00"):
+                app.append(data[pos : pos + 2 + length])
         elif marker == 0xDB:
             i = 0
             while i < len(body):
