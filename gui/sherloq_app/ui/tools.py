@@ -305,7 +305,7 @@ class ToolTree(QTreeWidget):
                     "Decode 3D images concealed inside crossed-eye autostereograms"
                 ),
                 self.tr(
-                    "Check that cast shadows share one light source and parallel edges one vanishing point"
+                    "Check that cast shadows share one light source and parallel edges one vanishing point; perpendicular edge sets give the focal length and optical centre (crops)"
                 ),
                 self.tr("Find regions without the camera's demosaicing (Bayer interpolation) pattern"),
                 self.tr("Check that the colour fringes of every region agree with one lens"),

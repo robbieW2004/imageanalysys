@@ -3,7 +3,11 @@
 The user marks cast shadows (shadow point, then the object point casting it)
 and line segments that are parallel in the scene. The tool reports whether a
 single light source explains every shadow and whether each set of lines meets
-at one vanishing point. The math lives in ``gui.sherloq_app.core.geometry``.
+at one vanishing point. When the line sets follow perpendicular scene
+directions, their vanishing points also give the camera's focal length and
+optical centre, compared with the image centre and the EXIF focal length. The
+math lives in ``gui.sherloq_app.core.geometry`` and
+``gui.sherloq_app.core.intrinsics``.
 """
 
 from __future__ import annotations
@@ -34,6 +38,7 @@ from PySide6.QtWidgets import (
 )
 
 from gui.sherloq_app.core import geometry as geo
+from gui.sherloq_app.core import intrinsics as cam
 from gui.sherloq_app.core import sun
 from gui.sherloq_app.ui.tools import ToolWidget
 from gui.sherloq_app.ui.viewer import DynamicView
@@ -43,6 +48,7 @@ SHADOW_COLOR = QColor(255, 230, 0)
 BAD_COLOR = QColor(255, 40, 40)
 FRONT_FILL = QColor(0, 220, 0, 60)
 BEHIND_FILL = QColor(60, 120, 255, 60)
+CAMERA_COLOR = QColor(255, 140, 0)
 
 
 class AnnotationView(DynamicView):
@@ -151,6 +157,28 @@ class GeometryWidget(ToolWidget):
         ll.addWidget(self.line_list)
         ll.addWidget(self.line_result)
 
+        # camera intrinsics from the vanishing points
+        camera_box = QGroupBox("Camera from vanishing points")
+        self.camera_check = QCheckBox("Line sets follow perpendicular scene directions")
+        self.camera_check.setToolTip(
+            "For example the two walls of a building (sets 1 and 2) and its vertical edges (set 3). "
+            "Gives the focal length and, with all three sets, the optical centre."
+        )
+        self.camera_check.toggled.connect(self.update_results)
+        self.camera = None
+        self.camera_result = QLabel()
+        self.camera_result.setWordWrap(True)
+        self.camera_result.setTextFormat(Qt.RichText)
+        self.use_focal = QPushButton("Use as Focal")
+        self.use_focal.setToolTip("Copy the estimated focal length into the sun test below.")
+        self.use_focal.clicked.connect(self._use_focal)
+        row = QHBoxLayout()
+        row.addWidget(self.camera_check, 1)
+        row.addWidget(self.use_focal)
+        cl = QVBoxLayout(camera_box)
+        cl.addLayout(row)
+        cl.addWidget(self.camera_result)
+
         # sun versus metadata panel
         sun_box = QGroupBox("Sun versus metadata")
         self.capture = sun.read_capture(filename) if filename else sun.Capture()
@@ -217,6 +245,7 @@ class GeometryWidget(ToolWidget):
         panel = QVBoxLayout()
         panel.addWidget(shadow_box, 1)
         panel.addWidget(line_box, 1)
+        panel.addWidget(camera_box)
         panel.addWidget(sun_box)
         panel.addLayout(buttons)
         panel.addWidget(help_label)
@@ -301,6 +330,7 @@ class GeometryWidget(ToolWidget):
                 str(k + 1): [{"a": list(s.a), "b": list(s.b), "tolerance": s.tolerance} for s in segs]
                 for k, segs in self.segments.items()
             },
+            "perpendicular_sets": self.camera_check.isChecked(),
         }
 
     def from_dict(self, data: dict):
@@ -312,6 +342,9 @@ class GeometryWidget(ToolWidget):
                 geo.Segment(tuple(d["a"]), tuple(d["b"]), d.get("tolerance", 2))
                 for d in data.get("lines", {}).get(str(k + 1), [])
             ]
+        self.camera_check.blockSignals(True)
+        self.camera_check.setChecked(bool(data.get("perpendicular_sets", False)))
+        self.camera_check.blockSignals(False)
         self.update_results()
 
     def _save(self):
@@ -333,8 +366,33 @@ class GeometryWidget(ToolWidget):
         self.line_checks = {k: geo.check_vanishing(s) for k, s in self.segments.items() if s}
         self._refresh_lists()
         self._write_summary()
+        self._update_camera()
         self._update_sun()
         self.redraw()
+
+    def _update_camera(self):
+        self.camera = None
+        sets = [cam.Direction(list(s), f"set {k + 1}") for k, s in self.segments.items() if len(s) >= 2]
+        if not self.camera_check.isChecked():
+            self.camera_result.setText("Tick when the sets are perpendicular in the scene to estimate the camera.")
+        elif len(sets) < 2:
+            self.camera_result.setText("Draw two or more lines in each of at least two sets.")
+        else:
+            self.camera = cam.estimate(sets, self.width, self.height, self.capture.focal_35mm)
+            text = self.camera.summary()
+            if self.camera.off_centre or self.camera.focal_verdict == "shorter":
+                text = f"<b style='color:#d00'>Inconsistent camera</b>. {text}"
+            if len(self.camera.pair_focals) > 1:
+                text += "<br>Per pair, centre assumed: " + ", ".join(
+                    f"{name} {f:.0f} px" if f is not None else f"{name} none" for name, f in self.camera.pair_focals
+                ) + "."
+            self.camera_result.setText(text)
+        self.use_focal.setEnabled(self.camera is not None and self.camera.ok)
+
+    def _use_focal(self):
+        if self.camera is not None and self.camera.ok:
+            self.focal.setValue(self.camera.focal)
+            self.focal_known = True
 
     def _refresh_lists(self):
         bad_shadows = set(self.shadow_check.suspects) if self.shadow_check else set()
@@ -533,6 +591,22 @@ class GeometryWidget(ToolWidget):
                 self._label(*s.b, f"{k + 1}.{i + 1}", color)
             if vp is not None:
                 self._point(float(vp[0]), float(vp[1]), base, False, 7)
+        cam_est = self.camera
+        if cam_est is not None and cam_est.ok and cam_est.free_centre and cam_est.principal is not None:
+            centre, p = cam_est.centre, cam_est.principal
+            r = 6
+            self._line((centre[0] - r, centre[1]), (centre[0] + r, centre[1]), CAMERA_COLOR, 1.5, z=3)
+            self._line((centre[0], centre[1] - r), (centre[0], centre[1] + r), CAMERA_COLOR, 1.5, z=3)
+            self._line(centre, p, CAMERA_COLOR, 1.0, dashed=True, z=3)
+            color = BAD_COLOR if cam_est.off_centre else CAMERA_COLOR
+            self._point(float(p[0]), float(p[1]), color, True, 5)
+            self._label(float(p[0]), float(p[1]), "optical centre", color)
+            if cam_est.principal_cov is not None:
+                vals, vecs = np.linalg.eigh(cam_est.principal_cov)
+                t = np.linspace(0, 2 * np.pi, 49)
+                ring = p + (vecs @ (np.sqrt(np.maximum(vals, 0))[:, None] * 2.45 * np.stack([np.cos(t), np.sin(t)]))).T
+                for a, b in zip(ring[:-1], ring[1:]):
+                    self._line(a, b, color, 1.5, z=3)
         if self.pending is not None:
             color = SHADOW_COLOR if self.add_shadow.isChecked() else SET_COLORS[self.set_combo.currentIndex()]
             self._point(*self.pending, color, True, 5)
