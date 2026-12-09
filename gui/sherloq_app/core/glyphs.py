@@ -131,11 +131,16 @@ def page_noise(gray: np.ndarray, ink: np.ndarray) -> float:
     return float(1.4826 * np.median(np.abs(vals - np.median(vals))) / 6.0)
 
 
-def find_glyphs(gray: np.ndarray) -> tuple[list[Glyph], np.ndarray, bool]:
+def ink_mask(gray: np.ndarray) -> tuple[np.ndarray, bool]:
+    """Ink pixels from a local threshold; light text on a dark ground is inverted first."""
     inverted = float(np.median(gray)) < 110
     g = 255 - gray if inverted else gray
     u8 = np.clip(g, 0, 255).astype(np.uint8)
-    ink = cv.adaptiveThreshold(u8, 255, cv.ADAPTIVE_THRESH_GAUSSIAN_C, cv.THRESH_BINARY_INV, 31, 12) > 0
+    return cv.adaptiveThreshold(u8, 255, cv.ADAPTIVE_THRESH_GAUSSIAN_C, cv.THRESH_BINARY_INV, 31, 12) > 0, inverted
+
+
+def find_glyphs(gray: np.ndarray) -> tuple[list[Glyph], np.ndarray, bool]:
+    ink, inverted = ink_mask(gray)
     n, labels, stats, _ = cv.connectedComponentsWithStats(ink.astype(np.uint8), connectivity=8)
     glyphs = []
     for k, (x, y, w, h, area) in enumerate(stats[1:], 1):
