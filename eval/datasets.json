@@ -1,0 +1,721 @@
+{
+ "camera": {
+  "folder": "cam/real",
+  "repository": "https://github.com/drewnoakes/metadata-extractor-images",
+  "commit": "7b56b649039c57903bcd5cbe9846ab81eb518ec4",
+  "note": "one original JPEG per camera model, used as clean camera photos throughout",
+  "files": [
+   {
+    "name": "Apple_iPhone_4S.jpg",
+    "source_path": "jpg/Apple iPhone 4S.jpg",
+    "sha256": "08809ff5bcc6e43fc1b6ddf776f48a05f9f7720e94c9f39d89024281c0818671",
+    "bytes": 4030142
+   },
+   {
+    "name": "Apple_iPhone_5.jpg",
+    "source_path": "jpg/Apple iPhone 5.jpg",
+    "sha256": "662e58cc178ebab64139d7cb6ef2fe7f23e2f18ccb96606f5f86827a653c53ba",
+    "bytes": 2366947
+   },
+   {
+    "name": "Apple_iPhone_6.jpg",
+    "source_path": "jpg/Apple iPhone 6.jpg",
+    "sha256": "b9b48cc85181b1d25c138ba84cdf9b38c03a1ef3d896f3aaf1f1199dc6e9e119",
+    "bytes": 2590700
+   },
+   {
+    "name": "Apple_iPhone_6_plus.jpg",
+    "source_path": "jpg/Apple iPhone 6 plus.jpg",
+    "sha256": "f52322efa4a3a2f07ede875bfb1d6fde67d860d206d0bc80281d7f1626843c89",
+    "bytes": 3676072
+   },
+   {
+    "name": "Canon_EOS-1DS_(after_Noise_Ninja).jpg",
+    "source_path": "jpg/Canon EOS-1DS (after Noise Ninja).jpg",
+    "sha256": "659e0fbbfdf5403e6cf172b20ece3215338227f8f361b9780640dcf1c9de1e46",
+    "bytes": 1411301
+   },
+   {
+    "name": "Canon_EOS-1D_Mark_III_(via_Adobe_Lightroom).jpg",
+    "source_path": "jpg/Canon EOS-1D Mark III (via Adobe Lightroom).jpg",
+    "sha256": "cb64c617e535c433cd7000b2179e315e7e930e45bc9548d75d313d45331a4b98",
+    "bytes": 2484852
+   },
+   {
+    "name": "Canon_EOS_1000D.jpg",
+    "source_path": "jpg/Canon EOS 1000D.jpg",
+    "sha256": "e254d1578ba64acb8904851c8c120d1ea47faf35321ff21f4564482723991e4b",
+    "bytes": 2534495
+   },
+   {
+    "name": "Canon_EOS_100D.jpg",
+    "source_path": "jpg/Canon EOS 100D.jpg",
+    "sha256": "674f8dbf2121e7f1ba049fd56ceded50ff37efcf284f13803035ecbb95a19354",
+    "bytes": 14023358
+   },
+   {
+    "name": "Canon_EOS_20D_(1).jpg",
+    "source_path": "jpg/Canon EOS 20D (1).jpg",
+    "sha256": "d0a3cab9e4fd76ebdeb951864a5ce900138a8b0284b3d0036bd1d039f1a29b31",
+    "bytes": 3042201
+   },
+   {
+    "name": "Canon_EOS_20D_(2).jpg",
+    "source_path": "jpg/Canon EOS 20D (2).jpg",
+    "sha256": "873e1bfb0eca0f640970fbbccb135e72de4299274e7cd29d0a27a3d29b19fcb4",
+    "bytes": 2854241
+   },
+   {
+    "name": "Canon_EOS_20D_(3).jpg",
+    "source_path": "jpg/Canon EOS 20D (3).jpg",
+    "sha256": "b4d61efb9ed6daa89714fe0d54d4b2b3f0e66e153a5b926a058ced23bc9afd7c",
+    "bytes": 3388076
+   },
+   {
+    "name": "Canon_EOS_30D_(4).jpg",
+    "source_path": "jpg/Canon EOS 30D (4).jpg",
+    "sha256": "ba9c8322139e0a57d4a88c1921e915257f95a588567a4574e1aa7f41f7088c15",
+    "bytes": 2559929
+   },
+   {
+    "name": "Canon_EOS_350D.jpg",
+    "source_path": "jpg/Canon EOS 350D.jpg",
+    "sha256": "e7d7d40a06d1b974f741920a6489fdda4ca4a05c55ed122c602b360640e9e67c",
+    "bytes": 3148102
+   },
+   {
+    "name": "Canon_EOS_450D.jpg",
+    "source_path": "jpg/Canon EOS 450D.jpg",
+    "sha256": "29011caef548efdc895f34cb873f8efb209421b1fc8a7b6c4b058d381ebb98b9",
+    "bytes": 2797589
+   },
+   {
+    "name": "Canon_EOS_5D.jpg",
+    "source_path": "jpg/Canon EOS 5D.jpg",
+    "sha256": "406f70aeed06f16a07757f78a5023d04a59854da683be50769990f3bab3f7a1b",
+    "bytes": 2009540
+   },
+   {
+    "name": "Canon_EOS_5D_Mark_II.jpg",
+    "source_path": "jpg/Canon EOS 5D Mark II.jpg",
+    "sha256": "9fba7097bd0e7ad471661511b8dab6be882e89cf6215ac29fa3421bbb7ea1283",
+    "bytes": 6403129
+   },
+   {
+    "name": "Canon_EOS_5D_Mark_III.jpg",
+    "source_path": "jpg/Canon EOS 5D Mark III.jpg",
+    "sha256": "47e95b89011cd693b95e8426ba4ad812d1731fa3b7512ebea23d106e617d30f0",
+    "bytes": 5683320
+   },
+   {
+    "name": "Canon_EOS_600D.jpg",
+    "source_path": "jpg/Canon EOS 600D.jpg",
+    "sha256": "aeef03fee8bf45df7201faa707ce796d888b89713e7efd79e63c2312423e9ea6",
+    "bytes": 9314112
+   },
+   {
+    "name": "Canon_EOS_60D.jpg",
+    "source_path": "jpg/Canon EOS 60D.jpg",
+    "sha256": "f29912619e6922bbdc3b3a3dc0552d62f533fe0151f7b07cb68bfeb0719f697f",
+    "bytes": 9177717
+   },
+   {
+    "name": "Canon_EOS_70D.jpg",
+    "source_path": "jpg/Canon EOS 70D.jpg",
+    "sha256": "13b1dba2cd0803d6b063c1232be3581d55582e75af45f79f07b542e92d2e2b08",
+    "bytes": 6642678
+   },
+   {
+    "name": "Canon_EOS_Kiss_X6i.jpg",
+    "source_path": "jpg/Canon EOS Kiss X6i.jpg",
+    "sha256": "d7fcccebf2f61ccd0cff2871c1b9ae420e472f1f2330b7579377471abd3ba029",
+    "bytes": 5269435
+   },
+   {
+    "name": "Canon_EOS_REBEL_SL1.jpg",
+    "source_path": "jpg/Canon EOS REBEL SL1.jpg",
+    "sha256": "8628379d97a5ecd6c92aef652a9fb45aee6888de0b4bcbc82797b2caae4a60c8",
+    "bytes": 4665272
+   },
+   {
+    "name": "Canon_EOS_REBEL_T2i.jpg",
+    "source_path": "jpg/Canon EOS REBEL T2i.jpg",
+    "sha256": "9aea4e6f8a0ed768fa698adc26cef5f2e7b9f6becc1cf335ba2a7a6e3f5335c1",
+    "bytes": 5598660
+   },
+   {
+    "name": "FujiFilm_FinePix4900Zoom.jpg",
+    "source_path": "jpg/FujiFilm FinePix4900Zoom.jpg",
+    "sha256": "3afde6c401ddd4df7434623b4d90d6f476ac24f4ff32ad2b9eff118e60c7b563",
+    "bytes": 446464
+   },
+   {
+    "name": "FujiFilm_FinePixS5500.jpg",
+    "source_path": "jpg/FujiFilm FinePixS5500.jpg",
+    "sha256": "5b363776d7715854b07ffc801381977ee7175ac4ab08405bf9a294ca18a8137b",
+    "bytes": 970820
+   },
+   {
+    "name": "FujiFilm_FinePix_F40fd.jpg",
+    "source_path": "jpg/FujiFilm FinePix F40fd.jpg",
+    "sha256": "a02559e024a38f49636bb04dac3bdb34b41960c9f692e1057aaf3521d3708fef",
+    "bytes": 2065304
+   },
+   {
+    "name": "FujiFilm_FinePix_X100.jpg",
+    "source_path": "jpg/FujiFilm FinePix X100.jpg",
+    "sha256": "34b270a4fcaf3a95cb183324e124aceefbc61e27013be5983d534a00ccddd56f",
+    "bytes": 4253345
+   },
+   {
+    "name": "FujiFilm_FinePix_XP60.jpg",
+    "source_path": "jpg/FujiFilm FinePix XP60.jpg",
+    "sha256": "9601abff3c23f70833d9ac12edccf6d6f7c82d8664a79e7fe3bd31f6368f30ef",
+    "bytes": 8027368
+   },
+   {
+    "name": "FujiFilm_X10.jpg",
+    "source_path": "jpg/FujiFilm X10.jpg",
+    "sha256": "0d9ff10f4e1be9a7c7f9eba47f23553017c987acc189eb7a4270ea4bd815d469",
+    "bytes": 4886399
+   },
+   {
+    "name": "Nikon_D100.jpg",
+    "source_path": "jpg/Nikon D100.jpg",
+    "sha256": "41dad9060276c16f7658b6d9f54c96f33c4894512b9ca7347fc62ed21ea513a4",
+    "bytes": 2162283
+   },
+   {
+    "name": "Nikon_D300.jpg",
+    "source_path": "jpg/Nikon D300.jpg",
+    "sha256": "63a3f7af53c1e4034e93ecff092cb40ace09011ee169ba3e670bbb71c1e617dd",
+    "bytes": 6660053
+   },
+   {
+    "name": "Nikon_D3100.jpg",
+    "source_path": "jpg/Nikon D3100.jpg",
+    "sha256": "77295edc7f452acd0344592954c76cbf60485032ccad8372d294f01b9df608ec",
+    "bytes": 3500401
+   },
+   {
+    "name": "Nikon_D3300.jpg",
+    "source_path": "jpg/Nikon D3300.jpg",
+    "sha256": "fd8c11d26a11ee2eb2e45a5f08f0a7e62ce158ac80d4fca7cd257d697d1d6adf",
+    "bytes": 10258375
+   },
+   {
+    "name": "Nikon_D40.jpg",
+    "source_path": "jpg/Nikon D40.jpg",
+    "sha256": "191db74542b6194bf054c0de5c1c1c41a1c8b5f8995bd7647ff974d2b255d322",
+    "bytes": 3007733
+   },
+   {
+    "name": "Nikon_D60.jpg",
+    "source_path": "jpg/Nikon D60.jpg",
+    "sha256": "95255cf5966bc773551853287575151f8df740f8879a8b3500adc7966e7242a6",
+    "bytes": 1859718
+   },
+   {
+    "name": "Nikon_D610.jpg",
+    "source_path": "jpg/Nikon D610.jpg",
+    "sha256": "d36c554fd74aa3ddf442f06aad5784f4f71227fc0e33bdd601659dea0ed8f264",
+    "bytes": 16443799
+   },
+   {
+    "name": "Nikon_D70.jpg",
+    "source_path": "jpg/Nikon D70.jpg",
+    "sha256": "fe6f96b3e53d9221d50ba82ddf9db0be032c59447ba79ab381524b374a0fbf02",
+    "bytes": 1602061
+   },
+   {
+    "name": "Nikon_D7000.jpg",
+    "source_path": "jpg/Nikon D7000.jpg",
+    "sha256": "1cf138413acebf7bba41828f7c5fe31522980b0ac0df0cd9793f4d6301b8dc5b",
+    "bytes": 8153572
+   },
+   {
+    "name": "Nikon_D750.jpg",
+    "source_path": "jpg/Nikon D750.jpg",
+    "sha256": "e2a777690a935ec3e1a26604848870e7e531e45f27d3713c776ccb2f2867f404",
+    "bytes": 12061456
+   },
+   {
+    "name": "Nikon_D810.jpg",
+    "source_path": "jpg/Nikon D810.jpg",
+    "sha256": "97ef79014809a61d5a5433742f762535e9d4cc4cc0c94528e141c513a47c85bd",
+    "bytes": 18575098
+   },
+   {
+    "name": "Nikon_D90.jpg",
+    "source_path": "jpg/Nikon D90.jpg",
+    "sha256": "bc386ea1646d4122a543aaa88008d04a15f49c34cacc5de1d5d4cc4825985c2f",
+    "bytes": 3196160
+   },
+   {
+    "name": "Olympus_C40Z.jpg",
+    "source_path": "jpg/Olympus C40Z.jpg",
+    "sha256": "83a4affe0cdff3cd016e3963b8df351dba5f5813f61450dd453b9e115cf99c0f",
+    "bytes": 917675
+   },
+   {
+    "name": "Olympus_E-10.jpg",
+    "source_path": "jpg/Olympus E-10.jpg",
+    "sha256": "14958bd158896328a2154c93680ca2b5f7053608d288b202c728720e4a063bbe",
+    "bytes": 1778430
+   },
+   {
+    "name": "Olympus_E-20.jpg",
+    "source_path": "jpg/Olympus E-20.jpg",
+    "sha256": "0cd8bb55d714fd42f2f2359cabae2f51a94415a71018023bca7434f29d56482e",
+    "bytes": 2411039
+   },
+   {
+    "name": "Olympus_E-M1.jpg",
+    "source_path": "jpg/Olympus E-M1.jpg",
+    "sha256": "b9b18a4b21a131254dd3d01e2ff66f1f280c9065d24fe8c9d6c6aebec3caeafb",
+    "bytes": 11543047
+   },
+   {
+    "name": "Olympus_E-M5.jpg",
+    "source_path": "jpg/Olympus E-M5.jpg",
+    "sha256": "b8c217f6ab91475067d7ba2d73be6b9c1c978e396b3c4b1bcfd9d2ad728386e5",
+    "bytes": 6476222
+   },
+   {
+    "name": "Olympus_FE230-X790.jpg",
+    "source_path": "jpg/Olympus FE230-X790.jpg",
+    "sha256": "3589be42e737b1f9dd94922e6ad54847dcd78ac89a67b32f44fc280d902d2fb6",
+    "bytes": 1513004
+   },
+   {
+    "name": "Olympus_S760.jpg",
+    "source_path": "jpg/Olympus S760.jpg",
+    "sha256": "e6ba645095a614d21a664295109bc1f2473078e1609f61fb23660f4d2ccb60af",
+    "bytes": 1439306
+   },
+   {
+    "name": "Olympus_SH-1.jpg",
+    "source_path": "jpg/Olympus SH-1.jpg",
+    "sha256": "839753e4d99f1306f79e3529264850a9772c2944d5ef8de36172adc18f6da312",
+    "bytes": 7203429
+   },
+   {
+    "name": "Olympus_SP-100EE.jpg",
+    "source_path": "jpg/Olympus SP-100EE.jpg",
+    "sha256": "ab12822f97b753ffcedd6a43c8e5680b6536e04fb4c64b81b17a343df7ea2801",
+    "bytes": 7287126
+   },
+   {
+    "name": "Olympus_SP-320.jpg",
+    "source_path": "jpg/Olympus SP-320.jpg",
+    "sha256": "5723404ff2d2c8fa0c37b70fcc635e54ffe6b1972eab1ca4256c29faa2dd786c",
+    "bytes": 4640135
+   },
+   {
+    "name": "Olympus_TG-850.jpg",
+    "source_path": "jpg/Olympus TG-850.jpg",
+    "sha256": "2a8c8afcf89439565679f8b117324ff5fde98dbea7a3e9aceadaf57623c87269",
+    "bytes": 7353239
+   },
+   {
+    "name": "Panasonic_DMC-FZ18.jpg",
+    "source_path": "jpg/Panasonic DMC-FZ18.jpg",
+    "sha256": "fd6a899ac95f0551a7d8d63d3059d1a17067faaf29515de0677a648bde513ca4",
+    "bytes": 3741541
+   },
+   {
+    "name": "Panasonic_DMC-GF7.jpg",
+    "source_path": "jpg/Panasonic DMC-GF7.jpg",
+    "sha256": "108e480bad0bff6c0bde3bf0fdd76b222bd089418f3a7f333b3f4e3cb6d076a9",
+    "bytes": 9348608
+   },
+   {
+    "name": "Panasonic_DMC-LC33_(Lumix).jpg",
+    "source_path": "jpg/Panasonic DMC-LC33 (Lumix).jpg",
+    "sha256": "d1b199fcabb6ef95667556ff5b7af0c44b75189a8cf2bfd730d194aa4f0a4211",
+    "bytes": 1196615
+   },
+   {
+    "name": "Panasonic_DMC-LX3_(Lumix).jpg",
+    "source_path": "jpg/Panasonic DMC-LX3 (Lumix).jpg",
+    "sha256": "9a23e300f676b0cfa673b59e8e422e402d21b8f3e9ee937c8a3375f6b75367a6",
+    "bytes": 3380687
+   },
+   {
+    "name": "Panasonic_DMC-TZ10.jpg",
+    "source_path": "jpg/Panasonic DMC-TZ10.jpg",
+    "sha256": "a7f5b59216fd101215d754e5b3e2bb34dd35fe28bf9a1d4cb652b4f9dfe7e2f5",
+    "bytes": 4323614
+   },
+   {
+    "name": "Panasonic_DMC-ZS7.jpg",
+    "source_path": "jpg/Panasonic DMC-ZS7.jpg",
+    "sha256": "b8a74396fd7118b283effb3dae6440b8e00653c19a593aa2b578434feb30d3f6",
+    "bytes": 5051807
+   },
+   {
+    "name": "Panasonic_FX7.jpg",
+    "source_path": "jpg/Panasonic FX7.jpg",
+    "sha256": "c611f7654f089e680d3364a0c7cbb06ea23cc1e8286fde428b8701a63b0450af",
+    "bytes": 2212772
+   },
+   {
+    "name": "Panasonic_FZ20.jpg",
+    "source_path": "jpg/Panasonic FZ20.jpg",
+    "sha256": "1c5012a6ae64f37094aeefb1272f5819a0681421954c6ea2dc5c1a85bd81a8e0",
+    "bytes": 1912475
+   },
+   {
+    "name": "Panasonic_FZ5.jpg",
+    "source_path": "jpg/Panasonic FZ5.jpg",
+    "sha256": "5f40c0bec738a67cf0b8427ee0085b9234ff739dca78f008700555bfcd8543cf",
+    "bytes": 2480608
+   },
+   {
+    "name": "Panasonic_LZ2.jpg",
+    "source_path": "jpg/Panasonic LZ2.jpg",
+    "sha256": "f7b2b63f2f0028c0f62a8dd63629dd4908eca6c04063bf80a3f9d1345eefd8d7",
+    "bytes": 2242422
+   },
+   {
+    "name": "Panasonic_Lumix_DMC-GF2.jpg",
+    "source_path": "jpg/Panasonic Lumix DMC-GF2.jpg",
+    "sha256": "dc496dccbf3cbead31f484b698204ea1ffc18e1e88d073f3d0834f74a5c43f9a",
+    "bytes": 5307392
+   },
+   {
+    "name": "Panasonic_Lumix_DMC-LX5.jpg",
+    "source_path": "jpg/Panasonic Lumix DMC-LX5.jpg",
+    "sha256": "57092b30a44c12f7e937f14430b921acdd82e50ac7891c6ada128fcedadb1e5f",
+    "bytes": 4520960
+   },
+   {
+    "name": "Panasonic_Lumix_DMC-LX7.jpg",
+    "source_path": "jpg/Panasonic Lumix DMC-LX7.jpg",
+    "sha256": "b7d825e65b48610d2e345fc0465eae14708a13909bcc55271edbec170d793bd5",
+    "bytes": 4148224
+   },
+   {
+    "name": "Pentax_645D.jpg",
+    "source_path": "jpg/Pentax 645D.jpg",
+    "sha256": "c9764caa78c1c6e44146c696b68fcdcb317c402e119c81de89b8c8cd4eaac183",
+    "bytes": 16090679
+   },
+   {
+    "name": "Pentax_K-1_Mark_II.jpg",
+    "source_path": "jpg/Pentax K-1 Mark II.jpg",
+    "sha256": "8e6541fbd9a4a1d5c070578467f1a86619f86e011fc330608c32b0fb30ab8457",
+    "bytes": 16073030
+   },
+   {
+    "name": "Pentax_Optio_330.jpg",
+    "source_path": "jpg/Pentax Optio 330.jpg",
+    "sha256": "833a5f6b69ae867eeb24e8a16be132195407fea29d64fa5d5dc8c68a7bd03746",
+    "bytes": 1299116
+   },
+   {
+    "name": "Pentax_Optio_430.jpg",
+    "source_path": "jpg/Pentax Optio 430.jpg",
+    "sha256": "8acbe3dcbe85781c287ad73fb28e70d91641b1e728c1dacad4638d1a96d49fe1",
+    "bytes": 1656293
+   },
+   {
+    "name": "Pentax_QS1.jpg",
+    "source_path": "jpg/Pentax QS1.jpg",
+    "sha256": "81970461403bf27a36d71da2d72b1cacfb442aad2de0abc9780baa4d52e99049",
+    "bytes": 4448738
+   },
+   {
+    "name": "Samsung_EK-GN120_(Galaxy_NX).jpg",
+    "source_path": "jpg/Samsung EK-GN120 (Galaxy NX).jpg",
+    "sha256": "7c80e8b4ff3d8310ad285c0c362a6f6df8d53dc7b15f51c0db7718620842f90c",
+    "bytes": 13572880
+   },
+   {
+    "name": "Samsung_GT-I9100_(Galaxy_SII).jpg",
+    "source_path": "jpg/Samsung GT-I9100 (Galaxy SII).jpg",
+    "sha256": "99e47912666f284a5369c54e8e5e4d64fdd9a60475f4f3767e792c0fb77b971b",
+    "bytes": 3308686
+   },
+   {
+    "name": "Samsung_GT-I9300_(Galaxy_SIII).jpg",
+    "source_path": "jpg/Samsung GT-I9300 (Galaxy SIII).jpg",
+    "sha256": "1b5d900eac9eef5482d318e1e5e10b5f0fb97fabb90a35aceaf0b0b1c08b3561",
+    "bytes": 5211201
+   },
+   {
+    "name": "Samsung_GT-I9505_(Galaxy_S4).jpg",
+    "source_path": "jpg/Samsung GT-I9505 (Galaxy S4).jpg",
+    "sha256": "6ab77efd68f8e5e2744cec1113bdcd037749f65c87f8267c31588050facb5aea",
+    "bytes": 1936020
+   },
+   {
+    "name": "Samsung_MX_mini.jpg",
+    "source_path": "jpg/Samsung MX mini.jpg",
+    "sha256": "34d4e3c974ca926563852d66d0b6f6ae6414af0e7db70187ee77fe4032dd9773",
+    "bytes": 8445389
+   },
+   {
+    "name": "Samsung_NV10.jpg",
+    "source_path": "jpg/Samsung NV10.jpg",
+    "sha256": "227e9494d879d00915ddb7145c5ff84d0f0b5287277a536b750888e654859f22",
+    "bytes": 4487575
+   },
+   {
+    "name": "Samsung_NX1.jpg",
+    "source_path": "jpg/Samsung NX1.jpg",
+    "sha256": "b568bd70bc8f947a5f3afcd4bc860413de090d3aaab7c9a9450493578ceb9708",
+    "bytes": 5884527
+   },
+   {
+    "name": "Samsung_NX3000.jpg",
+    "source_path": "jpg/Samsung NX3000.jpg",
+    "sha256": "851d1e97d6b5dba6c47b11f0a954d6765fdf1d503385cea4a4aefda37801b0e4",
+    "bytes": 8456655
+   },
+   {
+    "name": "Samsung_S730.jpg",
+    "source_path": "jpg/Samsung S730.jpg",
+    "sha256": "89b2c2b7d2b3c7e6a8bcba78ff99ba8f7a8af9a1dbb31393eba01b32d5681a5f",
+    "bytes": 3412531
+   },
+   {
+    "name": "Samsung_SM-C101_(Galaxy_S4_Zoom).jpg",
+    "source_path": "jpg/Samsung SM-C101 (Galaxy S4 Zoom).jpg",
+    "sha256": "80db95e6cdbbe9fd7c4dc3f32929493a7cdc04b201e4f78192b555c1752493e8",
+    "bytes": 5307261
+   },
+   {
+    "name": "Samsung_SM-C115_(Galaxy_K_Zoom).jpg",
+    "source_path": "jpg/Samsung SM-C115 (Galaxy K Zoom).jpg",
+    "sha256": "570899a53da9f0670bb5f7f6d17cc0b82fab0b470f362b8cd14428beb207dc2a",
+    "bytes": 7917008
+   },
+   {
+    "name": "Samsung_SM-G850F_(Galaxy_S5_Alpha).jpg",
+    "source_path": "jpg/Samsung SM-G850F (Galaxy S5 Alpha).jpg",
+    "sha256": "6e2c320e3d9a504085493c4e228d0ed55ca0d09a08a06d822b120f48cf25cd2e",
+    "bytes": 4360630
+   },
+   {
+    "name": "Samsung_SM-G900F_(Galaxy_S5).jpg",
+    "source_path": "jpg/Samsung SM-G900F (Galaxy S5).jpg",
+    "sha256": "7171c2292aac5d7325e4aa84f642cabdba287d0c8c6f486fe8a3b0726baf45cd",
+    "bytes": 5013199
+   },
+   {
+    "name": "Samsung_SM-G935L_(Galaxy_S7_Edge).jpg",
+    "source_path": "jpg/Samsung SM-G935L (Galaxy S7 Edge).jpg",
+    "sha256": "33516b084ddb3fa7c4c40d55768b729d744fe580792335f5546a4e29cb4e71e6",
+    "bytes": 4167727
+   },
+   {
+    "name": "Samsung_SM-G950F_(Galaxy_S8).jpg",
+    "source_path": "jpg/Samsung SM-G950F (Galaxy S8).jpg",
+    "sha256": "b5e3f4898ea149eabf42554944a2a0775e317414bac8aa0846fed2b4bf7ba89a",
+    "bytes": 22965268
+   },
+   {
+    "name": "Samsung_SM-J327T1.jpg",
+    "source_path": "jpg/Samsung SM-J327T1.jpg",
+    "sha256": "286b9bbfdec932042afbe052250b3df1875fa0730f4a1db236f68deaf9a74940",
+    "bytes": 945207
+   },
+   {
+    "name": "Samsung_SM-N900A_(Galaxy_Note_3).jpg",
+    "source_path": "jpg/Samsung SM-N900A (Galaxy Note 3).jpg",
+    "sha256": "c32671438ca5bb71e71d352f31c41b7ce74cf2034c698e4e404e2285d7f0b99d",
+    "bytes": 3973471
+   },
+   {
+    "name": "Samsung_SM-N910F_(Galaxy_Note_4).jpg",
+    "source_path": "jpg/Samsung SM-N910F (Galaxy Note 4).jpg",
+    "sha256": "2229d119259a72e8c909a089119d3df8be4e1d7a7460354773f57377195510d2",
+    "bytes": 6478926
+   },
+   {
+    "name": "Samsung_SM-N950F_(Note_8).jpg",
+    "source_path": "jpg/Samsung SM-N950F (Note 8).jpg",
+    "sha256": "bf03e79ab300e45c05088616446dc3ad984c7ef61d624d34c0b6a7c7ccd3a5d9",
+    "bytes": 7380416
+   },
+   {
+    "name": "Samsung_WB1100F.jpg",
+    "source_path": "jpg/Samsung WB1100F.jpg",
+    "sha256": "fdb405fffa1e8694c0bac86ec802562227d530549cba8fc857c6a73adf53852a",
+    "bytes": 6061091
+   },
+   {
+    "name": "Sony_D5403_(Xperia_Z2).jpg",
+    "source_path": "jpg/Sony D5403 (Xperia Z2).jpg",
+    "sha256": "e97b916e07ff23a25e7c2cdae5cae8c969a5268e16be55ad992fb061f20f6017",
+    "bytes": 3723140
+   },
+   {
+    "name": "Sony_D6603_(Xperia_Z3).jpg",
+    "source_path": "jpg/Sony D6603 (Xperia Z3).jpg",
+    "sha256": "73c92cdd3a4309c862b26a12b016ec1a6e90204d70d7521cf7fd7c5179756726",
+    "bytes": 4946346
+   },
+   {
+    "name": "Sony_DSC-G1.jpg",
+    "source_path": "jpg/Sony DSC-G1.jpg",
+    "sha256": "61de9552b847e5b9799317f93e12e8e14787bb8dd6583aace7a10efd30e0c788",
+    "bytes": 2656408
+   },
+   {
+    "name": "Sony_DSC-H9.jpg",
+    "source_path": "jpg/Sony DSC-H9.jpg",
+    "sha256": "f42c56fceab57f99552da98c1235036bf191bac3c63ff3356aa7164a2f31fbfb",
+    "bytes": 2114519
+   },
+   {
+    "name": "Sony_DSC-HX5V.jpg",
+    "source_path": "jpg/Sony DSC-HX5V.jpg",
+    "sha256": "7798c72459f3ac3967edb125ba7bf1a8d6b4c89915703076858c53d6dee8630f",
+    "bytes": 4362697
+   },
+   {
+    "name": "Sony_DSC-P12.jpg",
+    "source_path": "jpg/Sony DSC-P12.jpg",
+    "sha256": "aa935f733d62f47091b27791e808a8488bbd9a500fa1a4aae902309f61610a8e",
+    "bytes": 43838
+   },
+   {
+    "name": "Sony_DSC-T5.jpg",
+    "source_path": "jpg/Sony DSC-T5.jpg",
+    "sha256": "78907e809eea34973226d1e121f3245b97a22f65ad682272812eae6980e4d841",
+    "bytes": 2351104
+   },
+   {
+    "name": "Sony_Ericsson_C905c.jpg",
+    "source_path": "jpg/Sony Ericsson C905c.jpg",
+    "sha256": "7293398dd3f4ad12eb358873840b5c632bda458854c415e8c6d56a082ce78541",
+    "bytes": 1625144
+   },
+   {
+    "name": "Sony_Ericsson_U10i.jpg",
+    "source_path": "jpg/Sony Ericsson U10i.jpg",
+    "sha256": "a7504b3b9c8e3538792b6ee742223718e99e696d70ad334576e65340a9612798",
+    "bytes": 1522541
+   },
+   {
+    "name": "Sony_ILCE-5000_(A5000).jpg",
+    "source_path": "jpg/Sony ILCE-5000 (A5000).jpg",
+    "sha256": "5efe9c0310fff0cd7515f0a23415c352ba23b1dba98f41ec9ed758b83ce3e614",
+    "bytes": 5570560
+   },
+   {
+    "name": "Sony_ILCE-7M3_(A7M3).jpg",
+    "source_path": "jpg/Sony ILCE-7M3 (A7M3).jpg",
+    "sha256": "174a81570c8091171a71f034af2e2d57e251cb4b4a31e8c0bdef4abfea0cd442",
+    "bytes": 6225920
+   },
+   {
+    "name": "Sony_NEX-5N.jpg",
+    "source_path": "jpg/Sony NEX-5N.jpg",
+    "sha256": "400c3abff657412150b744fc00d75d263be3a595a370f00362e6fa3b004527fc",
+    "bytes": 8224907
+   }
+  ]
+ },
+ "generators": {
+  "folder": "gen",
+  "repository": "https://github.com/comfyanonymous/ComfyUI_examples",
+  "commit": "f9431bb000ce792094ff345446e22cac1ea6cef3",
+  "note": "ComfyUI example outputs; flux, hidream, sd3.5, sdxl, the yosemite inpaint and the esrgan upscale are generator outputs, the others are workflow screenshots",
+  "files": [
+   {
+    "name": "controlnet_controlnet_example.png",
+    "source_path": "controlnet/controlnet_example.png",
+    "sha256": "4426bbc62b555a596fe50d4475bcf53331f35a4ec45ca0144fe70384e70a4fd0",
+    "bytes": 613769
+   },
+   {
+    "name": "flux_dev_example.png",
+    "source_path": "flux/flux_dev_example.png",
+    "sha256": "d5e3882ab9a701e15de1c67a89b859c71b2387c4fbc1325724f5203ea4e89037",
+    "bytes": 1215064
+   },
+   {
+    "name": "hidream_hidream_full_example.png",
+    "source_path": "hidream/hidream_full_example.png",
+    "sha256": "e8db2c11b83f0698ff0afcae9fbb802fa038ec228ba4ee84b7f25cbacc673321",
+    "bytes": 1491070
+   },
+   {
+    "name": "img2img_img2img_workflow.png",
+    "source_path": "img2img/img2img_workflow.png",
+    "sha256": "438869633d082514c57964114ad7b2e3a8383ea9212d2bb29f86dba69aac369e",
+    "bytes": 425888
+   },
+   {
+    "name": "inpaint_inpaint_example.png",
+    "source_path": "inpaint/inpaint_example.png",
+    "sha256": "97b59611919ef6a7266e992fed314dc3c724cf966fc954e909d578b66610bfad",
+    "bytes": 503360
+   },
+   {
+    "name": "inpaint_yosemite_inpaint_example.png",
+    "source_path": "inpaint/yosemite_inpaint_example.png",
+    "sha256": "1f22079c6fa64d8abe997bf4dce5f606cd8ac81f8823dff439f39aa7e18ca278",
+    "bytes": 1474994
+   },
+   {
+    "name": "sd3_sd3.5_simple_example.png",
+    "source_path": "sd3/sd3.5_simple_example.png",
+    "sha256": "9c46e4923c9f9c17a9ba080070482a70d5727ec6cd8a723a4183b4f5c51f5ad0",
+    "bytes": 1257602
+   },
+   {
+    "name": "sdxl_sdxl_simple_example.png",
+    "source_path": "sdxl/sdxl_simple_example.png",
+    "sha256": "038bf565ca4db12e070db3507bed9a6242f0d5200a392962172a207af32ad941",
+    "bytes": 1257779
+   },
+   {
+    "name": "upscale_models_esrgan_example.png",
+    "source_path": "upscale_models/esrgan_example.png",
+    "sha256": "f7510ee65f5dfbf605a1946167bf95612972eeea7a1f70b0e05eedcbf2546341",
+    "bytes": 614585
+   }
+  ]
+ },
+ "skimage": {
+  "folder": "bench_src",
+  "package": "scikit-image",
+  "note": "scikit-image sample images saved as PNG (BGR), compared by decoded pixels",
+  "files": [
+   {
+    "name": "astronaut.png",
+    "skimage": "astronaut",
+    "pixels_sha256": "f310b09dddd6ca2b2cdfc6580b69925008071e68af401c2f848b14b569fe01d7"
+   },
+   {
+    "name": "chelsea.png",
+    "skimage": "chelsea",
+    "pixels_sha256": "c9f48486c9c8d66d7f119d1bd87fe7cb9b394ca5f3a2e6a0825c4cae02bb6de7"
+   },
+   {
+    "name": "coffee.png",
+    "skimage": "coffee",
+    "pixels_sha256": "09ccfe32d68e89eae86130323d7d25f0d5ce474f64a04cb1320aef9a76c749c0"
+   },
+   {
+    "name": "immunohistochemistry.png",
+    "skimage": "immunohistochemistry",
+    "pixels_sha256": "183ac43232d551a471278151775c0056aac5172bbcaac9e8e8fc3bffe5711508"
+   },
+   {
+    "name": "retina.png",
+    "skimage": "retina",
+    "pixels_sha256": "751d6aee6b8cdf659663e13cd7d964687c085e86c4cc9a523d4f5f6acf220256"
+   },
+   {
+    "name": "rocket.png",
+    "skimage": "rocket",
+    "pixels_sha256": "8960b1094ddad1f4e6e7c15c31aee1d4a5dd4fe2e623e315af9be965b3dc65d5"
+   }
+  ]
+ }
+}
