@@ -31,32 +31,43 @@ def run(
     items = forge.read_manifest(data_dir)
     rows = []
     total = len(items) * len(names)
-    step = 0
-    for item in items:
-        img = cv.imread(os.path.join(data_dir, item.image), cv.IMREAD_COLOR)
-        mask = None
-        if item.mask:
-            mask = cv.imread(os.path.join(data_dir, item.mask), cv.IMREAD_GRAYSCALE) > 127
-        for name in names:
-            step += 1
+    for k, item in enumerate(items):
+        step = k * len(names)
+
+        def tick(j, name, step=step, item=item):
             if progress:
-                progress(step, total, f"{item.id} {name}")
-            row = {"id": item.id, "type": item.type, "quality": item.quality, "source": item.source, "detector": name}
-            start = time.time()
-            try:
-                score, image_score = DETECTORS[name].run(img)
-                row["image_score"] = image_score
-                if mask is not None:
-                    row["pixel_auc"] = metrics.pixel_auc(score, mask)
-                    row["best_f1"] = metrics.best_f1(score, mask)
-                if maps_dir:
-                    os.makedirs(maps_dir, exist_ok=True)
-                    norm = cv.normalize(score, None, 0, 255, cv.NORM_MINMAX).astype(np.uint8)
-                    cv.imwrite(os.path.join(maps_dir, f"{item.id}__{name}.png"), cv.applyColorMap(norm, cv.COLORMAP_JET))
-            except Exception as e:  # a failing detector must not stop the run
-                row["error"] = f"{type(e).__name__}: {e}"
-            row["seconds"] = round(time.time() - start, 3)
-            rows.append(row)
+                progress(step + j + 1, total, f"{item.id} {name}")
+
+        rows += run_item(data_dir, item, names, maps_dir, tick)
+    return rows
+
+
+def run_item(data_dir, item, names, maps_dir=None, tick=None) -> list[dict]:
+    """Rows of one manifest item for the detectors ``names``."""
+    img = cv.imread(os.path.join(data_dir, item.image), cv.IMREAD_COLOR)
+    mask = None
+    if item.mask:
+        mask = cv.imread(os.path.join(data_dir, item.mask), cv.IMREAD_GRAYSCALE) > 127
+    rows = []
+    for j, name in enumerate(names):
+        if tick:
+            tick(j, name)
+        row = {"id": item.id, "type": item.type, "quality": item.quality, "source": item.source, "detector": name}
+        start = time.time()
+        try:
+            score, image_score = DETECTORS[name].run(img)
+            row["image_score"] = image_score
+            if mask is not None:
+                row["pixel_auc"] = metrics.pixel_auc(score, mask)
+                row["best_f1"] = metrics.best_f1(score, mask)
+            if maps_dir:
+                os.makedirs(maps_dir, exist_ok=True)
+                norm = cv.normalize(score, None, 0, 255, cv.NORM_MINMAX).astype(np.uint8)
+                cv.imwrite(os.path.join(maps_dir, f"{item.id}__{name}.png"), cv.applyColorMap(norm, cv.COLORMAP_JET))
+        except Exception as e:  # a failing detector must not stop the run
+            row["error"] = f"{type(e).__name__}: {e}"
+        row["seconds"] = round(time.time() - start, 3)
+        rows.append(row)
     return rows
 
 
