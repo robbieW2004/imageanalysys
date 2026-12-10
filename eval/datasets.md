@@ -26,15 +26,15 @@ file is a close up of woven fabric.
 
 ## Derived sets
 
-Rebuilt by the scripts named; none needs anything beyond the sets above.
+Rebuilt by the scripts named (except where the origin was not recorded) from the sets above.
 
 | Folder | Made by | Content |
 |---|---|---|
 | `bench_data`, `bench_relight`, `bench_blur` | `python -m gui.sherloq_app.bench generate` from `bench_src` or a subset of `cam/real` | forgeries with ground truth masks: splice, copy move, resample, median, contrast, noise, double JPEG, relight, blur, sharpen; PNG, JPEG 80, 90 and 95 |
-| `calib_ref` | `eval/archive/calib_validate*.py` | clean reference photos for Calibrated Scores |
+| `calib_ref` | not recorded (26 JPEGs read by `eval/archive/calib_e2e.py`) | clean reference photos for the Calibrated Scores end to end check |
 | `embfp` | `eval/archive/emb_fp.py` | side by side views of Embedded Media false positives |
 | `c2pa_work` | `eval/archive/c2pa_work/make_c2pa.py`, `make_formats.py` | files signed with C2PA manifests, tampered variants |
-| `stegofiles` | `eval/archive/file_exp.py` | files with appended and embedded payloads |
+| `stegofiles` | `eval/archive/stego_gui.py`, `vis_exp.py` | small files with planted payloads for the Steganography widgets |
 | `ml/*.pkl`, `ml/models` | `eval/archive/ml/*.py`, `python -m gui.sherloq_app.bench.train_stego cam/real` | feature tables and cross validated models of Trained Steganalysis |
 
 ## Reference implementations
