@@ -1,0 +1,42 @@
+indexed 70 in 12.0s
+tex 2.2 0 region 519px scale 0.63 ang -19 rank 1 inl 97 | neg best 0 | 24s
+tex 2.9 1 region 459px scale 1.25 ang -20 rank 1 inl 375 | neg best 0 | 38s
+tex 2.1 2 region 458px scale 0.94 ang -19 rank 1 inl 174 | neg best 0 | 77s
+tex 1.2 3 region 856px scale 1.38 ang +7 rank 1 inl 8 | neg best 0 | 85s
+tex 2.4 4 region 811px scale 0.99 ang +16 rank 1 inl 37 | neg best 0 | 101s
+tex 4.4 5 region 498px scale 0.91 ang +16 rank 1 inl 195 | neg best 0 | 116s
+tex 1.3 6 region 628px scale 0.65 ang -7 rank 1 inl 4 | neg best 0 | 123s
+tex 3.3 7 region 622px scale 0.76 ang -16 rank 1 inl 115 | neg best 0 | 134s
+tex 2.6 8 region 508px scale 1.10 ang +17 rank 1 inl 75 | neg best 0 | 151s
+tex 1.6 9 region 939px scale 1.36 ang -2 rank 1 inl 44 | neg best 0 | 164s
+tex 1.3 10 region 1045px scale 1.35 ang -15 rank 0 inl 0 | neg best 0 | 199s
+tex 2.4 11 region 944px scale 1.37 ang -14 rank 1 inl 25 | neg best 0 | 221s
+tex 4.9 12 region 647px scale 0.81 ang +2 rank 1 inl 34 | neg best 4 | 238s
+tex 0.5 13 region 710px scale 1.18 ang -19 rank 0 inl 0 | neg best 0 | 249s
+Invalid SOS parameters for sequential JPEG
+tex 1.2 14 region 428px scale 0.94 ang +19 rank 0 inl 0 | neg best 4 | 269s
+tex 1.0 15 region 240px scale 0.83 ang +3 rank 0 inl 0 | neg best 4 | 286s
+tex 4.0 16 region 845px scale 1.37 ang -5 rank 1 inl 54 | neg best 0 | 328s
+tex 2.0 17 region 505px scale 0.63 ang +13 rank 1 inl 98 | neg best 0 | 337s
+tex 2.8 18 region 702px scale 1.16 ang +18 rank 1 inl 109 | neg best 0 | 356s
+tex 3.7 19 region 954px scale 1.38 ang +11 rank 1 inl 318 | neg best 0 | 370s
+tex 4.7 20 region 417px scale 0.85 ang -13 rank 1 inl 196 | neg best 0 | 389s
+tex 1.6 21 region 630px scale 1.29 ang -10 rank 0 inl 0 | neg best 4 | 449s
+tex 1.4 22 region 448px scale 1.06 ang -12 rank 1 inl 12 | neg best 0 | 459s
+tex 0.6 23 region 596px scale 1.22 ang +19 rank 0 inl 0 | neg best 0 | 468s
+tex 1.3 24 region 748px scale 1.37 ang -17 rank 0 inl 0 | neg best 4 | 503s
+tex 1.5 25 region 154px scale 0.67 ang -4 rank 1 inl 6 | neg best 0 | 505s
+tex 1.2 26 region 254px scale 0.66 ang +15 rank 1 inl 5 | neg best 0 | 523s
+tex 0.8 27 region 473px scale 0.97 ang +0 rank 0 inl 0 | neg best 0 | 526s
+tex 1.4 28 region 365px scale 0.75 ang +19 rank 1 inl 8 | neg best 0 | 544s
+tex 1.2 29 region 355px scale 0.65 ang +13 rank 1 inl 43 | neg best 0 | 552s
+tex 1.0 30 region 401px scale 0.67 ang +8 rank 0 inl 0 | neg best 0 | 556s
+tex 1.0 31 region 687px scale 0.93 ang +2 rank 0 inl 0 | neg best 4 | 603s
+texture >= 0: n 32 found at 8: 0.59
+texture >= 1.5: n 16 found at 8: 0.94
+texture >= 2.0: n 13 found at 8: 1.00
+threshold 6: donor top1 found 0.62  negatives above 0.00
+threshold 7: donor top1 found 0.59  negatives above 0.00
+threshold 8: donor top1 found 0.59  negatives above 0.00
+threshold 10: donor top1 found 0.53  negatives above 0.00
+threshold 12: donor top1 found 0.53  negatives above 0.00

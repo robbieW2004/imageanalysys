@@ -1,0 +1,125 @@
+Apple_iPhone_4S.jpg        ok 0.70 dmin -1.10 dmax +0.94 lo 0.011 hi 0.092  floor 0.47 mad 0.19 zmin -5.7 zmax +4.9 lo<-4 0.005 hi>4 0.006
+Apple_iPhone_5.jpg         ok 0.63 dmin -0.37 dmax +1.41 lo 0.000 hi 0.035  floor 0.22 mad 0.10 zmin -3.6 zmax +13.7 lo<-4 0.000 hi>4 0.046
+Apple_iPhone_6.jpg         ok 0.72 dmin -0.49 dmax +0.85 lo 0.000 hi 0.011  floor 0.37 mad 0.14 zmin -3.6 zmax +6.1 lo<-4 0.000 hi>4 0.007
+Apple_iPhone_6_plus.jpg    ok 0.86 dmin -0.84 dmax +1.01 lo 0.031 hi 0.033  floor 0.63 mad 0.29 zmin -2.9 zmax +3.5 lo<-4 0.000 hi>4 0.000
+Canon_EOS-1DS_(after_Noise ok 0.67 dmin -0.14 dmax +0.26 lo 0.000 hi 0.000  floor 0.31 mad 0.04 zmin -3.4 zmax +6.6 lo<-4 0.000 hi>4 0.005
+Canon_EOS-1D_Mark_III_(via ok 0.64 dmin -0.17 dmax +0.44 lo 0.000 hi 0.000  floor 0.33 mad 0.06 zmin -3.0 zmax +7.6 lo<-4 0.000 hi>4 0.017
+Canon_EOS_1000D.jpg        ok 0.78 dmin -0.42 dmax +0.74 lo 0.000 hi 0.012  floor 0.27 mad 0.10 zmin -4.0 zmax +7.1 lo<-4 0.000 hi>4 0.025
+Canon_EOS_100D.jpg         ok 0.91 dmin -1.51 dmax +0.71 lo 0.104 hi 0.007  floor 1.07 mad 0.31 zmin -4.9 zmax +2.3 lo<-4 0.002 hi>4 0.000
+Canon_EOS_20D_(1).jpg      ok 0.70 dmin -0.44 dmax +1.21 lo 0.000 hi 0.025  floor 0.34 mad 0.05 zmin -8.2 zmax +22.5 lo<-4 0.006 hi>4 0.055
+Canon_EOS_20D_(2).jpg      ok 0.31 dmin -0.10 dmax +0.24 lo 0.000 hi 0.000  floor 0.32 mad 0.03 zmin -3.3 zmax +7.9 lo<-4 0.000 hi>4 0.018
+Canon_EOS_20D_(3).jpg      ok 0.55 dmin -0.22 dmax +0.35 lo 0.000 hi 0.000  floor 0.33 mad 0.04 zmin -6.1 zmax +9.7 lo<-4 0.002 hi>4 0.014
+Canon_EOS_30D_(4).jpg      ok 0.58 dmin -0.16 dmax +0.29 lo 0.000 hi 0.000  floor 0.34 mad 0.05 zmin -3.0 zmax +5.6 lo<-4 0.000 hi>4 0.002
+Canon_EOS_350D.jpg         ok 0.61 dmin -0.23 dmax +0.76 lo 0.000 hi 0.008  floor 0.54 mad 0.06 zmin -4.1 zmax +13.5 lo<-4 0.001 hi>4 0.039
+Canon_EOS_450D.jpg         ok 0.66 dmin -0.14 dmax +0.47 lo 0.000 hi 0.000  floor 0.27 mad 0.03 zmin -4.2 zmax +14.2 lo<-4 0.000 hi>4 0.033
+Canon_EOS_5D.jpg           ok 0.70 dmin -1.58 dmax +0.55 lo 0.011 hi 0.001  floor 0.17 mad 0.08 zmin -18.8 zmax +6.6 lo<-4 0.016 hi>4 0.006
+Canon_EOS_5D_Mark_II.jpg   ok 0.74 dmin -0.53 dmax +0.27 lo 0.001 hi 0.000  floor 0.49 mad 0.07 zmin -7.4 zmax +3.8 lo<-4 0.006 hi>4 0.000
+Canon_EOS_5D_Mark_III.jpg  ok 0.74 dmin -0.47 dmax +0.15 lo 0.000 hi 0.000  floor 0.32 mad 0.03 zmin -14.8 zmax +4.6 lo<-4 0.007 hi>4 0.000
+Canon_EOS_600D.jpg         ok 0.53 dmin -0.26 dmax +0.45 lo 0.000 hi 0.000  floor 0.35 mad 0.09 zmin -2.8 zmax +4.9 lo<-4 0.000 hi>4 0.001
+Canon_EOS_60D.jpg          ok 0.66 dmin -0.51 dmax +1.05 lo 0.000 hi 0.018  floor 0.36 mad 0.14 zmin -3.7 zmax +7.6 lo<-4 0.000 hi>4 0.012
+Canon_EOS_70D.jpg          ok 0.74 dmin -0.35 dmax +0.44 lo 0.000 hi 0.000  floor 0.47 mad 0.07 zmin -5.4 zmax +6.6 lo<-4 0.007 hi>4 0.003
+Canon_EOS_Kiss_X6i.jpg     ok 0.67 dmin -0.15 dmax +0.38 lo 0.000 hi 0.000  floor 0.30 mad 0.03 zmin -4.9 zmax +12.5 lo<-4 0.001 hi>4 0.017
+Canon_EOS_REBEL_SL1.jpg    ok 0.81 dmin -0.67 dmax +0.35 lo 0.000 hi 0.000  floor 0.38 mad 0.09 zmin -7.8 zmax +4.1 lo<-4 0.000 hi>4 0.000
+Canon_EOS_REBEL_T2i.jpg    ok 0.74 dmin -0.45 dmax +0.23 lo 0.000 hi 0.000  floor 0.30 mad 0.04 zmin -10.1 zmax +5.1 lo<-4 0.009 hi>4 0.000
+FujiFilm_FinePix4900Zoom.j ok 0.78 dmin -1.32 dmax +0.97 lo 0.053 hi 0.031  floor 0.03 mad 0.26 zmin -5.0 zmax +3.7 lo<-4 0.001 hi>4 0.000
+FujiFilm_FinePixS5500.jpg  ok 0.71 dmin -0.49 dmax +0.21 lo 0.000 hi 0.000  floor 0.26 mad 0.04 zmin -13.3 zmax +5.7 lo<-4 0.002 hi>4 0.007
+FujiFilm_FinePix_F40fd.jpg ok 0.70 dmin -1.23 dmax +0.96 lo 0.070 hi 0.038  floor 0.52 mad 0.26 zmin -4.8 zmax +3.7 lo<-4 0.015 hi>4 0.000
+FujiFilm_FinePix_X100.jpg  ok 0.69 dmin -0.32 dmax +0.47 lo 0.000 hi 0.000  floor 0.33 mad 0.08 zmin -4.0 zmax +5.9 lo<-4 0.000 hi>4 0.004
+FujiFilm_FinePix_XP60.jpg  ok 0.71 dmin -0.36 dmax +0.40 lo 0.000 hi 0.000  floor 0.57 mad 0.09 zmin -3.8 zmax +4.3 lo<-4 0.000 hi>4 0.000
+FujiFilm_X10.jpg           ok 0.73 dmin -0.23 dmax +0.32 lo 0.000 hi 0.000  floor 0.59 mad 0.06 zmin -3.7 zmax +5.0 lo<-4 0.000 hi>4 0.009
+Nikon_D100.jpg             ok 0.64 dmin -0.09 dmax +0.16 lo 0.000 hi 0.000  floor 0.40 mad 0.03 zmin -2.9 zmax +5.3 lo<-4 0.000 hi>4 0.001
+Nikon_D300.jpg             ok 0.57 dmin -1.88 dmax +2.25 lo 0.028 hi 0.007  floor 0.07 mad 0.07 zmin -26.5 zmax +31.6 lo<-4 0.046 hi>4 0.013
+Nikon_D3100.jpg            ok 0.90 dmin -0.14 dmax +0.12 lo 0.000 hi 0.000  floor 0.31 mad 0.03 zmin -4.3 zmax +3.9 lo<-4 0.000 hi>4 0.000
+Nikon_D3300.jpg            ok 0.68 dmin -0.25 dmax +1.08 lo 0.000 hi 0.007  floor 0.35 mad 0.04 zmin -5.6 zmax +24.1 lo<-4 0.002 hi>4 0.045
+Nikon_D40.jpg              ok 0.77 dmin -1.45 dmax +1.14 lo 0.048 hi 0.083  floor 0.47 mad 0.32 zmin -4.6 zmax +3.6 lo<-4 0.003 hi>4 0.000
+Nikon_D60.jpg              ok 0.60 dmin -0.36 dmax +0.95 lo 0.000 hi 0.063  floor 0.29 mad 0.16 zmin -2.2 zmax +5.9 lo<-4 0.000 hi>4 0.023
+Nikon_D610.jpg             ok 0.86 dmin -0.55 dmax +0.19 lo 0.002 hi 0.000  floor 0.74 mad 0.04 zmin -13.0 zmax +4.5 lo<-4 0.043 hi>4 0.000
+Nikon_D70.jpg              ok 0.64 dmin -0.12 dmax +0.22 lo 0.000 hi 0.000  floor 0.43 mad 0.04 zmin -3.1 zmax +5.6 lo<-4 0.000 hi>4 0.008
+Nikon_D7000.jpg            ok 0.74 dmin -0.53 dmax +0.19 lo 0.000 hi 0.000  floor 0.60 mad 0.04 zmin -15.2 zmax +5.3 lo<-4 0.016 hi>4 0.001
+Nikon_D750.jpg             ok 0.38 dmin -0.09 dmax +0.29 lo 0.000 hi 0.000  floor 0.31 mad 0.02 zmin -2.9 zmax +9.7 lo<-4 0.000 hi>4 0.007
+Nikon_D810.jpg             ok 0.72 dmin -0.19 dmax +0.15 lo 0.000 hi 0.000  floor 0.56 mad 0.04 zmin -5.0 zmax +4.0 lo<-4 0.001 hi>4 0.000
+Nikon_D90.jpg              ok 0.84 dmin -0.34 dmax +0.27 lo 0.000 hi 0.000  floor 0.31 mad 0.05 zmin -6.7 zmax +5.4 lo<-4 0.001 hi>4 0.002
+Olympus_C40Z.jpg           ok 0.71 dmin -0.58 dmax +0.55 lo 0.003 hi 0.002  floor 0.85 mad 0.22 zmin -2.7 zmax +2.5 lo<-4 0.000 hi>4 0.000
+Olympus_E-10.jpg           ok 0.59 dmin -0.56 dmax +0.84 lo 0.003 hi 0.014  floor 0.47 mad 0.12 zmin -4.5 zmax +6.8 lo<-4 0.003 hi>4 0.014
+Olympus_E-20.jpg           ok 0.57 dmin -0.57 dmax +0.38 lo 0.001 hi 0.000  floor 0.30 mad 0.07 zmin -8.0 zmax +5.4 lo<-4 0.010 hi>4 0.014
+Olympus_E-M1.jpg           ok 0.90 dmin -0.85 dmax +1.09 lo 0.052 hi 0.225  floor 1.13 mad 0.55 zmin -1.5 zmax +2.0 lo<-4 0.000 hi>4 0.000
+Olympus_E-M5.jpg           ok 0.61 dmin -1.31 dmax +0.54 lo 0.010 hi 0.001  floor 0.23 mad 0.14 zmin -9.3 zmax +3.8 lo<-4 0.008 hi>4 0.000
+Olympus_FE230-X790.jpg     ok 0.73 dmin -0.12 dmax +0.19 lo 0.000 hi 0.000  floor 0.42 mad 0.03 zmin -3.8 zmax +5.9 lo<-4 0.000 hi>4 0.002
+Olympus_S760.jpg           ok 0.44 dmin -0.24 dmax +0.56 lo 0.000 hi 0.000  floor 0.30 mad 0.08 zmin -3.0 zmax +6.9 lo<-4 0.000 hi>4 0.021
+Olympus_SH-1.jpg           ok 0.71 dmin -0.52 dmax +0.45 lo 0.000 hi 0.000  floor 0.47 mad 0.06 zmin -8.2 zmax +7.1 lo<-4 0.003 hi>4 0.011
+Olympus_SP-100EE.jpg       ok 0.96 dmin -0.64 dmax +0.19 lo 0.000 hi 0.000  floor 0.59 mad 0.04 zmin -15.8 zmax +4.6 lo<-4 0.007 hi>4 0.000
+Olympus_SP-320.jpg         ok 0.73 dmin -0.62 dmax +0.66 lo 0.001 hi 0.007  floor 0.42 mad 0.05 zmin -12.1 zmax +12.9 lo<-4 0.021 hi>4 0.052
+Olympus_TG-850.jpg         ok 0.89 dmin -0.29 dmax +0.40 lo 0.000 hi 0.000  floor 0.37 mad 0.09 zmin -3.4 zmax +4.5 lo<-4 0.000 hi>4 0.000
+Panasonic_DMC-FZ18.jpg     ok 0.58 dmin -0.34 dmax +0.21 lo 0.000 hi 0.000  floor 0.43 mad 0.04 zmin -7.8 zmax +4.9 lo<-4 0.014 hi>4 0.007
+Panasonic_DMC-GF7.jpg      ok 0.60 dmin -0.51 dmax +0.92 lo 0.000 hi 0.033  floor 0.48 mad 0.18 zmin -2.9 zmax +5.2 lo<-4 0.000 hi>4 0.004
+Panasonic_DMC-LC33_(Lumix) ok 0.64 dmin -0.61 dmax +0.27 lo 0.008 hi 0.000  floor 0.34 mad 0.08 zmin -7.3 zmax +3.2 lo<-4 0.019 hi>4 0.000
+Panasonic_DMC-LX3_(Lumix). ok 0.43 dmin -0.18 dmax +0.21 lo 0.000 hi 0.000  floor 0.32 mad 0.05 zmin -4.0 zmax +4.6 lo<-4 0.000 hi>4 0.004
+Panasonic_DMC-TZ10.jpg     ok 0.62 dmin -0.26 dmax +0.40 lo 0.000 hi 0.000  floor 0.34 mad 0.06 zmin -4.5 zmax +7.0 lo<-4 0.000 hi>4 0.006
+Panasonic_DMC-ZS7.jpg      ok 0.59 dmin -0.83 dmax +1.38 lo 0.038 hi 0.060  floor 0.18 mad 0.21 zmin -4.0 zmax +6.6 lo<-4 0.000 hi>4 0.008
+Panasonic_FX7.jpg          ok 0.65 dmin -0.32 dmax +0.84 lo 0.000 hi 0.024  floor 0.38 mad 0.09 zmin -3.6 zmax +9.5 lo<-4 0.000 hi>4 0.067
+Panasonic_FZ20.jpg         ok 0.67 dmin -0.25 dmax +0.71 lo 0.000 hi 0.012  floor 0.42 mad 0.11 zmin -2.3 zmax +6.4 lo<-4 0.000 hi>4 0.022
+Panasonic_FZ5.jpg          ok 0.65 dmin -1.11 dmax +0.85 lo 0.086 hi 0.034  floor 0.39 mad 0.27 zmin -4.1 zmax +3.2 lo<-4 0.002 hi>4 0.000
+Panasonic_LZ2.jpg          ok 0.34 dmin -0.29 dmax +0.22 lo 0.000 hi 0.000  floor 0.50 mad 0.06 zmin -4.7 zmax +3.6 lo<-4 0.001 hi>4 0.000
+Panasonic_Lumix_DMC-GF2.jp ok 0.66 dmin -0.80 dmax +0.33 lo 0.003 hi 0.000  floor 0.18 mad 0.08 zmin -10.0 zmax +4.2 lo<-4 0.017 hi>4 0.000
+Panasonic_Lumix_DMC-LX5.jp ok 0.68 dmin -0.49 dmax +0.66 lo 0.000 hi 0.011  floor 0.36 mad 0.17 zmin -2.9 zmax +4.0 lo<-4 0.000 hi>4 0.000
+Panasonic_Lumix_DMC-LX7.jp ok 0.61 dmin -0.31 dmax +0.56 lo 0.000 hi 0.001  floor 0.54 mad 0.13 zmin -2.3 zmax +4.2 lo<-4 0.000 hi>4 0.001
+Pentax_645D.jpg            ok 0.66 dmin -0.29 dmax +0.17 lo 0.000 hi 0.000  floor 0.34 mad 0.04 zmin -7.0 zmax +4.2 lo<-4 0.010 hi>4 0.000
+Pentax_K-1_Mark_II.jpg     ok 0.54 dmin -0.30 dmax +0.16 lo 0.000 hi 0.000  floor 1.03 mad 0.04 zmin -8.1 zmax +4.2 lo<-4 0.017 hi>4 0.000
+Pentax_Optio_330.jpg       ok 0.53 dmin -0.21 dmax +1.03 lo 0.000 hi 0.018  floor 0.35 mad 0.05 zmin -4.6 zmax +22.2 lo<-4 0.001 hi>4 0.078
+Pentax_Optio_430.jpg       ok 0.52 dmin -0.66 dmax +0.65 lo 0.001 hi 0.003  floor 0.36 mad 0.03 zmin -21.2 zmax +21.0 lo<-4 0.060 hi>4 0.130
+Pentax_QS1.jpg             ok 0.32 dmin -1.90 dmax +1.00 lo 0.029 hi 0.081  floor 0.23 mad 0.14 zmin -13.6 zmax +7.2 lo<-4 0.023 hi>4 0.072
+Samsung_EK-GN120_(Galaxy_N ok 0.81 dmin -0.52 dmax +0.61 lo 0.001 hi 0.010  floor 1.00 mad 0.15 zmin -3.4 zmax +4.0 lo<-4 0.000 hi>4 0.000
+Samsung_GT-I9100_(Galaxy_S ok 0.64 dmin -0.45 dmax +1.05 lo 0.000 hi 0.121  floor 0.33 mad 0.22 zmin -2.0 zmax +4.8 lo<-4 0.000 hi>4 0.010
+Samsung_GT-I9300_(Galaxy_S ok 0.67 dmin -1.83 dmax +1.19 lo 0.186 hi 0.177  floor 0.32 mad 0.54 zmin -3.4 zmax +2.2 lo<-4 0.000 hi>4 0.000
+Samsung_GT-I9505_(Galaxy_S ok 0.76 dmin -0.18 dmax +0.52 lo 0.000 hi 0.000  floor 0.31 mad 0.06 zmin -3.1 zmax +9.1 lo<-4 0.000 hi>4 0.039
+Samsung_MX_mini.jpg        ok 0.84 dmin -0.65 dmax +1.10 lo 0.001 hi 0.012  floor 0.39 mad 0.19 zmin -3.4 zmax +5.8 lo<-4 0.000 hi>4 0.004
+Samsung_NV10.jpg           ok 0.62 dmin -0.37 dmax +0.28 lo 0.000 hi 0.000  floor 0.44 mad 0.05 zmin -8.0 zmax +6.0 lo<-4 0.010 hi>4 0.006
+Samsung_NX1.jpg            ok 0.77 dmin -1.78 dmax +0.55 lo 0.001 hi 0.000  floor 0.25 mad 0.10 zmin -18.0 zmax +5.6 lo<-4 0.003 hi>4 0.003
+Samsung_NX3000.jpg         ok 0.64 dmin -0.72 dmax +1.46 lo 0.021 hi 0.135  floor 0.44 mad 0.30 zmin -2.4 zmax +4.9 lo<-4 0.000 hi>4 0.002
+Samsung_S730.jpg           ok 0.59 dmin -0.30 dmax +0.57 lo 0.000 hi 0.002  floor 0.36 mad 0.06 zmin -4.7 zmax +8.8 lo<-4 0.001 hi>4 0.021
+Samsung_SM-C101_(Galaxy_S4 ok 0.73 dmin -0.38 dmax +0.55 lo 0.000 hi 0.000  floor 0.27 mad 0.09 zmin -4.2 zmax +6.2 lo<-4 0.001 hi>4 0.002
+Samsung_SM-C115_(Galaxy_K_ ok 0.82 dmin -0.60 dmax +0.81 lo 0.002 hi 0.010  floor 0.41 mad 0.19 zmin -3.2 zmax +4.4 lo<-4 0.000 hi>4 0.000
+Samsung_SM-G850F_(Galaxy_S ok 0.68 dmin -0.87 dmax +0.65 lo 0.009 hi 0.002  floor 0.70 mad 0.17 zmin -5.2 zmax +3.9 lo<-4 0.001 hi>4 0.000
+Samsung_SM-G900F_(Galaxy_S ok 0.76 dmin -0.20 dmax +0.44 lo 0.000 hi 0.000  floor 0.51 mad 0.08 zmin -2.4 zmax +5.2 lo<-4 0.000 hi>4 0.002
+Samsung_SM-G935L_(Galaxy_S ok 0.50 dmin -1.76 dmax +0.15 lo 0.000 hi 0.000  floor 1.56 mad 0.05 zmin -36.3 zmax +3.1 lo<-4 0.002 hi>4 0.000
+Invalid SOS parameters for sequential JPEG
+Samsung_SM-G950F_(Galaxy_S ok 0.42 dmin -0.33 dmax +1.98 lo 0.000 hi 0.002  floor 0.19 mad 0.07 zmin -4.6 zmax +27.2 lo<-4 0.003 hi>4 0.011
+Samsung_SM-J327T1.jpg      ok 0.56 dmin -0.82 dmax +0.71 lo 0.013 hi 0.008  floor 0.15 mad 0.20 zmin -4.2 zmax +3.6 lo<-4 0.001 hi>4 0.000
+Samsung_SM-N900A_(Galaxy_N ok 0.66 dmin -0.32 dmax +0.93 lo 0.000 hi 0.031  floor 0.46 mad 0.15 zmin -2.1 zmax +6.1 lo<-4 0.000 hi>4 0.013
+Samsung_SM-N910F_(Galaxy_N ok 0.76 dmin -0.47 dmax +0.78 lo 0.000 hi 0.005  floor 0.47 mad 0.14 zmin -3.4 zmax +5.6 lo<-4 0.000 hi>4 0.003
+Samsung_SM-N950F_(Note_8). ok 0.46 dmin -0.80 dmax +0.57 lo 0.017 hi 0.001  floor 0.43 mad 0.11 zmin -7.1 zmax +5.1 lo<-4 0.024 hi>4 0.005
+Samsung_WB1100F.jpg        ok 0.86 dmin -0.30 dmax +0.98 lo 0.000 hi 0.007  floor 0.47 mad 0.13 zmin -2.3 zmax +7.3 lo<-4 0.000 hi>4 0.006
+Sony_D5403_(Xperia_Z2).jpg ok 0.50 dmin -1.91 dmax +0.67 lo 0.018 hi 0.011  floor 0.30 mad 0.14 zmin -13.4 zmax +4.7 lo<-4 0.017 hi>4 0.005
+Sony_D6603_(Xperia_Z3).jpg ok 0.88 dmin -1.55 dmax +0.74 lo 0.148 hi 0.021  floor 1.58 mad 0.29 zmin -5.4 zmax +2.6 lo<-4 0.004 hi>4 0.000
+Sony_DSC-G1.jpg            ok 0.64 dmin -0.60 dmax +0.57 lo 0.002 hi 0.001  floor 0.41 mad 0.10 zmin -6.1 zmax +5.7 lo<-4 0.008 hi>4 0.004
+Sony_DSC-H9.jpg            ok 0.64 dmin -0.32 dmax +0.50 lo 0.000 hi 0.000  floor 0.27 mad 0.10 zmin -3.4 zmax +5.2 lo<-4 0.000 hi>4 0.001
+Sony_DSC-HX5V.jpg          ok 0.57 dmin -0.84 dmax +0.70 lo 0.011 hi 0.010  floor 0.27 mad 0.08 zmin -9.9 zmax +8.2 lo<-4 0.030 hi>4 0.039
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/nlf_clean.py", line 4, in <module>
+    r = L.analyse(cv.imread(f))
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/nlf_lib.py", line 50, in analyse
+    c, v = curve(m, s, base)
+           ~~~~~^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/nlf_lib.py", line 30, in curve
+    edges = np.quantile(mean[ok], np.linspace(0, 1, bins + 1))
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4509, in quantile
+    return _quantile_unchecked(
+        a, q, axis, out, overwrite_input, method, keepdims, weights, weak_q)
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4523, in _quantile_unchecked
+    return _ureduce(a,
+                    func=_quantile_ureduce_func,
+    ...<6 lines>...
+                    method=method,
+                    weak_q=weak_q)
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 3893, in _ureduce
+    r = func(a, **kwargs)
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4682, in _quantile_ureduce_func
+    result = _quantile(arr,
+                       quantiles=q,
+    ...<3 lines>...
+                       weights=wgt,
+                       weak_q=weak_q)
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 4806, in _quantile
+    slices_having_nans = np.isnan(arr[-1, ...])
+                                  ~~~^^^^^^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0

@@ -1,0 +1,51 @@
+Apple_iPhone_5.jpg       clean  0.00% | s96 a  0 x1.05 q75 hit 0.63 src 0.71 tex 0.96 other 0.00% pairs 2 [0, 0] 11.7s tot 25s
+Apple_iPhone_6_plus.jpg  clean  0.00% | s128 a 60 x1.0 q95 hit 0.77 src 0.68 tex 1.00 other 0.00% pairs 2 [60, 60] 11.5s tot 23s
+Canon_EOS-1D_Mark_III_(v clean  0.00% | s128 a  0 x1.0 q85 hit 0.66 src 0.71 tex 0.90 other 0.00% pairs 2 [0, 0] 10.2s tot 21s
+Canon_EOS_100D.jpg       clean  0.00% | s96 a 10 x1.0 q85 hit 0.81 src 0.75 tex 1.00 other 0.00% pairs 2 [10, 10] 11.8s tot 24s
+Canon_EOS_20D_(2).jpg    clean  0.00% | s64 a  0 x1.0 q95 hit 0.00 src 0.00 tex 0.73 other 0.00% pairs 0 [] 9.0s tot 19s
+Canon_EOS_30D_(4).jpg    clean  0.00% | s96 a180 x1.05 q75 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 10.0s tot 20s
+Canon_EOS_450D.jpg       clean  0.00% | s64 a 60 x1.0 q75 hit 0.00 src 0.00 tex 0.75 other 0.00% pairs 0 [] 8.8s tot 18s
+Canon_EOS_5D_Mark_II.jpg clean  0.00% | s128 a 90 x1.05 q85 hit 0.00 src 0.00 tex 0.26 other 0.00% pairs 0 [] 8.9s tot 18s
+Canon_EOS_600D.jpg       clean  0.00% | s128 a  0 x1.0 q75 hit 0.00 src 0.00 tex 0.28 other 0.00% pairs 0 [] 9.8s tot 20s
+Canon_EOS_70D.jpg        clean  0.00% | s96 a  0 x1.0 q85 hit 0.00 src 0.00 tex 0.39 other 0.00% pairs 0 [] 10.0s tot 21s
+Canon_EOS_REBEL_SL1.jpg  clean  0.00% | s96 a  0 x1.05 q75 hit 0.00 src 0.00 tex 0.41 other 0.00% pairs 0 [] 8.5s tot 18s
+FujiFilm_FinePix4900Zoom clean  0.00% | s128 a 60 x1.0 q75 hit 0.00 src 0.00 tex 0.83 other 0.00% pairs 0 [] 12.3s tot 24s
+FujiFilm_FinePix_F40fd.j clean  0.00% | s128 a  0 x1.0 q75 hit 0.83 src 0.87 tex 1.00 other 0.00% pairs 2 [0, 0] 11.4s tot 22s
+FujiFilm_FinePix_XP60.jp clean  0.00% | s64 a 90 x1.05 q75 hit 0.00 src 0.00 tex 0.52 other 0.00% pairs 0 [] 8.5s tot 17s
+Nikon_D100.jpg           clean  0.00% | s128 a180 x1.05 q85 hit 0.64 src 0.53 tex 0.84 other 0.00% pairs 2 [180, 180] 8.8s tot 18s
+Nikon_D3100.jpg          clean  0.00% | s128 a 60 x1.0 q85 hit 0.00 src 0.00 tex 0.10 other 0.00% pairs 0 [] 7.4s tot 16s
+Nikon_D40.jpg            clean  0.00% | s128 a 90 x1.0 q95 hit 0.77 src 0.77 tex 0.95 other 0.00% pairs 2 [90, 90] 11.0s tot 22s
+Nikon_D610.jpg           clean  0.00% | s96 a180 x1.0 q75 hit 0.00 src 0.00 tex 0.34 other 0.00% pairs 0 [] 10.1s tot 19s
+Nikon_D7000.jpg          clean  0.00% | s128 a 60 x1.05 q95 hit 0.00 src 0.00 tex 0.31 other 0.00% pairs 0 [] 8.6s tot 18s
+Nikon_D810.jpg           clean  0.00% | s64 a  0 x1.0 q75 hit 0.00 src 0.00 tex 0.98 other 0.00% pairs 0 [] 8.3s tot 17s
+Olympus_C40Z.jpg         clean  0.00% | s128 a  0 x1.05 q75 hit 0.83 src 0.73 tex 1.00 other 0.00% pairs 2 [0, 0] 11.1s tot 22s
+Olympus_E-20.jpg         clean  0.00% | s128 a  0 x1.0 q85 hit 0.79 src 0.79 tex 1.00 other 0.00% pairs 2 [0, 0] 9.4s tot 19s
+Olympus_E-M5.jpg         clean  0.00% | s64 a180 x1.0 q85 hit 0.00 src 0.00 tex 0.60 other 0.00% pairs 0 [] 9.3s tot 19s
+Olympus_S760.jpg         clean  0.00% | s96 a  0 x1.0 q95 hit 0.00 src 0.00 tex 0.15 other 0.00% pairs 0 [] 9.7s tot 20s
+Olympus_SP-100EE.jpg     clean  0.00% | s64 a  0 x1.0 q75 hit 0.00 src 0.00 tex 0.25 other 0.00% pairs 0 [] 7.8s tot 16s
+Olympus_TG-850.jpg       clean  0.00% | s128 a 30 x1.0 q85 hit 0.75 src 0.72 tex 1.00 other 0.00% pairs 2 [30, 30] 10.5s tot 21s
+Panasonic_DMC-GF7.jpg    clean  0.00% | s128 a 90 x1.0 q95 hit 0.84 src 0.82 tex 1.00 other 0.00% pairs 2 [90, 90] 10.0s tot 21s
+Panasonic_DMC-LX3_(Lumix clean  0.00% | s96 a  0 x1.05 q95 hit 0.62 src 0.58 tex 0.96 other 0.00% pairs 2 [0, 0] 9.0s tot 19s
+Panasonic_DMC-ZS7.jpg    clean  0.00% | s96 a 60 x1.05 q85 hit 0.00 src 0.00 tex 0.70 other 0.00% pairs 0 [] 10.1s tot 20s
+Panasonic_FZ20.jpg       clean  0.69% | s96 a 30 x1.0 q75 hit 0.70 src 0.39 tex 0.97 other 0.24% pairs 3 [14, 31, 29] 9.7s tot 20s
+Panasonic_LZ2.jpg        clean  0.00% | s128 a  0 x1.0 q75 hit 0.69 src 0.72 tex 0.94 other 0.00% pairs 2 [0, 0] 9.7s tot 20s
+Panasonic_Lumix_DMC-LX5. clean  0.00% | s128 a 10 x1.0 q95 hit 0.80 src 0.75 tex 0.98 other 0.00% pairs 2 [10, 10] 11.6s tot 23s
+Pentax_645D.jpg          clean  0.00% | s64 a 30 x1.0 q75 hit 0.00 src 0.00 tex 0.44 other 0.00% pairs 0 [] 7.9s tot 18s
+Pentax_Optio_330.jpg     clean  0.00% | s64 a180 x1.05 q85 hit 0.00 src 0.00 tex 0.72 other 0.00% pairs 0 [] 9.7s tot 19s
+Pentax_QS1.jpg           clean  0.00% | s128 a 10 x1.0 q75 hit 0.80 src 0.86 tex 1.00 other 0.00% pairs 2 [10, 10] 9.2s tot 20s
+Samsung_GT-I9100_(Galaxy clean  0.00% | s64 a 30 x1.05 q95 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 9.0s tot 19s
+Samsung_GT-I9505_(Galaxy clean  0.00% | s96 a  0 x1.0 q75 hit 0.49 src 0.51 tex 0.84 other 0.00% pairs 2 [0, 0] 9.1s tot 18s
+Samsung_NV10.jpg         clean  0.00% | s64 a 10 x1.05 q95 hit 0.00 src 0.00 tex 0.87 other 0.00% pairs 0 [] 9.6s tot 20s
+Samsung_NX3000.jpg       clean  0.00% | s64 a  0 x1.05 q85 hit 0.00 src 0.00 tex 0.99 other 0.00% pairs 0 [] 10.2s tot 21s
+Samsung_SM-C101_(Galaxy_ clean  0.00% | s64 a 10 x1.0 q95 hit 0.00 src 0.66 tex 1.00 other 0.00% pairs 1 [9] 11.8s tot 23s
+Samsung_SM-G850F_(Galaxy clean  0.00% | s128 a  0 x1.05 q95 hit 0.76 src 0.75 tex 1.00 other 0.01% pairs 2 [0, 1] 12.1s tot 26s
+Samsung_SM-G935L_(Galaxy clean  1.03% | s96 a 60 x1.05 q85 hit 0.00 src 0.00 tex 0.58 other 1.10% pairs 4 [6, 2, 1, 2] 11.1s tot 23s
+Samsung_SM-J327T1.jpg    clean  0.22% | s128 a180 x1.0 q85 hit 0.00 src 0.00 tex 0.23 other 0.00% pairs 0 [] 12.3s tot 24s
+Samsung_SM-N910F_(Galaxy clean  0.00% | s96 a  0 x1.05 q95 hit 0.70 src 0.65 tex 0.95 other 0.00% pairs 2 [0, 0] 12.8s tot 26s
+Samsung_WB1100F.jpg      clean  0.00% | s96 a 90 x1.0 q75 hit 0.72 src 0.73 tex 1.00 other 0.00% pairs 2 [90, 90] 12.8s tot 25s
+Sony_D6603_(Xperia_Z3).j clean  0.00% | s64 a 60 x1.0 q75 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 13.8s tot 27s
+Sony_DSC-H9.jpg          clean  0.00% | s96 a 10 x1.05 q95 hit 0.72 src 0.59 tex 1.00 other 0.00% pairs 2 [10, 10] 11.9s tot 24s
+Sony_DSC-P12.jpg         clean  0.00% | s96 a 30 x1.0 q85 hit 0.00 src 0.00 tex 0.00 other 0.00% pairs 0 [] 6.8s tot 14s
+Sony_Ericsson_C905c.jpg  clean  0.00% | s96 a180 x1.05 q95 hit 0.00 src 0.00 tex 0.33 other 0.00% pairs 0 [] 11.3s tot 22s
+Sony_ILCE-5000_(A5000).j clean  1.06% | s64 a180 x1.0 q75 hit 0.00 src 0.00 tex 0.96 other 0.49% pairs 2 [6, 5] 11.1s tot 23s
+Sony_NEX-5N.jpg          clean  0.00% | s64 a 60 x1.0 q95 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 12.9s tot 27s

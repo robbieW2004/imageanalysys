@@ -1,0 +1,15 @@
+This plugin does not support propagateSizeHints()
+Sandboxing disabled by user.
+QRhiGles2: Failed to create temporary context
+QRhiGles2: Failed to create context
+Failed to create RHI for backend: OpenGL
+This plugin does not support createPlatformVulkanInstance
+QVulkanInstance: Failed to initialize Vulkan
+GBM is not supported with the current configuration and Vulkan is not available. Fallback to software rendering.
+[8532:8565:1208/103058.710075:ERROR:../../../qtwebengine/src/3rdparty/chromium/dbus/bus.cc:408] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+GPUInfo not initialized on GpuInfoUpdate
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/all_tools_deep.py:32: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  win.open_tool(item, None); app.processEvents()
+pressed 9 : Min/Max Deviation:Process, Wavelet Blocking:Process image, JPEG Ghost Maps:Calculate Maps, Contrast Enhancement:Process, Composite Splicing:Noise estimated (1.6 s), Composite Splicing:Heatmap computed (0.9 s), Image Resampling:Calculate probability, Image Resampling:Calculate fourier, Median Filtering:Process
+threads still running: 0
+errors: 0

@@ -1,0 +1,23 @@
+Invalid SOS parameters for sequential JPEG
+('ERR Nikon_D3300.jpg', 'ed531227a839/scratchpad/hj_eval.py", line 10, in detect\n    ex=SJ.file_coefficients(p); r=SJ.analyse(cv.imread(p),file_tables(p)[0],\'\',SJ.file_luma(p),ex[0] if ex else None)\n                                                          ~~~~~~~~~~~~~~^^^\nTypeError: \'NoneType\' object is not subscriptable\n')
+('ERR Panasonic_DMC-TZ10.jpg', 'ed531227a839/scratchpad/hj_eval.py", line 10, in detect\n    ex=SJ.file_coefficients(p); r=SJ.analyse(cv.imread(p),file_tables(p)[0],\'\',SJ.file_luma(p),ex[0] if ex else None)\n                                                          ~~~~~~~~~~~~~~^^^\nTypeError: \'NoneType\' object is not subscriptable\n')
+('ERR Panasonic_Lumix_DMC-LX7.jpg', 'ed531227a839/scratchpad/hj_eval.py", line 10, in detect\n    ex=SJ.file_coefficients(p); r=SJ.analyse(cv.imread(p),file_tables(p)[0],\'\',SJ.file_luma(p),ex[0] if ex else None)\n                                                          ~~~~~~~~~~~~~~^^^\nTypeError: \'NoneType\' object is not subscriptable\n')
+('ERR Samsung_NX1.jpg', 'ed531227a839/scratchpad/hj_eval.py", line 10, in detect\n    ex=SJ.file_coefficients(p); r=SJ.analyse(cv.imread(p),file_tables(p)[0],\'\',SJ.file_luma(p),ex[0] if ex else None)\n                                                          ~~~~~~~~~~~~~~^^^\nTypeError: \'NoneType\' object is not subscriptable\n')
+('ERR Sony_ILCE-7M3_(A7M3).jpg', 'ed531227a839/scratchpad/hj_eval.py", line 10, in detect\n    ex=SJ.file_coefficients(p); r=SJ.analyse(cv.imread(p),file_tables(p)[0],\'\',SJ.file_luma(p),ex[0] if ex else None)\n                                                          ~~~~~~~~~~~~~~^^^\nTypeError: \'NoneType\' object is not subscriptable\n')
+files 21
+clean js 0 f5 1 og 2 (og measurable 17)
+JSteg 0.05 n 21 read 21 flagged 19 measurable 17
+JSteg 0.1 n 21 read 21 flagged 21 measurable 17
+JSteg 0.25 n 21 read 21 flagged 21 measurable 18
+JSteg 0.5 n 21 read 21 flagged 21 measurable 18
+JSteg 1.0 n 21 read 21 flagged 21 measurable 18
+F5 0.05 n 21 read 21 flagged 3 measurable 18
+F5 0.1 n 21 read 21 flagged 4 measurable 16
+F5 0.25 n 21 read 21 flagged 13 measurable 17
+F5 0.5 n 21 read 21 flagged 21 measurable 18
+F5 1.0 n 21 read 21 flagged 21 measurable 18
+OutGuess 0.05 n 21 read 21 flagged 2 measurable 18
+OutGuess 0.1 n 21 read 21 flagged 4 measurable 17
+OutGuess 0.25 n 21 read 21 flagged 6 measurable 17
+OutGuess 0.5 n 21 read 21 flagged 17 measurable 18
+OutGuess 1.0 n 21 read 21 flagged 17 measurable 17

@@ -1,0 +1,22 @@
+normalize1d (10, 1)
+log1d (10, 1)
+sqrt1d (10, 1)
+mean (127.0295, 0.0, 0.0, 0.0)
+pca ((1, 4), (4, 4), (4, 1), (30, 4))
+kmeans ((30, 1), (3, 4))
+findContours (2, (1, 1, 2))
+imencode (2108,)
+split1 1
+minMaxLoc2d (0.0, 254.0, (23, 0), (21, 1))
+getDerivKernels [(3, 1), (3, 1)]
+cartToPolar [(4, 5), (4, 5)]
+compareHist 1.0
+calcHist2 (8, 8)
+dft (40, 50, 2)
+mag (10, 1)
+threshold 100.0
+getOptimalDFTSize 108
+spatialGradient [(40, 50), (40, 50)]
+merge1 (40, 50, 3)
+LUT (40, 50, 3)
+add_scalar (40, 50)

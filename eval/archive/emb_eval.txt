@@ -1,0 +1,11 @@
+Invalid SOS parameters for sequential JPEG
+Invalid SOS parameters for sequential JPEG
+Invalid SOS parameters for sequential JPEG
+files 102 with images 97 none 5 err []
+clean verdicts Counter({'same': 138, 'different': 2, 'same, regions differ': 2, 'crop': 1, 'blank': 1, 'not comparable': 1})
+inpaint_big Counter({'same, regions differ': 84, 'same': 9, 'different': 2, 'crop': 1, 'blank': 1})
+inpaint_small Counter({'same, regions differ': 82, 'same': 11, 'different': 2, 'blank': 1, 'not comparable': 1})
+crop_big Counter({'crop': 93, 'different': 3, 'blank': 1})
+crop_small Counter({'crop': 92, 'different': 2, 'crop, regions differ': 1, 'blank': 1, 'not comparable': 1})
+paste_big Counter({'same, regions differ': 90, 'same': 3, 'different': 2, 'crop, regions differ': 1, 'blank': 1})
+paste_small Counter({'same, regions differ': 90, 'same': 3, 'different': 2, 'blank': 1, 'not comparable': 1})

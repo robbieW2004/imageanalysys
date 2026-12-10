@@ -1,0 +1,1538 @@
+[
+ {
+  "id": "astronaut_png_pristine",
+  "image": "images/astronaut_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "astronaut",
+  "params": {}
+ },
+ {
+  "id": "astronaut_png_splice",
+  "image": "images/astronaut_png_splice.png",
+  "mask": "masks/astronaut_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "donor": "immunohistochemistry"
+  }
+ },
+ {
+  "id": "astronaut_png_copy_move",
+  "image": "images/astronaut_png_copy_move.png",
+  "mask": "masks/astronaut_png_copy_move.png",
+  "type": "copy_move",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "offset": [
+    -39,
+    249
+   ]
+  }
+ },
+ {
+  "id": "astronaut_png_resample",
+  "image": "images/astronaut_png_resample.png",
+  "mask": "masks/astronaut_png_resample.png",
+  "type": "resample",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "factor": 1.202
+  }
+ },
+ {
+  "id": "astronaut_png_median",
+  "image": "images/astronaut_png_median.png",
+  "mask": "masks/astronaut_png_median.png",
+  "type": "median",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "kernel": 5
+  }
+ },
+ {
+  "id": "astronaut_png_contrast",
+  "image": "images/astronaut_png_contrast.png",
+  "mask": "masks/astronaut_png_contrast.png",
+  "type": "contrast",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "gamma": 0.718
+  }
+ },
+ {
+  "id": "astronaut_png_noise",
+  "image": "images/astronaut_png_noise.png",
+  "mask": "masks/astronaut_png_noise.png",
+  "type": "noise",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "sigma": 4.23
+  }
+ },
+ {
+  "id": "astronaut_q95_pristine",
+  "image": "images/astronaut_q95_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 95,
+  "source": "astronaut",
+  "params": {}
+ },
+ {
+  "id": "astronaut_q95_splice",
+  "image": "images/astronaut_q95_splice.jpg",
+  "mask": "masks/astronaut_q95_splice.png",
+  "type": "splice",
+  "quality": 95,
+  "source": "astronaut",
+  "params": {
+   "donor": "retina"
+  }
+ },
+ {
+  "id": "astronaut_q95_copy_move",
+  "image": "images/astronaut_q95_copy_move.jpg",
+  "mask": "masks/astronaut_q95_copy_move.png",
+  "type": "copy_move",
+  "quality": 95,
+  "source": "astronaut",
+  "params": {
+   "offset": [
+    368,
+    -258
+   ]
+  }
+ },
+ {
+  "id": "astronaut_q95_resample",
+  "image": "images/astronaut_q95_resample.jpg",
+  "mask": "masks/astronaut_q95_resample.png",
+  "type": "resample",
+  "quality": 95,
+  "source": "astronaut",
+  "params": {
+   "factor": 1.479
+  }
+ },
+ {
+  "id": "astronaut_q95_median",
+  "image": "images/astronaut_q95_median.jpg",
+  "mask": "masks/astronaut_q95_median.png",
+  "type": "median",
+  "quality": 95,
+  "source": "astronaut",
+  "params": {
+   "kernel": 5
+  }
+ },
+ {
+  "id": "astronaut_q95_contrast",
+  "image": "images/astronaut_q95_contrast.jpg",
+  "mask": "masks/astronaut_q95_contrast.png",
+  "type": "contrast",
+  "quality": 95,
+  "source": "astronaut",
+  "params": {
+   "gamma": 1.339
+  }
+ },
+ {
+  "id": "astronaut_q95_noise",
+  "image": "images/astronaut_q95_noise.jpg",
+  "mask": "masks/astronaut_q95_noise.png",
+  "type": "noise",
+  "quality": 95,
+  "source": "astronaut",
+  "params": {
+   "sigma": 4.01
+  }
+ },
+ {
+  "id": "astronaut_q95_double_jpeg",
+  "image": "images/astronaut_q95_double_jpeg.jpg",
+  "mask": "masks/astronaut_q95_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 95,
+  "source": "astronaut",
+  "params": {
+   "q1": 50
+  }
+ },
+ {
+  "id": "astronaut_q80_pristine",
+  "image": "images/astronaut_q80_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 80,
+  "source": "astronaut",
+  "params": {}
+ },
+ {
+  "id": "astronaut_q80_splice",
+  "image": "images/astronaut_q80_splice.jpg",
+  "mask": "masks/astronaut_q80_splice.png",
+  "type": "splice",
+  "quality": 80,
+  "source": "astronaut",
+  "params": {
+   "donor": "immunohistochemistry"
+  }
+ },
+ {
+  "id": "astronaut_q80_copy_move",
+  "image": "images/astronaut_q80_copy_move.jpg",
+  "mask": "masks/astronaut_q80_copy_move.png",
+  "type": "copy_move",
+  "quality": 80,
+  "source": "astronaut",
+  "params": {
+   "offset": [
+    92,
+    -181
+   ]
+  }
+ },
+ {
+  "id": "astronaut_q80_resample",
+  "image": "images/astronaut_q80_resample.jpg",
+  "mask": "masks/astronaut_q80_resample.png",
+  "type": "resample",
+  "quality": 80,
+  "source": "astronaut",
+  "params": {
+   "factor": 0.796
+  }
+ },
+ {
+  "id": "astronaut_q80_median",
+  "image": "images/astronaut_q80_median.jpg",
+  "mask": "masks/astronaut_q80_median.png",
+  "type": "median",
+  "quality": 80,
+  "source": "astronaut",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "astronaut_q80_contrast",
+  "image": "images/astronaut_q80_contrast.jpg",
+  "mask": "masks/astronaut_q80_contrast.png",
+  "type": "contrast",
+  "quality": 80,
+  "source": "astronaut",
+  "params": {
+   "gamma": 0.666
+  }
+ },
+ {
+  "id": "astronaut_q80_noise",
+  "image": "images/astronaut_q80_noise.jpg",
+  "mask": "masks/astronaut_q80_noise.png",
+  "type": "noise",
+  "quality": 80,
+  "source": "astronaut",
+  "params": {
+   "sigma": 3.17
+  }
+ },
+ {
+  "id": "astronaut_q80_double_jpeg",
+  "image": "images/astronaut_q80_double_jpeg.jpg",
+  "mask": "masks/astronaut_q80_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 80,
+  "source": "astronaut",
+  "params": {
+   "q1": 50
+  }
+ },
+ {
+  "id": "chelsea_png_pristine",
+  "image": "images/chelsea_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "chelsea",
+  "params": {}
+ },
+ {
+  "id": "chelsea_png_splice",
+  "image": "images/chelsea_png_splice.png",
+  "mask": "masks/chelsea_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "donor": "rocket"
+  }
+ },
+ {
+  "id": "chelsea_png_copy_move",
+  "image": "images/chelsea_png_copy_move.png",
+  "mask": "masks/chelsea_png_copy_move.png",
+  "type": "copy_move",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "offset": [
+    -64,
+    281
+   ]
+  }
+ },
+ {
+  "id": "chelsea_png_resample",
+  "image": "images/chelsea_png_resample.png",
+  "mask": "masks/chelsea_png_resample.png",
+  "type": "resample",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "factor": 0.756
+  }
+ },
+ {
+  "id": "chelsea_png_median",
+  "image": "images/chelsea_png_median.png",
+  "mask": "masks/chelsea_png_median.png",
+  "type": "median",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "chelsea_png_contrast",
+  "image": "images/chelsea_png_contrast.png",
+  "mask": "masks/chelsea_png_contrast.png",
+  "type": "contrast",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "gamma": 1.549
+  }
+ },
+ {
+  "id": "chelsea_png_noise",
+  "image": "images/chelsea_png_noise.png",
+  "mask": "masks/chelsea_png_noise.png",
+  "type": "noise",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "sigma": 4.01
+  }
+ },
+ {
+  "id": "chelsea_q95_pristine",
+  "image": "images/chelsea_q95_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 95,
+  "source": "chelsea",
+  "params": {}
+ },
+ {
+  "id": "chelsea_q95_splice",
+  "image": "images/chelsea_q95_splice.jpg",
+  "mask": "masks/chelsea_q95_splice.png",
+  "type": "splice",
+  "quality": 95,
+  "source": "chelsea",
+  "params": {
+   "donor": "immunohistochemistry"
+  }
+ },
+ {
+  "id": "chelsea_q95_copy_move",
+  "image": "images/chelsea_q95_copy_move.jpg",
+  "mask": "masks/chelsea_q95_copy_move.png",
+  "type": "copy_move",
+  "quality": 95,
+  "source": "chelsea",
+  "params": {
+   "offset": [
+    220,
+    204
+   ]
+  }
+ },
+ {
+  "id": "chelsea_q95_resample",
+  "image": "images/chelsea_q95_resample.jpg",
+  "mask": "masks/chelsea_q95_resample.png",
+  "type": "resample",
+  "quality": 95,
+  "source": "chelsea",
+  "params": {
+   "factor": 1.182
+  }
+ },
+ {
+  "id": "chelsea_q95_median",
+  "image": "images/chelsea_q95_median.jpg",
+  "mask": "masks/chelsea_q95_median.png",
+  "type": "median",
+  "quality": 95,
+  "source": "chelsea",
+  "params": {
+   "kernel": 5
+  }
+ },
+ {
+  "id": "chelsea_q95_contrast",
+  "image": "images/chelsea_q95_contrast.jpg",
+  "mask": "masks/chelsea_q95_contrast.png",
+  "type": "contrast",
+  "quality": 95,
+  "source": "chelsea",
+  "params": {
+   "gamma": 0.64
+  }
+ },
+ {
+  "id": "chelsea_q95_noise",
+  "image": "images/chelsea_q95_noise.jpg",
+  "mask": "masks/chelsea_q95_noise.png",
+  "type": "noise",
+  "quality": 95,
+  "source": "chelsea",
+  "params": {
+   "sigma": 4.87
+  }
+ },
+ {
+  "id": "chelsea_q95_double_jpeg",
+  "image": "images/chelsea_q95_double_jpeg.jpg",
+  "mask": "masks/chelsea_q95_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 95,
+  "source": "chelsea",
+  "params": {
+   "q1": 80
+  }
+ },
+ {
+  "id": "chelsea_q80_pristine",
+  "image": "images/chelsea_q80_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 80,
+  "source": "chelsea",
+  "params": {}
+ },
+ {
+  "id": "chelsea_q80_splice",
+  "image": "images/chelsea_q80_splice.jpg",
+  "mask": "masks/chelsea_q80_splice.png",
+  "type": "splice",
+  "quality": 80,
+  "source": "chelsea",
+  "params": {
+   "donor": "immunohistochemistry"
+  }
+ },
+ {
+  "id": "chelsea_q80_copy_move",
+  "image": "images/chelsea_q80_copy_move.jpg",
+  "mask": "masks/chelsea_q80_copy_move.png",
+  "type": "copy_move",
+  "quality": 80,
+  "source": "chelsea",
+  "params": {
+   "offset": [
+    -29,
+    226
+   ]
+  }
+ },
+ {
+  "id": "chelsea_q80_resample",
+  "image": "images/chelsea_q80_resample.jpg",
+  "mask": "masks/chelsea_q80_resample.png",
+  "type": "resample",
+  "quality": 80,
+  "source": "chelsea",
+  "params": {
+   "factor": 0.8
+  }
+ },
+ {
+  "id": "chelsea_q80_median",
+  "image": "images/chelsea_q80_median.jpg",
+  "mask": "masks/chelsea_q80_median.png",
+  "type": "median",
+  "quality": 80,
+  "source": "chelsea",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "chelsea_q80_contrast",
+  "image": "images/chelsea_q80_contrast.jpg",
+  "mask": "masks/chelsea_q80_contrast.png",
+  "type": "contrast",
+  "quality": 80,
+  "source": "chelsea",
+  "params": {
+   "gamma": 0.612
+  }
+ },
+ {
+  "id": "chelsea_q80_noise",
+  "image": "images/chelsea_q80_noise.jpg",
+  "mask": "masks/chelsea_q80_noise.png",
+  "type": "noise",
+  "quality": 80,
+  "source": "chelsea",
+  "params": {
+   "sigma": 5.09
+  }
+ },
+ {
+  "id": "chelsea_q80_double_jpeg",
+  "image": "images/chelsea_q80_double_jpeg.jpg",
+  "mask": "masks/chelsea_q80_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 80,
+  "source": "chelsea",
+  "params": {
+   "q1": 70
+  }
+ },
+ {
+  "id": "coffee_png_pristine",
+  "image": "images/coffee_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "coffee",
+  "params": {}
+ },
+ {
+  "id": "coffee_png_splice",
+  "image": "images/coffee_png_splice.png",
+  "mask": "masks/coffee_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "donor": "immunohistochemistry"
+  }
+ },
+ {
+  "id": "coffee_png_copy_move",
+  "image": "images/coffee_png_copy_move.png",
+  "mask": "masks/coffee_png_copy_move.png",
+  "type": "copy_move",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "offset": [
+    150,
+    4
+   ]
+  }
+ },
+ {
+  "id": "coffee_png_resample",
+  "image": "images/coffee_png_resample.png",
+  "mask": "masks/coffee_png_resample.png",
+  "type": "resample",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "factor": 1.188
+  }
+ },
+ {
+  "id": "coffee_png_median",
+  "image": "images/coffee_png_median.png",
+  "mask": "masks/coffee_png_median.png",
+  "type": "median",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "coffee_png_contrast",
+  "image": "images/coffee_png_contrast.png",
+  "mask": "masks/coffee_png_contrast.png",
+  "type": "contrast",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "gamma": 0.706
+  }
+ },
+ {
+  "id": "coffee_png_noise",
+  "image": "images/coffee_png_noise.png",
+  "mask": "masks/coffee_png_noise.png",
+  "type": "noise",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "sigma": 3.04
+  }
+ },
+ {
+  "id": "coffee_q95_pristine",
+  "image": "images/coffee_q95_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 95,
+  "source": "coffee",
+  "params": {}
+ },
+ {
+  "id": "coffee_q95_splice",
+  "image": "images/coffee_q95_splice.jpg",
+  "mask": "masks/coffee_q95_splice.png",
+  "type": "splice",
+  "quality": 95,
+  "source": "coffee",
+  "params": {
+   "donor": "astronaut"
+  }
+ },
+ {
+  "id": "coffee_q95_copy_move",
+  "image": "images/coffee_q95_copy_move.jpg",
+  "mask": "masks/coffee_q95_copy_move.png",
+  "type": "copy_move",
+  "quality": 95,
+  "source": "coffee",
+  "params": {
+   "offset": [
+    100,
+    139
+   ]
+  }
+ },
+ {
+  "id": "coffee_q95_resample",
+  "image": "images/coffee_q95_resample.jpg",
+  "mask": "masks/coffee_q95_resample.png",
+  "type": "resample",
+  "quality": 95,
+  "source": "coffee",
+  "params": {
+   "factor": 1.495
+  }
+ },
+ {
+  "id": "coffee_q95_median",
+  "image": "images/coffee_q95_median.jpg",
+  "mask": "masks/coffee_q95_median.png",
+  "type": "median",
+  "quality": 95,
+  "source": "coffee",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "coffee_q95_contrast",
+  "image": "images/coffee_q95_contrast.jpg",
+  "mask": "masks/coffee_q95_contrast.png",
+  "type": "contrast",
+  "quality": 95,
+  "source": "coffee",
+  "params": {
+   "gamma": 0.629
+  }
+ },
+ {
+  "id": "coffee_q95_noise",
+  "image": "images/coffee_q95_noise.jpg",
+  "mask": "masks/coffee_q95_noise.png",
+  "type": "noise",
+  "quality": 95,
+  "source": "coffee",
+  "params": {
+   "sigma": 6.89
+  }
+ },
+ {
+  "id": "coffee_q95_double_jpeg",
+  "image": "images/coffee_q95_double_jpeg.jpg",
+  "mask": "masks/coffee_q95_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 95,
+  "source": "coffee",
+  "params": {
+   "q1": 70
+  }
+ },
+ {
+  "id": "coffee_q80_pristine",
+  "image": "images/coffee_q80_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 80,
+  "source": "coffee",
+  "params": {}
+ },
+ {
+  "id": "coffee_q80_splice",
+  "image": "images/coffee_q80_splice.jpg",
+  "mask": "masks/coffee_q80_splice.png",
+  "type": "splice",
+  "quality": 80,
+  "source": "coffee",
+  "params": {
+   "donor": "rocket"
+  }
+ },
+ {
+  "id": "coffee_q80_copy_move",
+  "image": "images/coffee_q80_copy_move.jpg",
+  "mask": "masks/coffee_q80_copy_move.png",
+  "type": "copy_move",
+  "quality": 80,
+  "source": "coffee",
+  "params": {
+   "offset": [
+    -88,
+    -366
+   ]
+  }
+ },
+ {
+  "id": "coffee_q80_resample",
+  "image": "images/coffee_q80_resample.jpg",
+  "mask": "masks/coffee_q80_resample.png",
+  "type": "resample",
+  "quality": 80,
+  "source": "coffee",
+  "params": {
+   "factor": 0.748
+  }
+ },
+ {
+  "id": "coffee_q80_median",
+  "image": "images/coffee_q80_median.jpg",
+  "mask": "masks/coffee_q80_median.png",
+  "type": "median",
+  "quality": 80,
+  "source": "coffee",
+  "params": {
+   "kernel": 5
+  }
+ },
+ {
+  "id": "coffee_q80_contrast",
+  "image": "images/coffee_q80_contrast.jpg",
+  "mask": "masks/coffee_q80_contrast.png",
+  "type": "contrast",
+  "quality": 80,
+  "source": "coffee",
+  "params": {
+   "gamma": 0.665
+  }
+ },
+ {
+  "id": "coffee_q80_noise",
+  "image": "images/coffee_q80_noise.jpg",
+  "mask": "masks/coffee_q80_noise.png",
+  "type": "noise",
+  "quality": 80,
+  "source": "coffee",
+  "params": {
+   "sigma": 5.71
+  }
+ },
+ {
+  "id": "coffee_q80_double_jpeg",
+  "image": "images/coffee_q80_double_jpeg.jpg",
+  "mask": "masks/coffee_q80_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 80,
+  "source": "coffee",
+  "params": {
+   "q1": 60
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_pristine",
+  "image": "images/immunohistochemistry_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {}
+ },
+ {
+  "id": "immunohistochemistry_png_splice",
+  "image": "images/immunohistochemistry_png_splice.png",
+  "mask": "masks/immunohistochemistry_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "donor": "astronaut"
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_copy_move",
+  "image": "images/immunohistochemistry_png_copy_move.png",
+  "mask": "masks/immunohistochemistry_png_copy_move.png",
+  "type": "copy_move",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "offset": [
+    124,
+    -211
+   ]
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_resample",
+  "image": "images/immunohistochemistry_png_resample.png",
+  "mask": "masks/immunohistochemistry_png_resample.png",
+  "type": "resample",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "factor": 1.251
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_median",
+  "image": "images/immunohistochemistry_png_median.png",
+  "mask": "masks/immunohistochemistry_png_median.png",
+  "type": "median",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "kernel": 5
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_contrast",
+  "image": "images/immunohistochemistry_png_contrast.png",
+  "mask": "masks/immunohistochemistry_png_contrast.png",
+  "type": "contrast",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "gamma": 1.353
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_noise",
+  "image": "images/immunohistochemistry_png_noise.png",
+  "mask": "masks/immunohistochemistry_png_noise.png",
+  "type": "noise",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "sigma": 5.63
+  }
+ },
+ {
+  "id": "immunohistochemistry_q95_pristine",
+  "image": "images/immunohistochemistry_q95_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 95,
+  "source": "immunohistochemistry",
+  "params": {}
+ },
+ {
+  "id": "immunohistochemistry_q95_splice",
+  "image": "images/immunohistochemistry_q95_splice.jpg",
+  "mask": "masks/immunohistochemistry_q95_splice.png",
+  "type": "splice",
+  "quality": 95,
+  "source": "immunohistochemistry",
+  "params": {
+   "donor": "astronaut"
+  }
+ },
+ {
+  "id": "immunohistochemistry_q95_copy_move",
+  "image": "images/immunohistochemistry_q95_copy_move.jpg",
+  "mask": "masks/immunohistochemistry_q95_copy_move.png",
+  "type": "copy_move",
+  "quality": 95,
+  "source": "immunohistochemistry",
+  "params": {
+   "offset": [
+    20,
+    236
+   ]
+  }
+ },
+ {
+  "id": "immunohistochemistry_q95_resample",
+  "image": "images/immunohistochemistry_q95_resample.jpg",
+  "mask": "masks/immunohistochemistry_q95_resample.png",
+  "type": "resample",
+  "quality": 95,
+  "source": "immunohistochemistry",
+  "params": {
+   "factor": 1.164
+  }
+ },
+ {
+  "id": "immunohistochemistry_q95_median",
+  "image": "images/immunohistochemistry_q95_median.jpg",
+  "mask": "masks/immunohistochemistry_q95_median.png",
+  "type": "median",
+  "quality": 95,
+  "source": "immunohistochemistry",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "immunohistochemistry_q95_contrast",
+  "image": "images/immunohistochemistry_q95_contrast.jpg",
+  "mask": "masks/immunohistochemistry_q95_contrast.png",
+  "type": "contrast",
+  "quality": 95,
+  "source": "immunohistochemistry",
+  "params": {
+   "gamma": 1.527
+  }
+ },
+ {
+  "id": "immunohistochemistry_q95_noise",
+  "image": "images/immunohistochemistry_q95_noise.jpg",
+  "mask": "masks/immunohistochemistry_q95_noise.png",
+  "type": "noise",
+  "quality": 95,
+  "source": "immunohistochemistry",
+  "params": {
+   "sigma": 3.16
+  }
+ },
+ {
+  "id": "immunohistochemistry_q95_double_jpeg",
+  "image": "images/immunohistochemistry_q95_double_jpeg.jpg",
+  "mask": "masks/immunohistochemistry_q95_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 95,
+  "source": "immunohistochemistry",
+  "params": {
+   "q1": 50
+  }
+ },
+ {
+  "id": "immunohistochemistry_q80_pristine",
+  "image": "images/immunohistochemistry_q80_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 80,
+  "source": "immunohistochemistry",
+  "params": {}
+ },
+ {
+  "id": "immunohistochemistry_q80_splice",
+  "image": "images/immunohistochemistry_q80_splice.jpg",
+  "mask": "masks/immunohistochemistry_q80_splice.png",
+  "type": "splice",
+  "quality": 80,
+  "source": "immunohistochemistry",
+  "params": {
+   "donor": "retina"
+  }
+ },
+ {
+  "id": "immunohistochemistry_q80_copy_move",
+  "image": "images/immunohistochemistry_q80_copy_move.jpg",
+  "mask": "masks/immunohistochemistry_q80_copy_move.png",
+  "type": "copy_move",
+  "quality": 80,
+  "source": "immunohistochemistry",
+  "params": {
+   "offset": [
+    59,
+    224
+   ]
+  }
+ },
+ {
+  "id": "immunohistochemistry_q80_resample",
+  "image": "images/immunohistochemistry_q80_resample.jpg",
+  "mask": "masks/immunohistochemistry_q80_resample.png",
+  "type": "resample",
+  "quality": 80,
+  "source": "immunohistochemistry",
+  "params": {
+   "factor": 0.759
+  }
+ },
+ {
+  "id": "immunohistochemistry_q80_median",
+  "image": "images/immunohistochemistry_q80_median.jpg",
+  "mask": "masks/immunohistochemistry_q80_median.png",
+  "type": "median",
+  "quality": 80,
+  "source": "immunohistochemistry",
+  "params": {
+   "kernel": 5
+  }
+ },
+ {
+  "id": "immunohistochemistry_q80_contrast",
+  "image": "images/immunohistochemistry_q80_contrast.jpg",
+  "mask": "masks/immunohistochemistry_q80_contrast.png",
+  "type": "contrast",
+  "quality": 80,
+  "source": "immunohistochemistry",
+  "params": {
+   "gamma": 1.577
+  }
+ },
+ {
+  "id": "immunohistochemistry_q80_noise",
+  "image": "images/immunohistochemistry_q80_noise.jpg",
+  "mask": "masks/immunohistochemistry_q80_noise.png",
+  "type": "noise",
+  "quality": 80,
+  "source": "immunohistochemistry",
+  "params": {
+   "sigma": 5.25
+  }
+ },
+ {
+  "id": "immunohistochemistry_q80_double_jpeg",
+  "image": "images/immunohistochemistry_q80_double_jpeg.jpg",
+  "mask": "masks/immunohistochemistry_q80_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 80,
+  "source": "immunohistochemistry",
+  "params": {
+   "q1": 60
+  }
+ },
+ {
+  "id": "retina_png_pristine",
+  "image": "images/retina_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "retina",
+  "params": {}
+ },
+ {
+  "id": "retina_png_splice",
+  "image": "images/retina_png_splice.png",
+  "mask": "masks/retina_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "donor": "chelsea"
+  }
+ },
+ {
+  "id": "retina_png_copy_move",
+  "image": "images/retina_png_copy_move.png",
+  "mask": "masks/retina_png_copy_move.png",
+  "type": "copy_move",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "offset": [
+    -360,
+    404
+   ]
+  }
+ },
+ {
+  "id": "retina_png_resample",
+  "image": "images/retina_png_resample.png",
+  "mask": "masks/retina_png_resample.png",
+  "type": "resample",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "factor": 1.213
+  }
+ },
+ {
+  "id": "retina_png_median",
+  "image": "images/retina_png_median.png",
+  "mask": "masks/retina_png_median.png",
+  "type": "median",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "retina_png_contrast",
+  "image": "images/retina_png_contrast.png",
+  "mask": "masks/retina_png_contrast.png",
+  "type": "contrast",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "gamma": 1.327
+  }
+ },
+ {
+  "id": "retina_png_noise",
+  "image": "images/retina_png_noise.png",
+  "mask": "masks/retina_png_noise.png",
+  "type": "noise",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "sigma": 5.46
+  }
+ },
+ {
+  "id": "retina_q95_pristine",
+  "image": "images/retina_q95_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 95,
+  "source": "retina",
+  "params": {}
+ },
+ {
+  "id": "retina_q95_splice",
+  "image": "images/retina_q95_splice.jpg",
+  "mask": "masks/retina_q95_splice.png",
+  "type": "splice",
+  "quality": 95,
+  "source": "retina",
+  "params": {
+   "donor": "coffee"
+  }
+ },
+ {
+  "id": "retina_q95_copy_move",
+  "image": "images/retina_q95_copy_move.jpg",
+  "mask": "masks/retina_q95_copy_move.png",
+  "type": "copy_move",
+  "quality": 95,
+  "source": "retina",
+  "params": {
+   "offset": [
+    259,
+    -152
+   ]
+  }
+ },
+ {
+  "id": "retina_q95_resample",
+  "image": "images/retina_q95_resample.jpg",
+  "mask": "masks/retina_q95_resample.png",
+  "type": "resample",
+  "quality": 95,
+  "source": "retina",
+  "params": {
+   "factor": 0.747
+  }
+ },
+ {
+  "id": "retina_q95_median",
+  "image": "images/retina_q95_median.jpg",
+  "mask": "masks/retina_q95_median.png",
+  "type": "median",
+  "quality": 95,
+  "source": "retina",
+  "params": {
+   "kernel": 5
+  }
+ },
+ {
+  "id": "retina_q95_contrast",
+  "image": "images/retina_q95_contrast.jpg",
+  "mask": "masks/retina_q95_contrast.png",
+  "type": "contrast",
+  "quality": 95,
+  "source": "retina",
+  "params": {
+   "gamma": 0.701
+  }
+ },
+ {
+  "id": "retina_q95_noise",
+  "image": "images/retina_q95_noise.jpg",
+  "mask": "masks/retina_q95_noise.png",
+  "type": "noise",
+  "quality": 95,
+  "source": "retina",
+  "params": {
+   "sigma": 4.18
+  }
+ },
+ {
+  "id": "retina_q95_double_jpeg",
+  "image": "images/retina_q95_double_jpeg.jpg",
+  "mask": "masks/retina_q95_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 95,
+  "source": "retina",
+  "params": {
+   "q1": 80
+  }
+ },
+ {
+  "id": "retina_q80_pristine",
+  "image": "images/retina_q80_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 80,
+  "source": "retina",
+  "params": {}
+ },
+ {
+  "id": "retina_q80_splice",
+  "image": "images/retina_q80_splice.jpg",
+  "mask": "masks/retina_q80_splice.png",
+  "type": "splice",
+  "quality": 80,
+  "source": "retina",
+  "params": {
+   "donor": "chelsea"
+  }
+ },
+ {
+  "id": "retina_q80_copy_move",
+  "image": "images/retina_q80_copy_move.jpg",
+  "mask": "masks/retina_q80_copy_move.png",
+  "type": "copy_move",
+  "quality": 80,
+  "source": "retina",
+  "params": {
+   "offset": [
+    -15,
+    -314
+   ]
+  }
+ },
+ {
+  "id": "retina_q80_resample",
+  "image": "images/retina_q80_resample.jpg",
+  "mask": "masks/retina_q80_resample.png",
+  "type": "resample",
+  "quality": 80,
+  "source": "retina",
+  "params": {
+   "factor": 1.301
+  }
+ },
+ {
+  "id": "retina_q80_median",
+  "image": "images/retina_q80_median.jpg",
+  "mask": "masks/retina_q80_median.png",
+  "type": "median",
+  "quality": 80,
+  "source": "retina",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "retina_q80_contrast",
+  "image": "images/retina_q80_contrast.jpg",
+  "mask": "masks/retina_q80_contrast.png",
+  "type": "contrast",
+  "quality": 80,
+  "source": "retina",
+  "params": {
+   "gamma": 0.706
+  }
+ },
+ {
+  "id": "retina_q80_noise",
+  "image": "images/retina_q80_noise.jpg",
+  "mask": "masks/retina_q80_noise.png",
+  "type": "noise",
+  "quality": 80,
+  "source": "retina",
+  "params": {
+   "sigma": 6.99
+  }
+ },
+ {
+  "id": "retina_q80_double_jpeg",
+  "image": "images/retina_q80_double_jpeg.jpg",
+  "mask": "masks/retina_q80_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 80,
+  "source": "retina",
+  "params": {
+   "q1": 60
+  }
+ },
+ {
+  "id": "rocket_png_pristine",
+  "image": "images/rocket_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "rocket",
+  "params": {}
+ },
+ {
+  "id": "rocket_png_splice",
+  "image": "images/rocket_png_splice.png",
+  "mask": "masks/rocket_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "donor": "retina"
+  }
+ },
+ {
+  "id": "rocket_png_copy_move",
+  "image": "images/rocket_png_copy_move.png",
+  "mask": "masks/rocket_png_copy_move.png",
+  "type": "copy_move",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "offset": [
+    -148,
+    94
+   ]
+  }
+ },
+ {
+  "id": "rocket_png_resample",
+  "image": "images/rocket_png_resample.png",
+  "mask": "masks/rocket_png_resample.png",
+  "type": "resample",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "factor": 1.177
+  }
+ },
+ {
+  "id": "rocket_png_median",
+  "image": "images/rocket_png_median.png",
+  "mask": "masks/rocket_png_median.png",
+  "type": "median",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "rocket_png_contrast",
+  "image": "images/rocket_png_contrast.png",
+  "mask": "masks/rocket_png_contrast.png",
+  "type": "contrast",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "gamma": 0.641
+  }
+ },
+ {
+  "id": "rocket_png_noise",
+  "image": "images/rocket_png_noise.png",
+  "mask": "masks/rocket_png_noise.png",
+  "type": "noise",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "sigma": 7.44
+  }
+ },
+ {
+  "id": "rocket_q95_pristine",
+  "image": "images/rocket_q95_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 95,
+  "source": "rocket",
+  "params": {}
+ },
+ {
+  "id": "rocket_q95_splice",
+  "image": "images/rocket_q95_splice.jpg",
+  "mask": "masks/rocket_q95_splice.png",
+  "type": "splice",
+  "quality": 95,
+  "source": "rocket",
+  "params": {
+   "donor": "coffee"
+  }
+ },
+ {
+  "id": "rocket_q95_copy_move",
+  "image": "images/rocket_q95_copy_move.jpg",
+  "mask": "masks/rocket_q95_copy_move.png",
+  "type": "copy_move",
+  "quality": 95,
+  "source": "rocket",
+  "params": {
+   "offset": [
+    27,
+    271
+   ]
+  }
+ },
+ {
+  "id": "rocket_q95_resample",
+  "image": "images/rocket_q95_resample.jpg",
+  "mask": "masks/rocket_q95_resample.png",
+  "type": "resample",
+  "quality": 95,
+  "source": "rocket",
+  "params": {
+   "factor": 1.47
+  }
+ },
+ {
+  "id": "rocket_q95_median",
+  "image": "images/rocket_q95_median.jpg",
+  "mask": "masks/rocket_q95_median.png",
+  "type": "median",
+  "quality": 95,
+  "source": "rocket",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "rocket_q95_contrast",
+  "image": "images/rocket_q95_contrast.jpg",
+  "mask": "masks/rocket_q95_contrast.png",
+  "type": "contrast",
+  "quality": 95,
+  "source": "rocket",
+  "params": {
+   "gamma": 1.511
+  }
+ },
+ {
+  "id": "rocket_q95_noise",
+  "image": "images/rocket_q95_noise.jpg",
+  "mask": "masks/rocket_q95_noise.png",
+  "type": "noise",
+  "quality": 95,
+  "source": "rocket",
+  "params": {
+   "sigma": 6.5
+  }
+ },
+ {
+  "id": "rocket_q95_double_jpeg",
+  "image": "images/rocket_q95_double_jpeg.jpg",
+  "mask": "masks/rocket_q95_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 95,
+  "source": "rocket",
+  "params": {
+   "q1": 80
+  }
+ },
+ {
+  "id": "rocket_q80_pristine",
+  "image": "images/rocket_q80_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 80,
+  "source": "rocket",
+  "params": {}
+ },
+ {
+  "id": "rocket_q80_splice",
+  "image": "images/rocket_q80_splice.jpg",
+  "mask": "masks/rocket_q80_splice.png",
+  "type": "splice",
+  "quality": 80,
+  "source": "rocket",
+  "params": {
+   "donor": "retina"
+  }
+ },
+ {
+  "id": "rocket_q80_copy_move",
+  "image": "images/rocket_q80_copy_move.jpg",
+  "mask": "masks/rocket_q80_copy_move.png",
+  "type": "copy_move",
+  "quality": 80,
+  "source": "rocket",
+  "params": {
+   "offset": [
+    124,
+    9
+   ]
+  }
+ },
+ {
+  "id": "rocket_q80_resample",
+  "image": "images/rocket_q80_resample.jpg",
+  "mask": "masks/rocket_q80_resample.png",
+  "type": "resample",
+  "quality": 80,
+  "source": "rocket",
+  "params": {
+   "factor": 0.814
+  }
+ },
+ {
+  "id": "rocket_q80_median",
+  "image": "images/rocket_q80_median.jpg",
+  "mask": "masks/rocket_q80_median.png",
+  "type": "median",
+  "quality": 80,
+  "source": "rocket",
+  "params": {
+   "kernel": 3
+  }
+ },
+ {
+  "id": "rocket_q80_contrast",
+  "image": "images/rocket_q80_contrast.jpg",
+  "mask": "masks/rocket_q80_contrast.png",
+  "type": "contrast",
+  "quality": 80,
+  "source": "rocket",
+  "params": {
+   "gamma": 0.741
+  }
+ },
+ {
+  "id": "rocket_q80_noise",
+  "image": "images/rocket_q80_noise.jpg",
+  "mask": "masks/rocket_q80_noise.png",
+  "type": "noise",
+  "quality": 80,
+  "source": "rocket",
+  "params": {
+   "sigma": 6.33
+  }
+ },
+ {
+  "id": "rocket_q80_double_jpeg",
+  "image": "images/rocket_q80_double_jpeg.jpg",
+  "mask": "masks/rocket_q80_double_jpeg.png",
+  "type": "double_jpeg",
+  "quality": 80,
+  "source": "rocket",
+  "params": {
+   "q1": 60
+  }
+ }
+]

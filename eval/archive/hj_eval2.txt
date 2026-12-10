@@ -1,0 +1,13 @@
+Invalid SOS parameters for sequential JPEG
+files 26
+clean js 0 f5 0 og 0 (og measurable 22)
+F5 0.05 n 26 read 26 flagged 0 measurable 22
+F5 0.1 n 26 read 26 flagged 1 measurable 23
+F5 0.25 n 26 read 26 flagged 9 measurable 23
+F5 0.5 n 26 read 26 flagged 26 measurable 23
+F5 1.0 n 26 read 26 flagged 26 measurable 23
+OutGuess 0.05 n 26 read 26 flagged 2 measurable 23
+OutGuess 0.1 n 26 read 26 flagged 0 measurable 22
+OutGuess 0.25 n 26 read 26 flagged 4 measurable 21
+OutGuess 0.5 n 26 read 26 flagged 23 measurable 23
+OutGuess 1.0 n 26 read 26 flagged 22 measurable 22

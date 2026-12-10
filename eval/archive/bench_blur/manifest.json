@@ -1,0 +1,1722 @@
+[
+ {
+  "id": "Canon_EOS_1000D_png_pristine",
+  "image": "images/Canon_EOS_1000D_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Canon_EOS_1000D",
+  "params": {}
+ },
+ {
+  "id": "Canon_EOS_1000D_png_blur",
+  "image": "images/Canon_EOS_1000D_png_blur.png",
+  "mask": "masks/Canon_EOS_1000D_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Canon_EOS_1000D",
+  "params": {
+   "sigma": 2.22
+  }
+ },
+ {
+  "id": "Canon_EOS_1000D_png_sharpen",
+  "image": "images/Canon_EOS_1000D_png_sharpen.png",
+  "mask": "masks/Canon_EOS_1000D_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Canon_EOS_1000D",
+  "params": {
+   "sigma": 1.94,
+   "amount": 1.78
+  }
+ },
+ {
+  "id": "Canon_EOS_1000D_png_splice",
+  "image": "images/Canon_EOS_1000D_png_splice.png",
+  "mask": "masks/Canon_EOS_1000D_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Canon_EOS_1000D",
+  "params": {
+   "donor": "Sony_Ericsson_C905c"
+  }
+ },
+ {
+  "id": "Canon_EOS_1000D_q90_pristine",
+  "image": "images/Canon_EOS_1000D_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Canon_EOS_1000D",
+  "params": {}
+ },
+ {
+  "id": "Canon_EOS_1000D_q90_blur",
+  "image": "images/Canon_EOS_1000D_q90_blur.jpg",
+  "mask": "masks/Canon_EOS_1000D_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Canon_EOS_1000D",
+  "params": {
+   "sigma": 1.73
+  }
+ },
+ {
+  "id": "Canon_EOS_1000D_q90_sharpen",
+  "image": "images/Canon_EOS_1000D_q90_sharpen.jpg",
+  "mask": "masks/Canon_EOS_1000D_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Canon_EOS_1000D",
+  "params": {
+   "sigma": 1.15,
+   "amount": 1.34
+  }
+ },
+ {
+  "id": "Canon_EOS_1000D_q90_splice",
+  "image": "images/Canon_EOS_1000D_q90_splice.jpg",
+  "mask": "masks/Canon_EOS_1000D_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Canon_EOS_1000D",
+  "params": {
+   "donor": "retina"
+  }
+ },
+ {
+  "id": "Canon_EOS_450D_png_pristine",
+  "image": "images/Canon_EOS_450D_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Canon_EOS_450D",
+  "params": {}
+ },
+ {
+  "id": "Canon_EOS_450D_png_blur",
+  "image": "images/Canon_EOS_450D_png_blur.png",
+  "mask": "masks/Canon_EOS_450D_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Canon_EOS_450D",
+  "params": {
+   "sigma": 2.01
+  }
+ },
+ {
+  "id": "Canon_EOS_450D_png_sharpen",
+  "image": "images/Canon_EOS_450D_png_sharpen.png",
+  "mask": "masks/Canon_EOS_450D_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Canon_EOS_450D",
+  "params": {
+   "sigma": 1.63,
+   "amount": 1.91
+  }
+ },
+ {
+  "id": "Canon_EOS_450D_png_splice",
+  "image": "images/Canon_EOS_450D_png_splice.png",
+  "mask": "masks/Canon_EOS_450D_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Canon_EOS_450D",
+  "params": {
+   "donor": "Pentax_QS1"
+  }
+ },
+ {
+  "id": "Canon_EOS_450D_q90_pristine",
+  "image": "images/Canon_EOS_450D_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Canon_EOS_450D",
+  "params": {}
+ },
+ {
+  "id": "Canon_EOS_450D_q90_blur",
+  "image": "images/Canon_EOS_450D_q90_blur.jpg",
+  "mask": "masks/Canon_EOS_450D_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Canon_EOS_450D",
+  "params": {
+   "sigma": 2.14
+  }
+ },
+ {
+  "id": "Canon_EOS_450D_q90_sharpen",
+  "image": "images/Canon_EOS_450D_q90_sharpen.jpg",
+  "mask": "masks/Canon_EOS_450D_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Canon_EOS_450D",
+  "params": {
+   "sigma": 1.73,
+   "amount": 1.65
+  }
+ },
+ {
+  "id": "Canon_EOS_450D_q90_splice",
+  "image": "images/Canon_EOS_450D_q90_splice.jpg",
+  "mask": "masks/Canon_EOS_450D_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Canon_EOS_450D",
+  "params": {
+   "donor": "rocket"
+  }
+ },
+ {
+  "id": "Canon_EOS_Kiss_X6i_png_pristine",
+  "image": "images/Canon_EOS_Kiss_X6i_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Canon_EOS_Kiss_X6i",
+  "params": {}
+ },
+ {
+  "id": "Canon_EOS_Kiss_X6i_png_blur",
+  "image": "images/Canon_EOS_Kiss_X6i_png_blur.png",
+  "mask": "masks/Canon_EOS_Kiss_X6i_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Canon_EOS_Kiss_X6i",
+  "params": {
+   "sigma": 1.39
+  }
+ },
+ {
+  "id": "Canon_EOS_Kiss_X6i_png_sharpen",
+  "image": "images/Canon_EOS_Kiss_X6i_png_sharpen.png",
+  "mask": "masks/Canon_EOS_Kiss_X6i_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Canon_EOS_Kiss_X6i",
+  "params": {
+   "sigma": 1.29,
+   "amount": 1.5
+  }
+ },
+ {
+  "id": "Canon_EOS_Kiss_X6i_png_splice",
+  "image": "images/Canon_EOS_Kiss_X6i_png_splice.png",
+  "mask": "masks/Canon_EOS_Kiss_X6i_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Canon_EOS_Kiss_X6i",
+  "params": {
+   "donor": "rocket"
+  }
+ },
+ {
+  "id": "Canon_EOS_Kiss_X6i_q90_pristine",
+  "image": "images/Canon_EOS_Kiss_X6i_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Canon_EOS_Kiss_X6i",
+  "params": {}
+ },
+ {
+  "id": "Canon_EOS_Kiss_X6i_q90_blur",
+  "image": "images/Canon_EOS_Kiss_X6i_q90_blur.jpg",
+  "mask": "masks/Canon_EOS_Kiss_X6i_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Canon_EOS_Kiss_X6i",
+  "params": {
+   "sigma": 1.41
+  }
+ },
+ {
+  "id": "Canon_EOS_Kiss_X6i_q90_sharpen",
+  "image": "images/Canon_EOS_Kiss_X6i_q90_sharpen.jpg",
+  "mask": "masks/Canon_EOS_Kiss_X6i_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Canon_EOS_Kiss_X6i",
+  "params": {
+   "sigma": 1.06,
+   "amount": 1.26
+  }
+ },
+ {
+  "id": "Canon_EOS_Kiss_X6i_q90_splice",
+  "image": "images/Canon_EOS_Kiss_X6i_q90_splice.jpg",
+  "mask": "masks/Canon_EOS_Kiss_X6i_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Canon_EOS_Kiss_X6i",
+  "params": {
+   "donor": "rocket"
+  }
+ },
+ {
+  "id": "FujiFilm_FinePix_XP60_png_pristine",
+  "image": "images/FujiFilm_FinePix_XP60_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "FujiFilm_FinePix_XP60",
+  "params": {}
+ },
+ {
+  "id": "FujiFilm_FinePix_XP60_png_blur",
+  "image": "images/FujiFilm_FinePix_XP60_png_blur.png",
+  "mask": "masks/FujiFilm_FinePix_XP60_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "FujiFilm_FinePix_XP60",
+  "params": {
+   "sigma": 2.01
+  }
+ },
+ {
+  "id": "FujiFilm_FinePix_XP60_png_sharpen",
+  "image": "images/FujiFilm_FinePix_XP60_png_sharpen.png",
+  "mask": "masks/FujiFilm_FinePix_XP60_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "FujiFilm_FinePix_XP60",
+  "params": {
+   "sigma": 1.07,
+   "amount": 1.84
+  }
+ },
+ {
+  "id": "FujiFilm_FinePix_XP60_png_splice",
+  "image": "images/FujiFilm_FinePix_XP60_png_splice.png",
+  "mask": "masks/FujiFilm_FinePix_XP60_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "FujiFilm_FinePix_XP60",
+  "params": {
+   "donor": "coffee"
+  }
+ },
+ {
+  "id": "FujiFilm_FinePix_XP60_q90_pristine",
+  "image": "images/FujiFilm_FinePix_XP60_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "FujiFilm_FinePix_XP60",
+  "params": {}
+ },
+ {
+  "id": "FujiFilm_FinePix_XP60_q90_blur",
+  "image": "images/FujiFilm_FinePix_XP60_q90_blur.jpg",
+  "mask": "masks/FujiFilm_FinePix_XP60_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "FujiFilm_FinePix_XP60",
+  "params": {
+   "sigma": 1.98
+  }
+ },
+ {
+  "id": "FujiFilm_FinePix_XP60_q90_sharpen",
+  "image": "images/FujiFilm_FinePix_XP60_q90_sharpen.jpg",
+  "mask": "masks/FujiFilm_FinePix_XP60_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "FujiFilm_FinePix_XP60",
+  "params": {
+   "sigma": 1.33,
+   "amount": 1.99
+  }
+ },
+ {
+  "id": "FujiFilm_FinePix_XP60_q90_splice",
+  "image": "images/FujiFilm_FinePix_XP60_q90_splice.jpg",
+  "mask": "masks/FujiFilm_FinePix_XP60_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "FujiFilm_FinePix_XP60",
+  "params": {
+   "donor": "Samsung_SM-G935L_(Galaxy_S7_Edge)"
+  }
+ },
+ {
+  "id": "Nikon_D60_png_pristine",
+  "image": "images/Nikon_D60_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Nikon_D60",
+  "params": {}
+ },
+ {
+  "id": "Nikon_D60_png_blur",
+  "image": "images/Nikon_D60_png_blur.png",
+  "mask": "masks/Nikon_D60_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Nikon_D60",
+  "params": {
+   "sigma": 1.64
+  }
+ },
+ {
+  "id": "Nikon_D60_png_sharpen",
+  "image": "images/Nikon_D60_png_sharpen.png",
+  "mask": "masks/Nikon_D60_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Nikon_D60",
+  "params": {
+   "sigma": 1.93,
+   "amount": 1.62
+  }
+ },
+ {
+  "id": "Nikon_D60_png_splice",
+  "image": "images/Nikon_D60_png_splice.png",
+  "mask": "masks/Nikon_D60_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Nikon_D60",
+  "params": {
+   "donor": "Canon_EOS_Kiss_X6i"
+  }
+ },
+ {
+  "id": "Nikon_D60_q90_pristine",
+  "image": "images/Nikon_D60_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Nikon_D60",
+  "params": {}
+ },
+ {
+  "id": "Nikon_D60_q90_blur",
+  "image": "images/Nikon_D60_q90_blur.jpg",
+  "mask": "masks/Nikon_D60_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Nikon_D60",
+  "params": {
+   "sigma": 1.73
+  }
+ },
+ {
+  "id": "Nikon_D60_q90_sharpen",
+  "image": "images/Nikon_D60_q90_sharpen.jpg",
+  "mask": "masks/Nikon_D60_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Nikon_D60",
+  "params": {
+   "sigma": 1.18,
+   "amount": 1.61
+  }
+ },
+ {
+  "id": "Nikon_D60_q90_splice",
+  "image": "images/Nikon_D60_q90_splice.jpg",
+  "mask": "masks/Nikon_D60_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Nikon_D60",
+  "params": {
+   "donor": "Pentax_QS1"
+  }
+ },
+ {
+  "id": "Olympus_C40Z_png_pristine",
+  "image": "images/Olympus_C40Z_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Olympus_C40Z",
+  "params": {}
+ },
+ {
+  "id": "Olympus_C40Z_png_blur",
+  "image": "images/Olympus_C40Z_png_blur.png",
+  "mask": "masks/Olympus_C40Z_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Olympus_C40Z",
+  "params": {
+   "sigma": 1.86
+  }
+ },
+ {
+  "id": "Olympus_C40Z_png_sharpen",
+  "image": "images/Olympus_C40Z_png_sharpen.png",
+  "mask": "masks/Olympus_C40Z_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Olympus_C40Z",
+  "params": {
+   "sigma": 1.59,
+   "amount": 1.64
+  }
+ },
+ {
+  "id": "Olympus_C40Z_png_splice",
+  "image": "images/Olympus_C40Z_png_splice.png",
+  "mask": "masks/Olympus_C40Z_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Olympus_C40Z",
+  "params": {
+   "donor": "Panasonic_Lumix_DMC-GF2"
+  }
+ },
+ {
+  "id": "Olympus_C40Z_q90_pristine",
+  "image": "images/Olympus_C40Z_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Olympus_C40Z",
+  "params": {}
+ },
+ {
+  "id": "Olympus_C40Z_q90_blur",
+  "image": "images/Olympus_C40Z_q90_blur.jpg",
+  "mask": "masks/Olympus_C40Z_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Olympus_C40Z",
+  "params": {
+   "sigma": 1.71
+  }
+ },
+ {
+  "id": "Olympus_C40Z_q90_sharpen",
+  "image": "images/Olympus_C40Z_q90_sharpen.jpg",
+  "mask": "masks/Olympus_C40Z_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Olympus_C40Z",
+  "params": {
+   "sigma": 1.19,
+   "amount": 1.97
+  }
+ },
+ {
+  "id": "Olympus_C40Z_q90_splice",
+  "image": "images/Olympus_C40Z_q90_splice.jpg",
+  "mask": "masks/Olympus_C40Z_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Olympus_C40Z",
+  "params": {
+   "donor": "immunohistochemistry"
+  }
+ },
+ {
+  "id": "Olympus_SH-1_png_pristine",
+  "image": "images/Olympus_SH-1_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Olympus_SH-1",
+  "params": {}
+ },
+ {
+  "id": "Olympus_SH-1_png_blur",
+  "image": "images/Olympus_SH-1_png_blur.png",
+  "mask": "masks/Olympus_SH-1_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Olympus_SH-1",
+  "params": {
+   "sigma": 1.7
+  }
+ },
+ {
+  "id": "Olympus_SH-1_png_sharpen",
+  "image": "images/Olympus_SH-1_png_sharpen.png",
+  "mask": "masks/Olympus_SH-1_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Olympus_SH-1",
+  "params": {
+   "sigma": 1.59,
+   "amount": 1.95
+  }
+ },
+ {
+  "id": "Olympus_SH-1_png_splice",
+  "image": "images/Olympus_SH-1_png_splice.png",
+  "mask": "masks/Olympus_SH-1_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Olympus_SH-1",
+  "params": {
+   "donor": "Canon_EOS_1000D"
+  }
+ },
+ {
+  "id": "Olympus_SH-1_q90_pristine",
+  "image": "images/Olympus_SH-1_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Olympus_SH-1",
+  "params": {}
+ },
+ {
+  "id": "Olympus_SH-1_q90_blur",
+  "image": "images/Olympus_SH-1_q90_blur.jpg",
+  "mask": "masks/Olympus_SH-1_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Olympus_SH-1",
+  "params": {
+   "sigma": 2.02
+  }
+ },
+ {
+  "id": "Olympus_SH-1_q90_sharpen",
+  "image": "images/Olympus_SH-1_q90_sharpen.jpg",
+  "mask": "masks/Olympus_SH-1_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Olympus_SH-1",
+  "params": {
+   "sigma": 1.39,
+   "amount": 1.0
+  }
+ },
+ {
+  "id": "Olympus_SH-1_q90_splice",
+  "image": "images/Olympus_SH-1_q90_splice.jpg",
+  "mask": "masks/Olympus_SH-1_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Olympus_SH-1",
+  "params": {
+   "donor": "Nikon_D60"
+  }
+ },
+ {
+  "id": "Panasonic_DMC-LX3_(Lumix)_png_pristine",
+  "image": "images/Panasonic_DMC-LX3_(Lumix)_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Panasonic_DMC-LX3_(Lumix)",
+  "params": {}
+ },
+ {
+  "id": "Panasonic_DMC-LX3_(Lumix)_png_blur",
+  "image": "images/Panasonic_DMC-LX3_(Lumix)_png_blur.png",
+  "mask": "masks/Panasonic_DMC-LX3_(Lumix)_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Panasonic_DMC-LX3_(Lumix)",
+  "params": {
+   "sigma": 1.92
+  }
+ },
+ {
+  "id": "Panasonic_DMC-LX3_(Lumix)_png_sharpen",
+  "image": "images/Panasonic_DMC-LX3_(Lumix)_png_sharpen.png",
+  "mask": "masks/Panasonic_DMC-LX3_(Lumix)_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Panasonic_DMC-LX3_(Lumix)",
+  "params": {
+   "sigma": 1.84,
+   "amount": 0.9
+  }
+ },
+ {
+  "id": "Panasonic_DMC-LX3_(Lumix)_png_splice",
+  "image": "images/Panasonic_DMC-LX3_(Lumix)_png_splice.png",
+  "mask": "masks/Panasonic_DMC-LX3_(Lumix)_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Panasonic_DMC-LX3_(Lumix)",
+  "params": {
+   "donor": "coffee"
+  }
+ },
+ {
+  "id": "Panasonic_DMC-LX3_(Lumix)_q90_pristine",
+  "image": "images/Panasonic_DMC-LX3_(Lumix)_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Panasonic_DMC-LX3_(Lumix)",
+  "params": {}
+ },
+ {
+  "id": "Panasonic_DMC-LX3_(Lumix)_q90_blur",
+  "image": "images/Panasonic_DMC-LX3_(Lumix)_q90_blur.jpg",
+  "mask": "masks/Panasonic_DMC-LX3_(Lumix)_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Panasonic_DMC-LX3_(Lumix)",
+  "params": {
+   "sigma": 2.44
+  }
+ },
+ {
+  "id": "Panasonic_DMC-LX3_(Lumix)_q90_sharpen",
+  "image": "images/Panasonic_DMC-LX3_(Lumix)_q90_sharpen.jpg",
+  "mask": "masks/Panasonic_DMC-LX3_(Lumix)_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Panasonic_DMC-LX3_(Lumix)",
+  "params": {
+   "sigma": 1.25,
+   "amount": 1.92
+  }
+ },
+ {
+  "id": "Panasonic_DMC-LX3_(Lumix)_q90_splice",
+  "image": "images/Panasonic_DMC-LX3_(Lumix)_q90_splice.jpg",
+  "mask": "masks/Panasonic_DMC-LX3_(Lumix)_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Panasonic_DMC-LX3_(Lumix)",
+  "params": {
+   "donor": "Canon_EOS_1000D"
+  }
+ },
+ {
+  "id": "Panasonic_Lumix_DMC-GF2_png_pristine",
+  "image": "images/Panasonic_Lumix_DMC-GF2_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Panasonic_Lumix_DMC-GF2",
+  "params": {}
+ },
+ {
+  "id": "Panasonic_Lumix_DMC-GF2_png_blur",
+  "image": "images/Panasonic_Lumix_DMC-GF2_png_blur.png",
+  "mask": "masks/Panasonic_Lumix_DMC-GF2_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Panasonic_Lumix_DMC-GF2",
+  "params": {
+   "sigma": 1.65
+  }
+ },
+ {
+  "id": "Panasonic_Lumix_DMC-GF2_png_sharpen",
+  "image": "images/Panasonic_Lumix_DMC-GF2_png_sharpen.png",
+  "mask": "masks/Panasonic_Lumix_DMC-GF2_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Panasonic_Lumix_DMC-GF2",
+  "params": {
+   "sigma": 1.48,
+   "amount": 2.0
+  }
+ },
+ {
+  "id": "Panasonic_Lumix_DMC-GF2_png_splice",
+  "image": "images/Panasonic_Lumix_DMC-GF2_png_splice.png",
+  "mask": "masks/Panasonic_Lumix_DMC-GF2_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Panasonic_Lumix_DMC-GF2",
+  "params": {
+   "donor": "Canon_EOS_Kiss_X6i"
+  }
+ },
+ {
+  "id": "Panasonic_Lumix_DMC-GF2_q90_pristine",
+  "image": "images/Panasonic_Lumix_DMC-GF2_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Panasonic_Lumix_DMC-GF2",
+  "params": {}
+ },
+ {
+  "id": "Panasonic_Lumix_DMC-GF2_q90_blur",
+  "image": "images/Panasonic_Lumix_DMC-GF2_q90_blur.jpg",
+  "mask": "masks/Panasonic_Lumix_DMC-GF2_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Panasonic_Lumix_DMC-GF2",
+  "params": {
+   "sigma": 2.35
+  }
+ },
+ {
+  "id": "Panasonic_Lumix_DMC-GF2_q90_sharpen",
+  "image": "images/Panasonic_Lumix_DMC-GF2_q90_sharpen.jpg",
+  "mask": "masks/Panasonic_Lumix_DMC-GF2_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Panasonic_Lumix_DMC-GF2",
+  "params": {
+   "sigma": 1.65,
+   "amount": 1.12
+  }
+ },
+ {
+  "id": "Panasonic_Lumix_DMC-GF2_q90_splice",
+  "image": "images/Panasonic_Lumix_DMC-GF2_q90_splice.jpg",
+  "mask": "masks/Panasonic_Lumix_DMC-GF2_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Panasonic_Lumix_DMC-GF2",
+  "params": {
+   "donor": "astronaut"
+  }
+ },
+ {
+  "id": "Pentax_QS1_png_pristine",
+  "image": "images/Pentax_QS1_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Pentax_QS1",
+  "params": {}
+ },
+ {
+  "id": "Pentax_QS1_png_blur",
+  "image": "images/Pentax_QS1_png_blur.png",
+  "mask": "masks/Pentax_QS1_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Pentax_QS1",
+  "params": {
+   "sigma": 1.18
+  }
+ },
+ {
+  "id": "Pentax_QS1_png_sharpen",
+  "image": "images/Pentax_QS1_png_sharpen.png",
+  "mask": "masks/Pentax_QS1_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Pentax_QS1",
+  "params": {
+   "sigma": 1.66,
+   "amount": 1.59
+  }
+ },
+ {
+  "id": "Pentax_QS1_png_splice",
+  "image": "images/Pentax_QS1_png_splice.png",
+  "mask": "masks/Pentax_QS1_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Pentax_QS1",
+  "params": {
+   "donor": "Samsung_NX1"
+  }
+ },
+ {
+  "id": "Pentax_QS1_q90_pristine",
+  "image": "images/Pentax_QS1_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Pentax_QS1",
+  "params": {}
+ },
+ {
+  "id": "Pentax_QS1_q90_blur",
+  "image": "images/Pentax_QS1_q90_blur.jpg",
+  "mask": "masks/Pentax_QS1_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Pentax_QS1",
+  "params": {
+   "sigma": 2.01
+  }
+ },
+ {
+  "id": "Pentax_QS1_q90_sharpen",
+  "image": "images/Pentax_QS1_q90_sharpen.jpg",
+  "mask": "masks/Pentax_QS1_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Pentax_QS1",
+  "params": {
+   "sigma": 1.67,
+   "amount": 0.81
+  }
+ },
+ {
+  "id": "Pentax_QS1_q90_splice",
+  "image": "images/Pentax_QS1_q90_splice.jpg",
+  "mask": "masks/Pentax_QS1_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Pentax_QS1",
+  "params": {
+   "donor": "immunohistochemistry"
+  }
+ },
+ {
+  "id": "Samsung_NX1_png_pristine",
+  "image": "images/Samsung_NX1_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Samsung_NX1",
+  "params": {}
+ },
+ {
+  "id": "Samsung_NX1_png_blur",
+  "image": "images/Samsung_NX1_png_blur.png",
+  "mask": "masks/Samsung_NX1_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Samsung_NX1",
+  "params": {
+   "sigma": 1.04
+  }
+ },
+ {
+  "id": "Samsung_NX1_png_sharpen",
+  "image": "images/Samsung_NX1_png_sharpen.png",
+  "mask": "masks/Samsung_NX1_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Samsung_NX1",
+  "params": {
+   "sigma": 1.46,
+   "amount": 1.07
+  }
+ },
+ {
+  "id": "Samsung_NX1_png_splice",
+  "image": "images/Samsung_NX1_png_splice.png",
+  "mask": "masks/Samsung_NX1_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Samsung_NX1",
+  "params": {
+   "donor": "Canon_EOS_1000D"
+  }
+ },
+ {
+  "id": "Samsung_NX1_q90_pristine",
+  "image": "images/Samsung_NX1_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Samsung_NX1",
+  "params": {}
+ },
+ {
+  "id": "Samsung_NX1_q90_blur",
+  "image": "images/Samsung_NX1_q90_blur.jpg",
+  "mask": "masks/Samsung_NX1_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Samsung_NX1",
+  "params": {
+   "sigma": 1.28
+  }
+ },
+ {
+  "id": "Samsung_NX1_q90_sharpen",
+  "image": "images/Samsung_NX1_q90_sharpen.jpg",
+  "mask": "masks/Samsung_NX1_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Samsung_NX1",
+  "params": {
+   "sigma": 1.82,
+   "amount": 1.01
+  }
+ },
+ {
+  "id": "Samsung_NX1_q90_splice",
+  "image": "images/Samsung_NX1_q90_splice.jpg",
+  "mask": "masks/Samsung_NX1_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Samsung_NX1",
+  "params": {
+   "donor": "rocket"
+  }
+ },
+ {
+  "id": "Samsung_SM-G935L_(Galaxy_S7_Edge)_png_pristine",
+  "image": "images/Samsung_SM-G935L_(Galaxy_S7_Edge)_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Samsung_SM-G935L_(Galaxy_S7_Edge)",
+  "params": {}
+ },
+ {
+  "id": "Samsung_SM-G935L_(Galaxy_S7_Edge)_png_blur",
+  "image": "images/Samsung_SM-G935L_(Galaxy_S7_Edge)_png_blur.png",
+  "mask": "masks/Samsung_SM-G935L_(Galaxy_S7_Edge)_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Samsung_SM-G935L_(Galaxy_S7_Edge)",
+  "params": {
+   "sigma": 2.43
+  }
+ },
+ {
+  "id": "Samsung_SM-G935L_(Galaxy_S7_Edge)_png_sharpen",
+  "image": "images/Samsung_SM-G935L_(Galaxy_S7_Edge)_png_sharpen.png",
+  "mask": "masks/Samsung_SM-G935L_(Galaxy_S7_Edge)_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Samsung_SM-G935L_(Galaxy_S7_Edge)",
+  "params": {
+   "sigma": 1.22,
+   "amount": 1.49
+  }
+ },
+ {
+  "id": "Samsung_SM-G935L_(Galaxy_S7_Edge)_png_splice",
+  "image": "images/Samsung_SM-G935L_(Galaxy_S7_Edge)_png_splice.png",
+  "mask": "masks/Samsung_SM-G935L_(Galaxy_S7_Edge)_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Samsung_SM-G935L_(Galaxy_S7_Edge)",
+  "params": {
+   "donor": "Olympus_SH-1"
+  }
+ },
+ {
+  "id": "Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_pristine",
+  "image": "images/Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Samsung_SM-G935L_(Galaxy_S7_Edge)",
+  "params": {}
+ },
+ {
+  "id": "Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_blur",
+  "image": "images/Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_blur.jpg",
+  "mask": "masks/Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Samsung_SM-G935L_(Galaxy_S7_Edge)",
+  "params": {
+   "sigma": 2.26
+  }
+ },
+ {
+  "id": "Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_sharpen",
+  "image": "images/Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_sharpen.jpg",
+  "mask": "masks/Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Samsung_SM-G935L_(Galaxy_S7_Edge)",
+  "params": {
+   "sigma": 1.2,
+   "amount": 1.92
+  }
+ },
+ {
+  "id": "Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_splice",
+  "image": "images/Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_splice.jpg",
+  "mask": "masks/Samsung_SM-G935L_(Galaxy_S7_Edge)_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Samsung_SM-G935L_(Galaxy_S7_Edge)",
+  "params": {
+   "donor": "Canon_EOS_450D"
+  }
+ },
+ {
+  "id": "Sony_D5403_(Xperia_Z2)_png_pristine",
+  "image": "images/Sony_D5403_(Xperia_Z2)_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Sony_D5403_(Xperia_Z2)",
+  "params": {}
+ },
+ {
+  "id": "Sony_D5403_(Xperia_Z2)_png_blur",
+  "image": "images/Sony_D5403_(Xperia_Z2)_png_blur.png",
+  "mask": "masks/Sony_D5403_(Xperia_Z2)_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Sony_D5403_(Xperia_Z2)",
+  "params": {
+   "sigma": 1.97
+  }
+ },
+ {
+  "id": "Sony_D5403_(Xperia_Z2)_png_sharpen",
+  "image": "images/Sony_D5403_(Xperia_Z2)_png_sharpen.png",
+  "mask": "masks/Sony_D5403_(Xperia_Z2)_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Sony_D5403_(Xperia_Z2)",
+  "params": {
+   "sigma": 1.12,
+   "amount": 1.82
+  }
+ },
+ {
+  "id": "Sony_D5403_(Xperia_Z2)_png_splice",
+  "image": "images/Sony_D5403_(Xperia_Z2)_png_splice.png",
+  "mask": "masks/Sony_D5403_(Xperia_Z2)_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Sony_D5403_(Xperia_Z2)",
+  "params": {
+   "donor": "Panasonic_Lumix_DMC-GF2"
+  }
+ },
+ {
+  "id": "Sony_D5403_(Xperia_Z2)_q90_pristine",
+  "image": "images/Sony_D5403_(Xperia_Z2)_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Sony_D5403_(Xperia_Z2)",
+  "params": {}
+ },
+ {
+  "id": "Sony_D5403_(Xperia_Z2)_q90_blur",
+  "image": "images/Sony_D5403_(Xperia_Z2)_q90_blur.jpg",
+  "mask": "masks/Sony_D5403_(Xperia_Z2)_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Sony_D5403_(Xperia_Z2)",
+  "params": {
+   "sigma": 1.3
+  }
+ },
+ {
+  "id": "Sony_D5403_(Xperia_Z2)_q90_sharpen",
+  "image": "images/Sony_D5403_(Xperia_Z2)_q90_sharpen.jpg",
+  "mask": "masks/Sony_D5403_(Xperia_Z2)_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Sony_D5403_(Xperia_Z2)",
+  "params": {
+   "sigma": 1.38,
+   "amount": 1.93
+  }
+ },
+ {
+  "id": "Sony_D5403_(Xperia_Z2)_q90_splice",
+  "image": "images/Sony_D5403_(Xperia_Z2)_q90_splice.jpg",
+  "mask": "masks/Sony_D5403_(Xperia_Z2)_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Sony_D5403_(Xperia_Z2)",
+  "params": {
+   "donor": "Nikon_D60"
+  }
+ },
+ {
+  "id": "Sony_Ericsson_C905c_png_pristine",
+  "image": "images/Sony_Ericsson_C905c_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "Sony_Ericsson_C905c",
+  "params": {}
+ },
+ {
+  "id": "Sony_Ericsson_C905c_png_blur",
+  "image": "images/Sony_Ericsson_C905c_png_blur.png",
+  "mask": "masks/Sony_Ericsson_C905c_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "Sony_Ericsson_C905c",
+  "params": {
+   "sigma": 1.56
+  }
+ },
+ {
+  "id": "Sony_Ericsson_C905c_png_sharpen",
+  "image": "images/Sony_Ericsson_C905c_png_sharpen.png",
+  "mask": "masks/Sony_Ericsson_C905c_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "Sony_Ericsson_C905c",
+  "params": {
+   "sigma": 1.86,
+   "amount": 1.55
+  }
+ },
+ {
+  "id": "Sony_Ericsson_C905c_png_splice",
+  "image": "images/Sony_Ericsson_C905c_png_splice.png",
+  "mask": "masks/Sony_Ericsson_C905c_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "Sony_Ericsson_C905c",
+  "params": {
+   "donor": "Sony_D5403_(Xperia_Z2)"
+  }
+ },
+ {
+  "id": "Sony_Ericsson_C905c_q90_pristine",
+  "image": "images/Sony_Ericsson_C905c_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "Sony_Ericsson_C905c",
+  "params": {}
+ },
+ {
+  "id": "Sony_Ericsson_C905c_q90_blur",
+  "image": "images/Sony_Ericsson_C905c_q90_blur.jpg",
+  "mask": "masks/Sony_Ericsson_C905c_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "Sony_Ericsson_C905c",
+  "params": {
+   "sigma": 1.27
+  }
+ },
+ {
+  "id": "Sony_Ericsson_C905c_q90_sharpen",
+  "image": "images/Sony_Ericsson_C905c_q90_sharpen.jpg",
+  "mask": "masks/Sony_Ericsson_C905c_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "Sony_Ericsson_C905c",
+  "params": {
+   "sigma": 1.13,
+   "amount": 1.89
+  }
+ },
+ {
+  "id": "Sony_Ericsson_C905c_q90_splice",
+  "image": "images/Sony_Ericsson_C905c_q90_splice.jpg",
+  "mask": "masks/Sony_Ericsson_C905c_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "Sony_Ericsson_C905c",
+  "params": {
+   "donor": "Canon_EOS_Kiss_X6i"
+  }
+ },
+ {
+  "id": "astronaut_png_pristine",
+  "image": "images/astronaut_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "astronaut",
+  "params": {}
+ },
+ {
+  "id": "astronaut_png_blur",
+  "image": "images/astronaut_png_blur.png",
+  "mask": "masks/astronaut_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "sigma": 1.85
+  }
+ },
+ {
+  "id": "astronaut_png_sharpen",
+  "image": "images/astronaut_png_sharpen.png",
+  "mask": "masks/astronaut_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "sigma": 1.29,
+   "amount": 1.35
+  }
+ },
+ {
+  "id": "astronaut_png_splice",
+  "image": "images/astronaut_png_splice.png",
+  "mask": "masks/astronaut_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "astronaut",
+  "params": {
+   "donor": "Panasonic_DMC-LX3_(Lumix)"
+  }
+ },
+ {
+  "id": "astronaut_q90_pristine",
+  "image": "images/astronaut_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "astronaut",
+  "params": {}
+ },
+ {
+  "id": "astronaut_q90_blur",
+  "image": "images/astronaut_q90_blur.jpg",
+  "mask": "masks/astronaut_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "astronaut",
+  "params": {
+   "sigma": 2.32
+  }
+ },
+ {
+  "id": "astronaut_q90_sharpen",
+  "image": "images/astronaut_q90_sharpen.jpg",
+  "mask": "masks/astronaut_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "astronaut",
+  "params": {
+   "sigma": 1.83,
+   "amount": 1.72
+  }
+ },
+ {
+  "id": "astronaut_q90_splice",
+  "image": "images/astronaut_q90_splice.jpg",
+  "mask": "masks/astronaut_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "astronaut",
+  "params": {
+   "donor": "Samsung_NX1"
+  }
+ },
+ {
+  "id": "chelsea_png_pristine",
+  "image": "images/chelsea_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "chelsea",
+  "params": {}
+ },
+ {
+  "id": "chelsea_png_blur",
+  "image": "images/chelsea_png_blur.png",
+  "mask": "masks/chelsea_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "sigma": 2.07
+  }
+ },
+ {
+  "id": "chelsea_png_sharpen",
+  "image": "images/chelsea_png_sharpen.png",
+  "mask": "masks/chelsea_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "sigma": 1.77,
+   "amount": 1.93
+  }
+ },
+ {
+  "id": "chelsea_png_splice",
+  "image": "images/chelsea_png_splice.png",
+  "mask": "masks/chelsea_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "chelsea",
+  "params": {
+   "donor": "Samsung_SM-G935L_(Galaxy_S7_Edge)"
+  }
+ },
+ {
+  "id": "chelsea_q90_pristine",
+  "image": "images/chelsea_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "chelsea",
+  "params": {}
+ },
+ {
+  "id": "chelsea_q90_blur",
+  "image": "images/chelsea_q90_blur.jpg",
+  "mask": "masks/chelsea_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "chelsea",
+  "params": {
+   "sigma": 1.14
+  }
+ },
+ {
+  "id": "chelsea_q90_sharpen",
+  "image": "images/chelsea_q90_sharpen.jpg",
+  "mask": "masks/chelsea_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "chelsea",
+  "params": {
+   "sigma": 1.81,
+   "amount": 1.13
+  }
+ },
+ {
+  "id": "chelsea_q90_splice",
+  "image": "images/chelsea_q90_splice.jpg",
+  "mask": "masks/chelsea_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "chelsea",
+  "params": {
+   "donor": "FujiFilm_FinePix_XP60"
+  }
+ },
+ {
+  "id": "coffee_png_pristine",
+  "image": "images/coffee_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "coffee",
+  "params": {}
+ },
+ {
+  "id": "coffee_png_blur",
+  "image": "images/coffee_png_blur.png",
+  "mask": "masks/coffee_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "sigma": 1.18
+  }
+ },
+ {
+  "id": "coffee_png_sharpen",
+  "image": "images/coffee_png_sharpen.png",
+  "mask": "masks/coffee_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "sigma": 1.94,
+   "amount": 1.55
+  }
+ },
+ {
+  "id": "coffee_png_splice",
+  "image": "images/coffee_png_splice.png",
+  "mask": "masks/coffee_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "coffee",
+  "params": {
+   "donor": "Pentax_QS1"
+  }
+ },
+ {
+  "id": "coffee_q90_pristine",
+  "image": "images/coffee_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "coffee",
+  "params": {}
+ },
+ {
+  "id": "coffee_q90_blur",
+  "image": "images/coffee_q90_blur.jpg",
+  "mask": "masks/coffee_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "coffee",
+  "params": {
+   "sigma": 1.55
+  }
+ },
+ {
+  "id": "coffee_q90_sharpen",
+  "image": "images/coffee_q90_sharpen.jpg",
+  "mask": "masks/coffee_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "coffee",
+  "params": {
+   "sigma": 1.56,
+   "amount": 1.83
+  }
+ },
+ {
+  "id": "coffee_q90_splice",
+  "image": "images/coffee_q90_splice.jpg",
+  "mask": "masks/coffee_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "coffee",
+  "params": {
+   "donor": "Samsung_NX1"
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_pristine",
+  "image": "images/immunohistochemistry_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {}
+ },
+ {
+  "id": "immunohistochemistry_png_blur",
+  "image": "images/immunohistochemistry_png_blur.png",
+  "mask": "masks/immunohistochemistry_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "sigma": 1.9
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_sharpen",
+  "image": "images/immunohistochemistry_png_sharpen.png",
+  "mask": "masks/immunohistochemistry_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "sigma": 1.27,
+   "amount": 0.88
+  }
+ },
+ {
+  "id": "immunohistochemistry_png_splice",
+  "image": "images/immunohistochemistry_png_splice.png",
+  "mask": "masks/immunohistochemistry_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "immunohistochemistry",
+  "params": {
+   "donor": "FujiFilm_FinePix_XP60"
+  }
+ },
+ {
+  "id": "immunohistochemistry_q90_pristine",
+  "image": "images/immunohistochemistry_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "immunohistochemistry",
+  "params": {}
+ },
+ {
+  "id": "immunohistochemistry_q90_blur",
+  "image": "images/immunohistochemistry_q90_blur.jpg",
+  "mask": "masks/immunohistochemistry_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "immunohistochemistry",
+  "params": {
+   "sigma": 2.32
+  }
+ },
+ {
+  "id": "immunohistochemistry_q90_sharpen",
+  "image": "images/immunohistochemistry_q90_sharpen.jpg",
+  "mask": "masks/immunohistochemistry_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "immunohistochemistry",
+  "params": {
+   "sigma": 1.56,
+   "amount": 1.75
+  }
+ },
+ {
+  "id": "immunohistochemistry_q90_splice",
+  "image": "images/immunohistochemistry_q90_splice.jpg",
+  "mask": "masks/immunohistochemistry_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "immunohistochemistry",
+  "params": {
+   "donor": "FujiFilm_FinePix_XP60"
+  }
+ },
+ {
+  "id": "retina_png_pristine",
+  "image": "images/retina_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "retina",
+  "params": {}
+ },
+ {
+  "id": "retina_png_blur",
+  "image": "images/retina_png_blur.png",
+  "mask": "masks/retina_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "sigma": 2.41
+  }
+ },
+ {
+  "id": "retina_png_sharpen",
+  "image": "images/retina_png_sharpen.png",
+  "mask": "masks/retina_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "sigma": 1.87,
+   "amount": 1.22
+  }
+ },
+ {
+  "id": "retina_png_splice",
+  "image": "images/retina_png_splice.png",
+  "mask": "masks/retina_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "retina",
+  "params": {
+   "donor": "chelsea"
+  }
+ },
+ {
+  "id": "retina_q90_pristine",
+  "image": "images/retina_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "retina",
+  "params": {}
+ },
+ {
+  "id": "retina_q90_blur",
+  "image": "images/retina_q90_blur.jpg",
+  "mask": "masks/retina_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "retina",
+  "params": {
+   "sigma": 2.42
+  }
+ },
+ {
+  "id": "retina_q90_sharpen",
+  "image": "images/retina_q90_sharpen.jpg",
+  "mask": "masks/retina_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "retina",
+  "params": {
+   "sigma": 1.02,
+   "amount": 0.96
+  }
+ },
+ {
+  "id": "retina_q90_splice",
+  "image": "images/retina_q90_splice.jpg",
+  "mask": "masks/retina_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "retina",
+  "params": {
+   "donor": "Sony_Ericsson_C905c"
+  }
+ },
+ {
+  "id": "rocket_png_pristine",
+  "image": "images/rocket_png_pristine.png",
+  "mask": null,
+  "type": "pristine",
+  "quality": null,
+  "source": "rocket",
+  "params": {}
+ },
+ {
+  "id": "rocket_png_blur",
+  "image": "images/rocket_png_blur.png",
+  "mask": "masks/rocket_png_blur.png",
+  "type": "blur",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "sigma": 1.3
+  }
+ },
+ {
+  "id": "rocket_png_sharpen",
+  "image": "images/rocket_png_sharpen.png",
+  "mask": "masks/rocket_png_sharpen.png",
+  "type": "sharpen",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "sigma": 1.83,
+   "amount": 1.36
+  }
+ },
+ {
+  "id": "rocket_png_splice",
+  "image": "images/rocket_png_splice.png",
+  "mask": "masks/rocket_png_splice.png",
+  "type": "splice",
+  "quality": null,
+  "source": "rocket",
+  "params": {
+   "donor": "coffee"
+  }
+ },
+ {
+  "id": "rocket_q90_pristine",
+  "image": "images/rocket_q90_pristine.jpg",
+  "mask": null,
+  "type": "pristine",
+  "quality": 90,
+  "source": "rocket",
+  "params": {}
+ },
+ {
+  "id": "rocket_q90_blur",
+  "image": "images/rocket_q90_blur.jpg",
+  "mask": "masks/rocket_q90_blur.png",
+  "type": "blur",
+  "quality": 90,
+  "source": "rocket",
+  "params": {
+   "sigma": 2.25
+  }
+ },
+ {
+  "id": "rocket_q90_sharpen",
+  "image": "images/rocket_q90_sharpen.jpg",
+  "mask": "masks/rocket_q90_sharpen.png",
+  "type": "sharpen",
+  "quality": 90,
+  "source": "rocket",
+  "params": {
+   "sigma": 1.84,
+   "amount": 1.14
+  }
+ },
+ {
+  "id": "rocket_q90_splice",
+  "image": "images/rocket_q90_splice.jpg",
+  "mask": "masks/rocket_q90_splice.png",
+  "type": "splice",
+  "quality": 90,
+  "source": "rocket",
+  "params": {
+   "donor": "Sony_D5403_(Xperia_Z2)"
+  }
+ }
+]

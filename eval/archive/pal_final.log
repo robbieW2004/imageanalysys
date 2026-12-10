@@ -1,0 +1,31 @@
+FALSE 93 maxcov False 256 {'luminance': 0.0, 'shortest colour path': 0.0, 'palette index': 0.16}
+quant clean                      1/72 max rate med 0.04 min 0.00 max 0.16
+quant index 0.1                  18/72 max rate med 0.12 min 0.01 max 0.24
+quant index 0.25                 70/72 max rate med 0.27 min 0.10 max 0.37
+quant index 0.5                  72/72 max rate med 0.51 min 0.42 max 0.58
+quant index 1.0                  72/72 max rate med 1.00 min 0.95 max 1.00
+quant lum 0.1                    8/72 max rate med 0.11 min 0.04 max 0.22
+quant lum 0.25                   72/72 max rate med 0.26 min 0.17 max 0.35
+quant lum 0.5                    72/72 max rate med 0.51 min 0.44 max 0.56
+quant lum 1.0                    72/72 max rate med 1.00 min 0.66 max 1.00
+quant path 0.1                   14/72 max rate med 0.11 min 0.00 max 0.20
+quant path 0.25                  71/72 max rate med 0.26 min 0.00 max 0.34
+quant path 0.5                   72/72 max rate med 0.50 min 0.26 max 0.56
+quant path 1.0                   72/72 max rate med 1.00 min 0.93 max 1.00
+quant random order clean         37/72 
+shuffled palette: random order   95/96 
+text in unused entries           26/26 
+web clean                        0/24 max rate med 0.15 min 0.00 max 0.58
+web index 0.1                    0/24 max rate med 0.19 min 0.00 max 0.59
+web index 0.25                   1/24 max rate med 0.26 min 0.00 max 0.64
+web index 0.5                    3/24 max rate med 0.50 min 0.00 max 0.74
+web index 1.0                    24/24 max rate med 1.00 min 0.95 max 1.00
+web lum 0.1                      0/24 max rate med 0.20 min 0.00 max 0.60
+web lum 0.25                     2/24 max rate med 0.28 min 0.00 max 0.66
+web lum 0.5                      4/24 max rate med 0.52 min 0.00 max 0.77
+web lum 1.0                      20/24 max rate med 0.97 min 0.00 max 1.00
+web path 0.1                     0/24 max rate med 0.20 min 0.00 max 0.62
+web path 0.25                    3/24 max rate med 0.29 min 0.00 max 0.69
+web path 0.5                     4/24 max rate med 0.53 min 0.13 max 0.79
+web path 1.0                     21/24 max rate med 0.95 min 0.08 max 1.00
+web random order clean           0/24 

@@ -1,0 +1,101 @@
+This plugin does not support propagateSizeHints()
+startup 0.16s, load+initialize 0.75s, image (6000, 8000, 3)
+  tool    0.00s  Original Image  peak so far 0.4 GB
+  tool    0.42s  File Digest  peak so far 0.6 GB
+Sandboxing disabled by user.
+QRhiGles2: Failed to create temporary context
+QRhiGles2: Failed to create context
+Failed to create RHI for backend: OpenGL
+This plugin does not support createPlatformVulkanInstance
+QVulkanInstance: Failed to initialize Vulkan
+GBM is not supported with the current configuration and Vulkan is not available. Fallback to software rendering.
+[13792:13819:1208/134926.748266:ERROR:../../../qtwebengine/src/3rdparty/chromium/dbus/bus.cc:408] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+  tool    0.13s  Similarity Search  peak so far 0.6 GB
+GPUInfo not initialized on GpuInfoUpdate
+  tool    0.13s  Header Structure  peak so far 0.6 GB
+  tool    0.11s  EXIF Full Dump  peak so far 0.6 GB
+  tool    0.09s  Thumbnail Analysis  peak so far 0.6 GB
+  tool    0.12s  Geolocation data  peak so far 0.6 GB
+  tool    1.72s  Enhancing Magnifier  peak so far 1.3 GB
+  tool    4.19s  Channel Histogram  peak so far 2.3 GB
+  tool    0.21s  Global Adjustments  peak so far 2.3 GB
+  tool    0.88s  Reference Comparison  peak so far 2.3 GB
+  tool    4.64s  Luminance Gradient  peak so far 2.9 GB
+  tool    3.13s  Echo Edge Filter  peak so far 2.9 GB
+  tool    3.06s  Wavelet Threshold  peak so far 2.9 GB
+  tool    9.80s  Frequency Split  peak so far 5.1 GB
+  tool    0.27s  RGB/HSV Plots  peak so far 5.1 GB
+  tool    0.24s  Space Conversion  peak so far 5.1 GB
+  tool    3.71s  PCA Projection  peak so far 5.1 GB
+  tool    0.72s  Pixel Statistics  peak so far 5.1 GB
+  tool    0.25s  Signal Separation  peak so far 5.1 GB
+  tool    0.80s  Min/Max Deviation  peak so far 5.1 GB
+  tool    0.99s  Bit Plane Values  peak so far 5.1 GB
+  tool    3.64s  Wavelet Blocking  peak so far 5.1 GB
+  tool    0.17s  PRNU Identification  peak so far 5.1 GB
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/time_tools.py:29: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  win.open_tool(item, None); app.processEvents()
+  tool    1.12s  Quality Estimation  peak so far 5.1 GB
+  tool    8.09s  Error Level Analysis  peak so far 5.1 GB
+  tool    1.03s  Multiple Compression  peak so far 5.1 GB
+  tool    6.41s  JPEG Ghost Maps  peak so far 5.1 GB
+  tool    6.29s  Contrast Enhancement  peak so far 5.1 GB
+  tool    0.13s  Copy-Move Forgery  peak so far 5.1 GB
+  tool   12.38s  Image Resampling  peak so far 5.3 GB
+  tool    0.01s  TruFor  peak so far 5.3 GB
+  tool   24.59s  Median Filtering  peak so far 5.3 GB
+  tool    5.32s  Illuminant Map  peak so far 5.3 GB
+  tool    3.57s  Dead/Hot Pixels  peak so far 5.3 GB
+  tool    2.93s  Stereogram Decoder  peak so far 5.3 GB
+  tool    0.09s  Shadows & Perspective  peak so far 5.3 GB
+  tool    0.07s  Region Test  peak so far 5.3 GB
+  tool    0.07s  Blind Spots  peak so far 5.3 GB
+  tool    0.01s  Calibrated Scores  peak so far 5.3 GB
+  tool    4.08s  Processing History  peak so far 5.3 GB
+  tool    0.34s  Encoder Signature  peak so far 5.3 GB
+  tool    3.86s  Claims vs Evidence  peak so far 5.3 GB
+  tool    0.01s  Content Credentials  peak so far 5.3 GB
+  24.59s  open   0.19  process  24.40  Median Filtering
+  12.38s  open   0.92  process  11.46  Image Resampling
+   9.80s  open   9.80  process   0.00  Frequency Split
+   8.09s  open   8.09  process   0.00  Error Level Analysis
+   6.41s  open   6.41  process   0.00  JPEG Ghost Maps
+   6.29s  open   0.20  process   6.10  Contrast Enhancement
+   5.32s  open   5.32  process   0.00  Illuminant Map
+   4.64s  open   4.64  process   0.00  Luminance Gradient
+   4.19s  open   4.19  process   0.00  Channel Histogram
+   4.08s  open   4.08  process   0.00  Processing History
+   3.86s  open   3.86  process   0.00  Claims vs Evidence
+   3.71s  open   3.71  process   0.00  PCA Projection
+   3.64s  open   2.48  process   1.16  Wavelet Blocking
+   3.57s  open   3.57  process   0.00  Dead/Hot Pixels
+   3.13s  open   3.13  process   0.00  Echo Edge Filter
+   3.06s  open   3.06  process   0.00  Wavelet Threshold
+   2.93s  open   2.93  process   0.00  Stereogram Decoder
+   1.72s  open   1.72  process   0.00  Enhancing Magnifier
+   1.12s  open   1.12  process   0.00  Quality Estimation
+   1.03s  open   1.03  process   0.00  Multiple Compression
+   0.99s  open   0.99  process   0.00  Bit Plane Values
+   0.88s  open   0.88  process   0.00  Reference Comparison
+   0.80s  open   0.15  process   0.64  Min/Max Deviation
+   0.72s  open   0.72  process   0.00  Pixel Statistics
+   0.42s  open   0.42  process   0.00  File Digest
+   0.34s  open   0.34  process   0.00  Encoder Signature
+   0.27s  open   0.27  process   0.00  RGB/HSV Plots
+   0.25s  open   0.25  process   0.00  Signal Separation
+   0.24s  open   0.24  process   0.00  Space Conversion
+   0.21s  open   0.21  process   0.00  Global Adjustments
+   0.17s  open   0.17  process   0.00  PRNU Identification
+   0.13s  open   0.13  process   0.00  Header Structure
+   0.13s  open   0.13  process   0.00  Copy-Move Forgery
+   0.13s  open   0.13  process   0.00  Similarity Search
+   0.12s  open   0.12  process   0.00  Geolocation data
+   0.11s  open   0.11  process   0.00  EXIF Full Dump
+   0.09s  open   0.09  process   0.00  Thumbnail Analysis
+   0.09s  open   0.09  process   0.00  Shadows & Perspective
+   0.07s  open   0.07  process   0.00  Blind Spots
+   0.07s  open   0.07  process   0.00  Region Test
+   0.01s  open   0.01  process   0.00  Calibrated Scores
+   0.01s  open   0.01  process   0.00  Content Credentials
+   0.01s  open   0.01  process   0.00  TruFor
+   0.00s  open   0.00  process   0.00  Original Image

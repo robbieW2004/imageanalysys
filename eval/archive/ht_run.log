@@ -1,0 +1,17 @@
+== colour 90
+clean: screen found 36/36; pages with a false mark 3, false blocks 20
+digital: screen found 36/36; region found 25/36, pages with marks elsewhere 4
+foreign: screen found 36/36; region found 28/36, pages with marks elsewhere 2
+blur: screen found 36/36; region found 27/36, pages with marks elsewhere 4
+natural photos: screen 'found' in 0/36; 220s
+== gray 75
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/ht_eval.py", line 40, in <module>
+    r = HT.analyse(scan(img, seed=i, q=Q))
+  File "/home/user/imageanalysys/gui/sherloq_app/core/halftone.py", line 234, in analyse
+    for p in find_peaks(spec):
+             ~~~~~~~~~~^^^^^^
+  File "/home/user/imageanalysys/gui/sherloq_app/core/halftone.py", line 187, in find_peaks
+    cy, cx = fy + float((win * wy).sum() / win.sum()), fx + float((win * wx).sum() / win.sum())
+                         ~~~~^~~~
+ValueError: operands could not be broadcast together with shapes (3,2) (3,3) 

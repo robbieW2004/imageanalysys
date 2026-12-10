@@ -1,0 +1,65 @@
+This plugin does not support propagateSizeHints()
+Sandboxing disabled by user.
+QRhiGles2: Failed to create temporary context
+QRhiGles2: Failed to create context
+Failed to create RHI for backend: OpenGL
+This plugin does not support createPlatformVulkanInstance
+QVulkanInstance: Failed to initialize Vulkan
+GBM is not supported with the current configuration and Vulkan is not available. Fallback to software rendering.
+[7815:7838:1208/101734.010580:ERROR:../../../qtwebengine/src/3rdparty/chromium/dbus/bus.cc:408] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+GPUInfo not initialized on GpuInfoUpdate
+BTN Global Adjustments | Reset | enabled
+BTN Reference Comparison | Load reference image... | enabled
+BTN Reference Comparison | Compute metrics | disabled
+BTN Min/Max Deviation | Process | enabled
+BTN Wavelet Blocking | Process image | enabled
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/all_tools_deep.py:32: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  win.open_tool(item, None); app.processEvents()
+BTN Error Level Analysis | Default | enabled
+BTN JPEG Ghost Maps | Calculate Maps | enabled
+BTN JPEG Ghost Maps | Previous offset | enabled
+BTN JPEG Ghost Maps | Next offset | enabled
+BTN Contrast Enhancement | Process | enabled
+BTN Composite Splicing | (1/2) Estimate noise | enabled
+Fatal Python error: Floating-point exception
+
+Current thread 0x00007f9d3823c740 [python] (most recent call first):
+  File "/home/user/imageanalysys/gui/sherloq_app/tools/tampering/splicing.py", line 65 in estimate_noise
+  File "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/all_tools_deep.py", line 40 in <module>
+
+Current thread's C stack trace (most recent call first):
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python", at _Py_DumpStack+0x30 [0x4b3ea0]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x538e3b]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x538d07]
+  Binary file "/lib/x86_64-linux-gnu/libc.so.6", at +0x45330 [0x7f9d38045330]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/cv2/cv2.abi3.so", at +0xd342f0 [0x7f9d225342f0]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/cv2/cv2.abi3.so", at +0xd3518d [0x7f9d2253518d]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/cv2/cv2.abi3.so", at +0xd3601a [0x7f9d2253601a]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/cv2/cv2.abi3.so", at +0x7e7048 [0x7f9d21fe7048]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1a56753]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1a6e7c0]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1a11082]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1a109f6]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/libpyside6.abi3.so.6.12", at +0x25dff [0x7f9d358dbdff]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/libpyside6.abi3.so.6.12", at +0x25fe7 [0x7f9d358dbfe7]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/libpyside6.abi3.so.6.12", at +0x26317 [0x7f9d358dc317]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/libpyside6.abi3.so.6.12", at _ZN6PySide13SignalManager11qt_metacallEP7QObjectN11QMetaObject4CallEiPPv+0xf3 [0x7f9d358e6233]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/Qt/lib/libQt6Core.so.6", at +0x1f6e3f [0x7f9cfebf6e3f]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/Qt/lib/libQt6Widgets.so.6", at _ZN15QAbstractButton7clickedEb+0x46 [0x7f9d000c6376]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/Qt/lib/libQt6Widgets.so.6", at +0x2c660e [0x7f9d000c660e]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/Qt/lib/libQt6Widgets.so.6", at _ZN15QAbstractButton5clickEv+0x9c [0x7f9d000c830c]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/lib/python3.14/site-packages/PySide6/QtWidgets.abi3.so", at +0x3f153e [0x7f9d009f153e]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1a0a2c3]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1a36979]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python", at PyEval_EvalCode+0xa6 [0x1a3667e]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1a95ef2]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1bae80d]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1baf002]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1bd5aca]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1bd5a52]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1bd5965]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python", at Py_RunMain+0x45b [0x1b849af]
+  Binary file "/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest/bin/python" [0x1b84548]
+  <truncated rest of calls>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, shiboken6.Shiboken, PySide6.QtCore, PySide6.QtGui, PySide6.QtWidgets, rawpy._rawpy, PIL._imaging, kiwisolver._cext, PySide6.QtSvg, pywt._extensions._dwt, pywt._extensions._cwt, pywt._extensions._pywt, pywt._extensions._swt, PySide6.QtNetwork, PySide6.QtPrintSupport, PySide6.QtWebChannel, PySide6.QtWebEngineCore, PySide6.QtWebEngineWidgets, _cyutility, scipy._cyutility, scipy._lib._ccallback_c, charset_normalizer.md, charset_normalizer.cd, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, scipy.signal._sigtools, scipy.linalg._fblas, scipy.linalg._flapack, scipy.linalg._batched_linalg, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._internal_matfuncs, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg.cython_lapack, scipy.linalg._decomp_update, scipy.special._ufuncs_cxx, scipy.special._ellip_harm_2, scipy.special._special_ufuncs, scipy.special._gufuncs, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy._lib._uarray._uarray, scipy.signal._max_len_seq_inner, scipy.signal._upfirdn_apply, scipy.signal._spline, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.spatial._ckdtree, scipy.spatial._hausdorff, scipy.spatial._distance_wrap, scipy._lib.messagestream, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial.transform._rotation_cy, scipy.spatial.transform._rigid_transform_cy, scipy.interpolate._fitpack, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpacklib, scipy.sparse.linalg._propack, scipy.optimize._group_columns, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.optimize._direct, scipy.interpolate._dierckx, scipy.interpolate._ppoly, scipy.interpolate._interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, scipy.ndimage._nd_image, scipy.ndimage._rank_filter_1d, _ni_label, scipy.ndimage._ni_label, scipy.signal._sosfilt, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._levy_stable.levyst, scipy.stats._stats_pythran, scipy.stats._ansari_swilk_statistics, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._rcont.rcont, scipy.stats._qmvnt_cy, scipy.signal._peak_finding_utils, h5py._errors, h5py.defs, h5py._objects, h5py.h5, h5py.utils, h5py.h5t, h5py.h5s, h5py.h5ac, h5py.h5p, h5py.h5r, h5py._npystrings, h5py._proxy, h5py._conv, h5py.h5z, h5py.h5a, h5py.h5d, h5py.h5ds, h5py.h5g, h5py.h5i, h5py.h5o, h5py.h5f, h5py.h5fd, h5py.h5pl, h5py.h5l, h5py._selector, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._internal.utils, cuda.bindings._internal.driver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._internal.runtime_ptds, cuda.bindings._internal.runtime, cuda.bindings.cyruntime, cuda.bindings.runtime, sklearn.__check_build._check_build, sklearn._cyutility, sklearn.utils._isfinite, sklearn.utils.sparsefuncs_fast, sklearn.utils.murmurhash, sklearn.utils._openmp_helpers, sklearn.metrics.cluster._expected_mutual_info_fast, sklearn.metrics._dist_metrics, sklearn.metrics._pairwise_distances_reduction._datasets_pair, sklearn.utils._cython_blas, sklearn.metrics._pairwise_distances_reduction._base, sklearn.metrics._pairwise_distances_reduction._middle_term_computer, sklearn.utils._heap, sklearn.utils._sorting, sklearn.metrics._pairwise_distances_reduction._argkmin, sklearn.metrics._pairwise_distances_reduction._argkmin_classmode, sklearn.utils._vector_sentinel, sklearn.metrics._pairwise_distances_reduction._radius_neighbors, sklearn.metrics._pairwise_distances_reduction._radius_neighbors_classmode, sklearn.metrics._pairwise_fast, sklearn.preprocessing._csr_polynomial_expansion, sklearn.preprocessing._target_encoder_fast, sklearn.utils._random (total: 182)

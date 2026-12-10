@@ -1,0 +1,26 @@
+This plugin does not support propagateSizeHints()
+QRhiGles2: Failed to create temporary context
+QRhiGles2: Failed to create context
+Failed to create RHI for backend: OpenGL
+This plugin does not support createPlatformVulkanInstance
+QVulkanInstance: Failed to initialize Vulkan
+GBM is not supported with the current configuration and Vulkan is not available. Fallback to software rendering.
+[17720:17754:1209/080225.762030:ERROR:../../../qtwebengine/src/3rdparty/chromium/dbus/bus.cc:408] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+GPUInfo not initialized on GpuInfoUpdate
+/home/user/imageanalysys/gui/sherloq_app/tools/noise/nlf.py:113: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  self.figure.tight_layout()
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/all_tools.py:22: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  win.open_tool(item, None); app.processEvents()
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/all_tools.py:22: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  win.open_tool(item, None); app.processEvents()
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/all_tools.py:22: UserWarning: Tight layout not applied. tight_layout cannot make Axes width small enough to accommodate all Axes decorations
+  win.open_tool(item, None); app.processEvents()
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/all_tools.py:22: UserWarning: Tight layout not applied. The left and right margins cannot be made large enough to accommodate all Axes decorations.
+  win.open_tool(item, None); app.processEvents()
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/all_tools.py:22: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  win.open_tool(item, None); app.processEvents()
+opened 72 : File Digest, Hex Editor, Similarity Search, Donor Search, Header Structure, EXIF Full Dump, Thumbnail Analysis, Geolocation data, Enhancing Magnifier, Channel Histogram, Global Adjustments, Reference Comparison, Luminance Gradient, Echo Edge Filter, Wavelet Threshold, Frequency Split, RGB/HSV Plots, Space Conversion, PCA Projection, Pixel Statistics, Signal Separation, Min/Max Deviation, Bit Plane Values, Wavelet Blocking, PRNU Identification, Noise Level Function, Quality Estimation, Error Level Analysis, Multiple Compression, JPEG Ghost Maps, JPEG Grid Map, JPEG Compatibility, Contrast Enhancement, Copy-Move Forgery, Composite Splicing, Image Resampling, Dense Copy-Move, Glyph Clones, Text Lines, Halftone Screen, TruFor, Median Filtering, Illuminant Map, Dead/Hot Pixels, Stereogram Decoder, Shadows & Perspective, CFA Traces, Chromatic Aberration, Spectral Fingerprint, JPEG Dimples, Light Direction, Object Heights, Eye Highlights, Plane Rectification, Lens Distortion, Region Test, Blind Spots, Calibrated Scores, Processing History, Encoder Signature, Claims vs Evidence, Content Credentials, Hidden Data, Hidden Content, LSB Steganalysis, LSB Extraction, JPEG Steganalysis, Palette Steganalysis, Printer Tracking Dots, Invisible Watermark, PVD Steganalysis, BPCS Steganalysis
+not implemented (no window): Original Image
+errors: 0
+QThread: Destroyed while thread '' is still running
+exit 134

@@ -1,0 +1,2 @@
+Invalid SOS parameters for sequential JPEG
+tiles 3468 full 34 time 1561

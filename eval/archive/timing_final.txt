@@ -1,0 +1,95 @@
+This plugin does not support propagateSizeHints()
+startup 0.18s, load+initialize 0.15s, image (3000, 4000, 3)
+  tool    0.00s  Original Image
+  tool    0.17s  File Digest
+Sandboxing disabled by user.
+QRhiGles2: Failed to create temporary context
+QRhiGles2: Failed to create context
+Failed to create RHI for backend: OpenGL
+This plugin does not support createPlatformVulkanInstance
+QVulkanInstance: Failed to initialize Vulkan
+GBM is not supported with the current configuration and Vulkan is not available. Fallback to software rendering.
+[2993:3020:1208/123040.899024:ERROR:../../../qtwebengine/src/3rdparty/chromium/dbus/bus.cc:408] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+  tool    0.11s  Hex Editor
+  tool    0.17s  Header Structure
+GPUInfo not initialized on GpuInfoUpdate
+  tool    0.12s  EXIF Full Dump
+  tool    0.09s  Thumbnail Analysis
+  tool    0.12s  Geolocation data
+  tool    0.39s  Enhancing Magnifier
+  tool    1.29s  Channel Histogram
+  tool    0.08s  Global Adjustments
+  tool    0.75s  Reference Comparison
+  tool    0.74s  Luminance Gradient
+  tool    0.42s  Echo Edge Filter
+  tool    0.88s  Wavelet Threshold
+  tool    1.96s  Frequency Split
+  tool    0.34s  RGB/HSV Plots
+  tool    0.11s  Space Conversion
+  tool    3.51s  PCA Projection
+  tool    0.20s  Pixel Statistics
+  tool    0.12s  Signal Separation
+  tool    0.21s  Min/Max Deviation
+  tool    0.21s  Bit Plane Values
+  tool    1.93s  Wavelet Blocking
+/tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/time_tools.py:29: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  win.open_tool(item, None); app.processEvents()
+  tool    1.43s  Quality Estimation
+  tool    1.03s  Error Level Analysis
+  tool    0.29s  Multiple Compression
+  tool    3.84s  JPEG Ghost Maps
+  tool    0.61s  Contrast Enhancement
+  tool    0.04s  Copy-Move Forgery
+  tool  101.63s  Composite Splicing
+  tool    9.51s  Image Resampling
+  tool   20.13s  Median Filtering
+  tool    1.65s  Illuminant Map
+  tool    0.58s  Dead/Hot Pixels
+  tool    0.53s  Stereogram Decoder
+  tool    0.05s  Shadows & Perspective
+  tool    0.03s  Region Test
+  tool    3.89s  Processing History
+  tool    0.12s  Encoder Signature
+  tool    3.79s  Claims vs Evidence
+  tool    0.01s  Content Credentials
+ 101.63s  open   0.10  process 101.53  Composite Splicing
+  20.13s  open   0.06  process  20.07  Median Filtering
+   9.51s  open   2.94  process   6.57  Image Resampling
+   3.89s  open   3.89  process   0.00  Processing History
+   3.84s  open   3.84  process   0.01  JPEG Ghost Maps
+   3.79s  open   3.79  process   0.00  Claims vs Evidence
+   3.51s  open   3.51  process   0.00  PCA Projection
+   1.96s  open   1.96  process   0.00  Frequency Split
+   1.93s  open   1.15  process   0.78  Wavelet Blocking
+   1.65s  open   1.65  process   0.00  Illuminant Map
+   1.43s  open   1.43  process   0.00  Quality Estimation
+   1.29s  open   1.29  process   0.00  Channel Histogram
+   1.03s  open   1.03  process   0.00  Error Level Analysis
+   0.88s  open   0.88  process   0.00  Wavelet Threshold
+   0.75s  open   0.75  process   0.00  Reference Comparison
+   0.74s  open   0.74  process   0.00  Luminance Gradient
+   0.61s  open   0.04  process   0.58  Contrast Enhancement
+   0.58s  open   0.58  process   0.00  Dead/Hot Pixels
+   0.53s  open   0.53  process   0.00  Stereogram Decoder
+   0.42s  open   0.42  process   0.00  Echo Edge Filter
+   0.39s  open   0.39  process   0.00  Enhancing Magnifier
+   0.34s  open   0.34  process   0.00  RGB/HSV Plots
+   0.29s  open   0.29  process   0.00  Multiple Compression
+   0.21s  open   0.07  process   0.14  Min/Max Deviation
+   0.21s  open   0.21  process   0.00  Bit Plane Values
+   0.20s  open   0.20  process   0.00  Pixel Statistics
+   0.17s  open   0.17  process   0.00  Header Structure
+   0.17s  open   0.17  process   0.00  File Digest
+   0.12s  open   0.12  process   0.00  Geolocation data
+   0.12s  open   0.12  process   0.00  Encoder Signature
+   0.12s  open   0.12  process   0.00  EXIF Full Dump
+   0.12s  open   0.12  process   0.00  Signal Separation
+   0.11s  open   0.11  process   0.00  Space Conversion
+   0.11s  open   0.11  process   0.00  Hex Editor
+   0.09s  open   0.09  process   0.00  Thumbnail Analysis
+   0.08s  open   0.08  process   0.00  Global Adjustments
+   0.05s  open   0.05  process   0.00  Shadows & Perspective
+   0.04s  open   0.04  process   0.00  Copy-Move Forgery
+   0.03s  open   0.03  process   0.00  Region Test
+   0.01s  open   0.01  process   0.00  Content Credentials
+   0.00s  open   0.00  process   0.00  Original Image

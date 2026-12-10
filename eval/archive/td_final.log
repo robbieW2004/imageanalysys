@@ -1,0 +1,10 @@
+{'dpi': 600} pattern found 20/20, decoded 19, correct 19; clean page found 0/20 18s
+{'dpi': 600, 'rot': 1.5} pattern found 20/20, decoded 20, correct 20; clean page found 0/20 37s
+{'dpi': 600, 'rot': 90.7} pattern found 15/20, decoded 0, correct 0; clean page found 0/20 56s
+{'dpi': 600, 'rot': 180.4} pattern found 11/20, decoded 0, correct 0; clean page found 0/20 73s
+{'dpi': 600, 'q': 75} pattern found 1/20, decoded 0, correct 0; clean page found 0/20 90s
+{'dpi': 600, 'extra_yellow': True} pattern found 20/20, decoded 19, correct 19; clean page found 0/20 112s
+{'dpi': 1200, 'size_in': (1.5, 1.2)} pattern found 20/20, decoded 9, correct 9; clean page found 0/20 128s
+{'dpi': 600, 'yellow': 30} pattern found 20/20, decoded 16, correct 16; clean page found 0/20 147s
+{'dpi': 600, 'yellow': 20} pattern found 2/20, decoded 0, correct 0; clean page found 0/20 166s
+{'dpi': 300} pattern found 0/20, decoded 0, correct 0; clean page found 0/20 171s

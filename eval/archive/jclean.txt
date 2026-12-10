@@ -1,0 +1,15 @@
+Invalid SOS parameters for sequential JPEG
+('FujiFilm_FinePix4900Zoom.jpg', True, False, True, False, 0.116, -0.1)
+('FujiFilm_FinePix_X100.jpg', True, False, False, True, 0.072, 0.4)
+('FujiFilm_X10.jpg', True, False, False, True, 0.046, 0.38)
+('Nikon_D100.jpg', True, False, True, False, 0.102, 0.11)
+('Nikon_D300.jpg', True, False, True, False, 0.101, -0.78)
+('Nikon_D60.jpg', True, False, True, True, 0.289, 0.67)
+('Nikon_D750.jpg', True, False, True, False, 0.131, 0.06)
+('Nikon_D810.jpg', True, False, True, False, 0.104, 0.09)
+('Olympus_FE230-X790.jpg', True, False, True, False, 0.358, 0.29)
+('Panasonic_DMC-FZ18.jpg', True, False, False, True, 0.009, 0.39)
+('Pentax_645D.jpg', True, False, True, True, 0.098, 0.45)
+('Samsung_GT-I9300_(Galaxy_SIII).jpg', True, False, True, False, 0.08, 0.43)
+('Sony_DSC-H9.jpg', True, False, False, True, 0.01, 0.33)
+files 102 exact 101 js 0 f5 9 og 6

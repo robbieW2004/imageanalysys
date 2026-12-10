@@ -1,0 +1,40 @@
+n 31
+('pal clean', 'colour path') 0
+('pal', 'colour path', '', 0.05) 0
+('pal', 'colour path', '', 0.1) 1
+('pal', 'colour path', '', 0.25) 17
+('pal', 'colour path', '', 0.5) 31
+('pal', 'colour path', '', 1.0) 31
+('pal', 'colour path', 'pw', 0.05) 0
+('pal', 'colour path', 'pw', 0.1) 0
+('pal', 'colour path', 'pw', 0.25) 30
+('pal', 'colour path', 'pw', 0.5) 31
+('pal', 'colour path', 'pw', 1.0) 31
+('pal clean', 'luminance') 1
+('pal', 'luminance', '', 0.05) 1
+('pal', 'luminance', '', 0.1) 2
+('pal', 'luminance', '', 0.25) 14
+('pal', 'luminance', '', 0.5) 31
+('pal', 'luminance', '', 1.0) 31
+('pal', 'luminance', 'pw', 0.05) 1
+('pal', 'luminance', 'pw', 0.1) 2
+('pal', 'luminance', 'pw', 0.25) 31
+('pal', 'luminance', 'pw', 0.5) 31
+('pal', 'luminance', 'pw', 1.0) 31
+('lsb clean',) 1
+('stc', 0.05) 1
+('stc ok', 0.05) 31
+('lsbr', 0.05) 1
+('lsbm', 0.05) 1
+('stc', 0.1) 1
+('stc ok', 0.1) 31
+('lsbr', 0.1) 5
+('lsbm', 0.1) 1
+('stc', 0.2) 2
+('stc ok', 0.2) 31
+('lsbr', 0.2) 31
+('lsbm', 0.2) 1
+('stc', 0.4) 1
+('stc ok', 0.4) 31
+('lsbr', 0.4) 31
+('lsbm', 0.4) 4

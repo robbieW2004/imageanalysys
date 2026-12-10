@@ -1,0 +1,41 @@
+Apple_iPhone_4S.jpg      lines    5 sets [5] no solution
+Apple_iPhone_5.jpg       lines  107 sets [22, 13, 11] no solution
+Apple_iPhone_6.jpg       lines   10 sets [5, 4] no solution
+Apple_iPhone_6_plus.jpg  lines  530 sets [57, 42, 40] no solution
+Canon_EOS-1DS_(after_Noi lines   39 sets [13, 20, 4] no solution
+Canon_EOS-1D_Mark_III_(v lines  134 sets [60, 27, 12] free 0 f 9300±1381 off 0.0% tail None OFF 0 ratio None 
+Canon_EOS_1000D.jpg      lines   92 sets [77, 5] no solution
+Canon_EOS_100D.jpg       lines    3 sets [] no solution
+Canon_EOS_20D_(1).jpg    lines   76 sets [10, 7, 6] free 1 f 335±5 off 7.5% tail 0.0 OFF 1 ratio None 
+Canon_EOS_20D_(2).jpg    lines   87 sets [29, 18, 7] no solution
+Canon_EOS_20D_(3).jpg    lines  105 sets [45, 16, 15] free 1 f 6213±183 off 82.7% tail 0.0 OFF 1 ratio None 
+Canon_EOS_30D_(4).jpg    lines   10 sets [4] no solution
+Canon_EOS_350D.jpg       lines   85 sets [16, 12, 10] free 0 f 179±80 off 0.0% tail None OFF 0 ratio None 
+Canon_EOS_450D.jpg       lines  191 sets [55, 35, 31] no solution
+Canon_EOS_5D.jpg         lines   34 sets [5, 5, 4] no solution
+Canon_EOS_5D_Mark_II.jpg lines   49 sets [39, 9] no solution
+Canon_EOS_5D_Mark_III.jp lines   41 sets [29, 8, 4] no solution
+Canon_EOS_600D.jpg       lines    7 sets [] no solution
+Canon_EOS_60D.jpg        lines    4 sets [] no solution
+Canon_EOS_70D.jpg        lines    6 sets [] no solution
+Canon_EOS_Kiss_X6i.jpg   lines   28 sets [8, 5, 4] free 0 f 131±117 off 0.0% tail None OFF 0 ratio None 
+Canon_EOS_REBEL_SL1.jpg  lines    0 sets [] no solution
+Canon_EOS_REBEL_T2i.jpg  lines   56 sets [16, 9, 6] no solution
+FujiFilm_FinePix4900Zoom lines   24 sets [6, 5] free 0 f 948±6 off 0.0% tail None OFF 0 ratio None 
+FujiFilm_FinePixS5500.jp lines   30 sets [22, 5] no solution
+FujiFilm_FinePix_F40fd.j lines   17 sets [7] no solution
+FujiFilm_FinePix_X100.jp lines   84 sets [45, 35] no solution
+FujiFilm_FinePix_XP60.jp lines   46 sets [10, 9, 4] free 1 f 1958±137 off 16.4% tail 0.0 OFF 1 ratio None 
+FujiFilm_X10.jpg         lines   20 sets [5, 4] free 0 f 5171±249 off 0.0% tail None OFF 0 ratio None 
+Nikon_D100.jpg           lines   77 sets [15, 27, 14] no solution
+Nikon_D300.jpg           lines    0 sets [] no solution
+Nikon_D3100.jpg          lines    5 sets [] no solution
+Nikon_D3300.jpg          lines   76 sets [8, 7, 7] no solution
+Nikon_D40.jpg            lines  448 sets [334, 62, 39] free 1 f 3236±59 off 9.0% tail 0.024 OFF 0 ratio 0.99 consistent
+Nikon_D60.jpg            lines    6 sets [6] no solution
+Nikon_D610.jpg           lines   64 sets [30, 17, 8] no solution
+Nikon_D70.jpg            lines   36 sets [6, 6, 5] no solution
+Nikon_D7000.jpg          lines  204 sets [120, 38, 23] no solution
+Nikon_D750.jpg           lines   17 sets [10] no solution
+Nikon_D810.jpg           lines   40 sets [9, 7, 6] no solution
+Nikon_D90.jpg            lines   19 sets [12, 7] no solution

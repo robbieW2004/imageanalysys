@@ -1,0 +1,18 @@
+== gray 90
+clean: screen found 36/36; pages with a false mark 1, false blocks 2
+digital: screen found 36/36; region found 32/36, pages with marks elsewhere 1
+foreign: screen found 36/36; region found 25/36, pages with marks elsewhere 0
+blur: screen found 36/36; region found 30/36, pages with marks elsewhere 1
+natural photos: screen 'found' in 0/36; 161s
+== gray 75
+clean: screen found 36/36; pages with a false mark 1, false blocks 2
+digital: screen found 36/36; region found 32/36, pages with marks elsewhere 1
+foreign: screen found 36/36; region found 15/36, pages with marks elsewhere 0
+blur: screen found 36/36; region found 33/36, pages with marks elsewhere 1
+natural photos: screen 'found' in 0/36; 150s
+== colour 90
+clean: screen found 36/36; pages with a false mark 2, false blocks 20
+digital: screen found 36/36; region found 23/36, pages with marks elsewhere 2
+foreign: screen found 36/36; region found 26/36, pages with marks elsewhere 1
+blur: screen found 36/36; region found 26/36, pages with marks elsewhere 2
+natural photos: screen 'found' in 0/36; 219s

@@ -1,0 +1,9 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest, got /tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/../scratchpad/venv_latest
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/venv_latest, got /tmp/claude-0/-home-user-imageanalysys/e7893218-2e0c-5dcc-94d6-ed531227a839/scratchpad/../scratchpad/venv_latest
+Apple_iPhone_5.jpg       clean  0.00% | s96 a  0 x1.05 q75 hit 0.65 src 0.68 tex 0.97 other 0.00% pairs 2 [0, 0] 10.9s tot 21s
+Apple_iPhone_6_plus.jpg  clean  0.00% | s128 a 60 x1.0 q95 hit 0.77 src 0.64 tex 1.00 other 0.00% pairs 2 [60, 60] 11.0s tot 22s
+Canon_EOS-1D_Mark_III_(v clean  0.00% | s128 a  0 x1.0 q85 hit 0.77 src 0.80 tex 0.95 other 0.00% pairs 2 [0, 0] 9.5s tot 20s
+Canon_EOS_100D.jpg       clean  0.00% | s96 a 10 x1.0 q85 hit 0.80 src 0.76 tex 1.00 other 0.00% pairs 2 [10, 10] 12.3s tot 24s
+Canon_EOS_20D_(2).jpg    clean  0.00% | s64 a  0 x1.0 q95 hit 0.00 src 0.00 tex 0.88 other 0.00% pairs 0 [] 9.1s tot 19s
+Canon_EOS_30D_(4).jpg    clean  0.00% | s96 a180 x1.05 q75 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 10.8s tot 20s
+Canon_EOS_450D.jpg       clean  0.00% | s64 a 60 x1.0 q75 hit 0.00 src 0.00 tex 0.94 other 0.00% pairs 0 [] 9.7s tot 21s

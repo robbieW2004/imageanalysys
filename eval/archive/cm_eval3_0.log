@@ -1,0 +1,20 @@
+Apple_iPhone_4S.jpg      clean  0.00% | s64 a  0 x1.05 q85 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 10.7s tot 21s
+Apple_iPhone_6.jpg       clean  0.00% | s96 a  0 x1.0 q75 hit 0.78 src 0.77 tex 1.00 other 0.00% pairs 2 [0, 0] 11.6s tot 22s
+Canon_EOS-1DS_(after_Noi clean  0.00% | s128 a 10 x1.0 q85 hit 0.75 src 0.75 tex 1.00 other 0.00% pairs 2 [10, 10] 8.7s tot 17s
+Canon_EOS_1000D.jpg      clean  0.00% | s128 a  0 x1.0 q75 hit 0.76 src 0.78 tex 1.00 other 0.00% pairs 2 [0, 0] 10.7s tot 22s
+Canon_EOS_20D_(1).jpg    clean  0.00% | s128 a 90 x1.05 q85 hit 0.76 src 0.71 tex 1.00 other 0.00% pairs 2 [90, 90] 13.2s tot 26s
+Canon_EOS_20D_(3).jpg    clean  0.25% | s64 a 30 x1.05 q85 hit 0.00 src 0.00 tex 0.60 other 0.00% pairs 0 [] 10.9s tot 22s
+Canon_EOS_350D.jpg       clean  0.00% | s128 a  0 x1.0 q75 hit 0.77 src 0.81 tex 1.00 other 0.00% pairs 2 [0, 0] 9.8s tot 19s
+Canon_EOS_5D.jpg         clean  0.00% | s128 a 30 x1.05 q95 hit 0.30 src 0.40 tex 0.94 other 0.20% pairs 3 [30, 34, 30] 10.2s tot 21s
+Canon_EOS_5D_Mark_III.jp clean  0.00% | s64 a 30 x1.0 q95 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 8.6s tot 19s
+Canon_EOS_60D.jpg        clean  0.00% | s96 a180 x1.05 q95 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 11.3s tot 24s
+Canon_EOS_Kiss_X6i.jpg   clean  0.00% | s96 a 10 x1.05 q85 hit 0.67 src 0.70 tex 0.99 other 0.00% pairs 2 [10, 10] 10.5s tot 21s
+Canon_EOS_REBEL_T2i.jpg  clean  0.00% | s128 a 10 x1.05 q95 hit 0.48 src 0.34 tex 0.67 other 0.00% pairs 2 [10, 10] 9.9s tot 19s
+FujiFilm_FinePixS5500.jp clean  1.12% | s64 a 30 x1.05 q75 hit 0.00 src 0.00 tex 0.44 other 0.68% pairs 2 [171, 21] 7.4s tot 15s
+FujiFilm_FinePix_X100.jp clean  0.22% | s64 a 90 x1.0 q85 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 9.6s tot 19s
+FujiFilm_X10.jpg         clean  0.00% | s64 a  0 x1.05 q95 hit 0.71 src 0.00 tex 1.00 other 0.00% pairs 1 [0] 10.8s tot 23s
+Nikon_D300.jpg           clean  0.00% | s64 a 30 x1.0 q95 hit 0.00 src 0.00 tex 1.00 other 0.00% pairs 0 [] 11.1s tot 23s
+Nikon_D3300.jpg          clean  0.00% | s128 a  0 x1.0 q85 hit 0.82 src 0.86 tex 1.00 other 0.00% pairs 2 [0, 0] 12.5s tot 27s
+Nikon_D60.jpg            clean  0.00% | s96 a 90 x1.0 q95 hit 0.74 src 0.73 tex 1.00 other 0.00% pairs 2 [90, 90] 12.6s tot 24s
+Nikon_D70.jpg            clean  0.00% | s96 a 30 x1.0 q75 hit 0.00 src 0.00 tex 0.46 other 0.00% pairs 0 [] 11.3s tot 23s
+Nikon_D750.jpg           clean  0.00% | s96 a  0 x1.0 q75 hit 0.74 src 0.75 tex 1.00 other 0.00% pairs 2 [0, 0] 11.1s tot 22s
