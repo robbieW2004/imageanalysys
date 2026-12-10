@@ -623,7 +623,7 @@
   "folder": "gen",
   "repository": "https://github.com/comfyanonymous/ComfyUI_examples",
   "commit": "f9431bb000ce792094ff345446e22cac1ea6cef3",
-  "note": "ComfyUI example outputs; flux, hidream, sd3.5, sdxl, the yosemite inpaint and the esrgan upscale are generator outputs, the others are workflow screenshots",
+  "note": "ComfyUI example files: flux, hidream, sd3.5 and sdxl outputs, the esrgan upscale, workflow screenshots with embedded recipes (controlnet, img2img, inpaint), and yosemite_inpaint_example.png, which is the inpainting input: a photo with part erased to alpha in GIMP, not a generator output",
   "files": [
    {
     "name": "controlnet_controlnet_example.png",

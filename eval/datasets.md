@@ -17,7 +17,7 @@ names below.
 | Folder | Files | Source | Used as |
 |---|---|---|---|
 | `cam/real` | 102 JPEGs, one per camera model (Apple, Canon, Nikon, Olympus, Panasonic, Samsung and others; 0.3 to 28 MP, several MPO) | [drewnoakes/metadata-extractor-images](https://github.com/drewnoakes/metadata-extractor-images) at commit `7b56b649`, the `jpg/` folder, spaces in names replaced by underscores | clean camera originals: false alarm rates, covers for hiding, sources for simulated forgeries, training photos of the trained steganalysis models |
-| `gen` | 9 PNGs | [comfyanonymous/ComfyUI_examples](https://github.com/comfyanonymous/ComfyUI_examples) at commit `f9431bb0`, named `<folder>_<file>` | generator outputs (flux, hidream, sd3.5, sdxl, yosemite inpaint, esrgan upscale) and workflow screenshots with embedded ComfyUI recipes |
+| `gen` | 9 PNGs | [comfyanonymous/ComfyUI_examples](https://github.com/comfyanonymous/ComfyUI_examples) at commit `f9431bb0`, named `<folder>_<file>` | generator outputs (flux, hidream, sd3.5, sdxl, esrgan upscale), workflow screenshots with embedded ComfyUI recipes, and the inpainting input `yosemite_inpaint_example.png` (a photo with part erased to alpha in GIMP, not generated) |
 | `bench_src` | 6 PNGs | scikit-image sample images (astronaut, chelsea, coffee, immunohistochemistry, retina, rocket), written from the installed package | sources of the forgery benchmark (`python -m gui.sherloq_app.bench generate`) |
 
 Two camera photos are not what their names suggest: the Panasonic DMC-LX7

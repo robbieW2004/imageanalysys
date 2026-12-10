@@ -9,6 +9,7 @@ Status:
 * **archived**: script and saved output are both here.
 * **script only**: the script is here, its output was printed to the
   terminal and not saved; rerunning it regenerates the numbers.
+* **maintained**: a portable script in `eval/` writes its results to `eval/results/`.
 * **not preserved**: the measurement was run inline (a one off command) or
   its script was not kept; it must be rewritten as a maintained evaluation.
 
@@ -17,10 +18,10 @@ Status:
 | README entry | Status | Scripts | Saved output |
 |---|---|---|---|
 | Donor Search | archived | `pv_eval.py` | `pv_eval_15.txt`, `pv_eval_15b.txt` |
-| XMP Edit History | not preserved | | |
-| Generator Metadata | not preserved (negatives listed in `realfiles.txt`) | | |
+| XMP Edit History | maintained | `eval/eval_xmp_history.py` | `eval/results/xmp_history.json` |
+| Generator Metadata | maintained for the ComfyUI files and camera photos; the 400 extra PNG negatives (`realfiles.txt`) cannot be rebuilt | `eval/eval_gen_metadata.py` | `eval/results/gen_metadata.json` |
 | Embedded Media | archived | `emb_eval.py`, `emb_fp.py`, `emb_t.py` | `emb_eval.txt`, `emb_eval.json` |
-| Device Identifiers | not preserved | | |
+| Device Identifiers | maintained | `eval/eval_identifiers.py` | `eval/results/identifiers.json` |
 | Noise Level Function | archived | `nlf_eval.py`, `nlf_clean.py`, `nlf_forge.py`, `nlf_lib.py` | `nlf_clean*.log` |
 | JPEG Compatibility | archived | `jc_eval.py`, `jc_eval80.py` | `jc_eval.log`, `jc_rows*.txt` |
 | Dense Copy-Move | archived | `cm_eval2.py`, `cm_fp.py`, `cm_fp2.py`, `cm_lib*.py` | `cm_eval*.log`, `cm_eval3_all.txt`, `cm_eval4_all.txt`, `cm_eval4_rows.txt` |
@@ -30,7 +31,7 @@ Status:
 | Illuminant Map | archived | `illum_validate.py`, `illum_sweep.py`, benchmark CLI | `bench_relight_out/summary.md` |
 | Shadows & Perspective | script only | `in_eval.py` (focal length, principal point), `sun_e2e.py`, `geo_e2e.py` | |
 | Light Direction | script only | `lt_eval.py` | |
-| Object Heights | not preserved | | |
+| Object Heights | covered by tests | `tests/test_heights.py` (3 cm accuracy, a person pasted 35% too large is flagged) | |
 | Plane Rectification | script only | `pl_eval.py` | |
 | Lens Distortion | script only | `ld_eval.py`, `ld_z.py` | |
 | Blur & Sharpness | archived | benchmark CLI, `blur_diag*.py` | `bench_blur_out/summary.md`, `bench_blur_out2/summary.md` |
@@ -66,12 +67,19 @@ Status:
 | Content Credentials | `c2pa_work/*.py` | |
 | Text Steganography | `txt_eval.py` | |
 | LSB Steganalysis | `lsb_exp.py`, `rs_exp.py`, `spa_exp.py`, `lsbm_proto.py` | |
-| Generated region localization (not shipped) | `ml/gen_exp.py`, `ml/gen_loc.py`, `ml/gen_loc_eval.py`, `ml/gen_blind.py` | `ml/gen_loc_eval.txt`, `ml/gen_blind.txt` |
+| Generated region localization (not shipped; the "yosemite" rows used the GIMP edited inpainting input, not a generator output, and are invalid) | `ml/gen_exp.py`, `ml/gen_loc.py`, `ml/gen_loc_eval.py`, `ml/gen_blind.py` | `ml/gen_loc_eval.txt`, `ml/gen_blind.txt` |
 | Install on Python 3.11 to 3.14 | | `lock*.txt`, `venv311_install.txt`, `suite313.txt` |
 | Timing and memory | `time_tools.py`, `leak_check.py` | `timing_*.txt` |
 
 ## Gaps
 
-Rewrite as maintained evaluations first: Device Identifiers, XMP Edit
-History, Generator Metadata, Object Heights (no script), then the entries
-marked script only (rerun and save the output).
+All four measurements that had no script are now maintained evaluations or
+tests. Still to port from the archive into maintained scripts (portable
+paths, results saved under `eval/results/`): first the entries marked
+script only, whose numbers exist nowhere but in the README, then the
+archived ones, newest first.
+
+Run a maintained evaluation with the dataset root built by
+`eval/fetch_datasets.py`:
+
+    python eval/eval_xmp_history.py DATA

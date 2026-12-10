@@ -1,0 +1,2553 @@
+{
+ "evaluation": "identifiers",
+ "commit": "6df62c2",
+ "python": "3.14.6",
+ "platform": "Linux",
+ "seconds": 2.2,
+ "summary": {
+  "photos": 102,
+  "seconds": 2.2,
+  "files_with_category": {
+   "Firmware and software": 96,
+   "Lens": 27,
+   "Picture and document IDs": 20,
+   "Person": 11,
+   "Camera body": 59,
+   "Counters": 30
+  },
+  "identifiers_per_category": {
+   "Firmware and software": 150,
+   "Lens": 47,
+   "Picture and document IDs": 37,
+   "Person": 20,
+   "Camera body": 78,
+   "Counters": 49
+  },
+  "shared_values": [
+   {
+    "tag": "Artist",
+    "value": "Drew Noakes",
+    "files": [
+     "Panasonic_DMC-LX3_(Lumix).jpg",
+     "Panasonic_Lumix_DMC-LX7.jpg"
+    ]
+   }
+  ],
+  "counter_order_conflicts": 0
+ },
+ "rows": [
+  {
+   "file": "Apple_iPhone_4S.jpg",
+   "make_model": "Apple iPhone 4S",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "5.1.1"
+    ]
+   ]
+  },
+  {
+   "file": "Apple_iPhone_5.jpg",
+   "make_model": "Apple iPhone 5",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "6.0"
+    ]
+   ]
+  },
+  {
+   "file": "Apple_iPhone_6.jpg",
+   "make_model": "Apple iPhone 6",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "8.0"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "iPhone 6 back camera 4.15mm f/2.2"
+    ]
+   ]
+  },
+  {
+   "file": "Apple_iPhone_6_plus.jpg",
+   "make_model": "Apple iPhone 6 Plus",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "8.1"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "iPhone 6 Plus back camera 4.15mm f/2.2"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "8.1"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DocumentID",
+     "5296B4279F4B71097A9D203AABADC256"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:OriginalDocumentID",
+     "5296B4279F4B71097A9D203AABADC256"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:InstanceID",
+     "xmp.iid:7319fb76-5d50-4f74-aa39-297c2cce221f"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS-1DS_(after_Noise_Ninja).jpg",
+   "make_model": "Canon Canon EOS-1DS",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Noise Ninja 2"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS-1D_Mark_III_(via_Adobe_Lightroom).jpg",
+   "make_model": "Canon Canon EOS-1D Mark III",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Adobe Photoshop Lightroom"
+    ],
+    [
+     "Person",
+     "IFD0:Copyright",
+     "iptc copyright-copyright"
+    ],
+    [
+     "Person",
+     "IPTC:By-line",
+     "iptc creator-creator"
+    ],
+    [
+     "Person",
+     "IPTC:CopyrightNotice",
+     "iptc copyright-copyright"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "Adobe Photoshop Lightroom"
+    ],
+    [
+     "Camera body",
+     "XMP-aux:SerialNumber",
+     "556769"
+    ],
+    [
+     "Firmware and software",
+     "XMP-aux:Firmware",
+     "1.2.3"
+    ],
+    [
+     "Person",
+     "XMP-dc:Creator",
+     "iptc creator-creator"
+    ],
+    [
+     "Person",
+     "XMP-dc:Rights",
+     "iptc copyright-copyright"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_1000D.jpg",
+   "make_model": "Canon Canon EOS 1000D",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.3"
+    ],
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "0330100138"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.0.3"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "38"
+    ],
+    [
+     "Lens",
+     "Canon:LensModel",
+     "EF-S18-55mm f/3.5-5.6 IS"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "K0024263"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_100D.jpg",
+   "make_model": "Canon Canon EOS 100D",
+   "identifiers": [
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "009090000482"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "EF-S18-135mm f/3.5-5.6 IS STM"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensSerialNumber",
+     "0000005f1a"
+    ],
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 4.3.0"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "HA0022413"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_20D_(1).jpg",
+   "make_model": "Canon Canon EOS 20D",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware 1.0.2"
+    ],
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "0330113864"
+    ],
+    [
+     "Counters",
+     "Canon:FileNumber",
+     "793-9390"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_20D_(2).jpg",
+   "make_model": "Canon Canon EOS 20D",
+   "identifiers": [
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "0730407016"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_20D_(3).jpg",
+   "make_model": "Canon Canon EOS 20D",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware 1.0.5"
+    ],
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "0320116738"
+    ],
+    [
+     "Counters",
+     "Canon:FileNumber",
+     "103-0330"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_30D_(4).jpg",
+   "make_model": "Canon Canon EOS 30D",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware 1.0.4"
+    ],
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "0930605213"
+    ],
+    [
+     "Counters",
+     "Canon:FileNumber",
+     "137-1761"
+    ],
+    [
+     "Lens",
+     "Canon:LensModel",
+     "EF75-300mm f/4-5.6"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "F0232643"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_350D.jpg",
+   "make_model": "Canon Canon EOS 350D DIGITAL",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 00.00"
+    ],
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "1430726594"
+    ],
+    [
+     "Counters",
+     "Canon:FileNumber",
+     "146-4651"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_450D.jpg",
+   "make_model": "Canon Canon EOS 450D",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.4"
+    ],
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "0330103043"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.0.4"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "3876"
+    ],
+    [
+     "Lens",
+     "Canon:LensModel",
+     "EF70-200mm f/2.8L IS USM"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "KFFFFFFF"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_5D.jpg",
+   "make_model": "Canon Canon EOS 5D",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Digital Photo Professional"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_5D_Mark_II.jpg",
+   "make_model": "Canon Canon EOS 5D Mark II",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.6"
+    ],
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "0230106520"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.0.6"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "1954"
+    ],
+    [
+     "Lens",
+     "Canon:LensModel",
+     "EF28-300mm f/3.5-5.6L IS USM"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber2",
+     "N046801"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_5D_Mark_III.jpg",
+   "make_model": "Canon Canon EOS 5D Mark III",
+   "identifiers": [
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "022021005794"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "EF24-105mm f/4L IS USM"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensSerialNumber",
+     "000016682c"
+    ],
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.7"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.0.7"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "5659"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex2",
+     "8"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber2",
+     "AD0083149"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_600D.jpg",
+   "make_model": "Canon Canon EOS 600D",
+   "identifiers": [
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "033011000731"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "EF-S18-135mm f/3.5-5.6 IS"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensSerialNumber",
+     "0000102549"
+    ],
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.0"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.0.0"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "7599"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "ZA0028037"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_60D.jpg",
+   "make_model": "Canon Canon EOS 60D",
+   "identifiers": [
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "0330109202"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "EF-S15-85mm f/3.5-5.6 IS USM"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensSerialNumber",
+     "00002000f3"
+    ],
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.5"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.0.5"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "1742"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "WA0031645"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_70D.jpg",
+   "make_model": "Canon Canon EOS 70D",
+   "identifiers": [
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "073024014625"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "105mm"
+    ],
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.1.1"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.1.1"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "375"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "FA0577506"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_Kiss_X6i.jpg",
+   "make_model": "Canon Canon EOS Kiss X6i",
+   "identifiers": [
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "033021006685"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "EF-S18-135mm f/3.5-5.6 IS"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensSerialNumber",
+     "00001027b4"
+    ],
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.1"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.0.1"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "8"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "DA0083936"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_REBEL_SL1.jpg",
+   "make_model": "Canon Canon EOS REBEL SL1",
+   "identifiers": [
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "012070143361"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "EF-S18-55mm f/3.5-5.6 IS STM"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensSerialNumber",
+     "0000000c2e"
+    ],
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.0"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "HA0201362"
+    ],
+    [
+     "Lens",
+     "XMP-aux:LensID",
+     "4146"
+    ],
+    [
+     "Firmware and software",
+     "XMP-aux:Firmware",
+     "1.0.0"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DocumentID",
+     "7D38027261E5CE342B878D1C454C2633"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:OriginalDocumentID",
+     "7D38027261E5CE342B878D1C454C2633"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:InstanceID",
+     "xmp.iid:739e50ce-e38e-4eb4-b5b1-71a0530b349a"
+    ]
+   ]
+  },
+  {
+   "file": "Canon_EOS_REBEL_T2i.jpg",
+   "make_model": "Canon Canon EOS REBEL T2i",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Microsoft Windows Photo Viewer 6.1.7600.16385"
+    ],
+    [
+     "Firmware and software",
+     "Canon:CanonFirmwareVersion",
+     "Firmware Version 1.0.8"
+    ],
+    [
+     "Camera body",
+     "Canon:SerialNumber",
+     "0422230245"
+    ],
+    [
+     "Firmware and software",
+     "Canon:FirmwareVersion",
+     "1.0.8"
+    ],
+    [
+     "Counters",
+     "Canon:FileIndex",
+     "3416"
+    ],
+    [
+     "Lens",
+     "Canon:LensModel",
+     "EF50mm f/1.8 II"
+    ],
+    [
+     "Camera body",
+     "Canon:InternalSerialNumber",
+     "VA0128626"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "Microsoft Windows Photo Viewer 6.1.7600.16385"
+    ]
+   ]
+  },
+  {
+   "file": "FujiFilm_FinePix4900Zoom.jpg",
+   "make_model": "FUJIFILM FinePix4900ZOOM",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Digital Camera FinePix4900ZOOM Ver1.00"
+    ]
+   ]
+  },
+  {
+   "file": "FujiFilm_FinePixS5500.jpg",
+   "make_model": "FUJIFILM FinePix S5500",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Digital Camera FinePix S5500   Ver1.00"
+    ]
+   ]
+  },
+  {
+   "file": "FujiFilm_FinePix_F40fd.jpg",
+   "make_model": "FUJIFILM FinePix F40fd",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Digital Camera FinePix F40fd   Ver1.01"
+    ],
+    [
+     "Camera body",
+     "FujiFilm:InternalSerialNumber",
+     "FC  A3115393     Y-1353 2007:07:31 962330313C44"
+    ]
+   ]
+  },
+  {
+   "file": "FujiFilm_FinePix_X100.jpg",
+   "make_model": "FUJIFILM FinePix X100",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Digital Camera FinePix X100 Ver1.10"
+    ],
+    [
+     "Camera body",
+     "FujiFilm:InternalSerialNumber",
+     "FPX 20892021     Y-6224 2011:08:17 F28030116F5A"
+    ]
+   ]
+  },
+  {
+   "file": "FujiFilm_FinePix_XP60.jpg",
+   "make_model": "FUJIFILM FinePix XP60",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Microsoft Windows Photo Viewer 6.1.7600.16385"
+    ],
+    [
+     "Camera body",
+     "FujiFilm:InternalSerialNumber",
+     "Y-26601 2013:01:04 12253NN00490"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "Microsoft Windows Photo Viewer 6.1.7600.16385"
+    ]
+   ]
+  },
+  {
+   "file": "FujiFilm_X10.jpg",
+   "make_model": "FUJIFILM X10",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Digital Camera X10 Ver2.00"
+    ],
+    [
+     "Camera body",
+     "FujiFilm:InternalSerialNumber",
+     "FPX 21380391     Y10223 2012:10:16 0D2030210470"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D100.jpg",
+   "make_model": "NIKON CORPORATION NIKON D100",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.2.00"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D300.jpg",
+   "make_model": "NIKON CORPORATION NIKON D300",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.10"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "3064687"
+    ],
+    [
+     "Firmware and software",
+     "Nikon:FirmwareVersion",
+     "1.10B"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "7206"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "7061"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D3100.jpg",
+   "make_model": "NIKON CORPORATION NIKON D3100",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.00"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "6107872"
+    ],
+    [
+     "Firmware and software",
+     "Nikon:FirmwareVersion",
+     "1.00g"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "395"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "0054"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D3300.jpg",
+   "make_model": "NIKON CORPORATION NIKON D3300",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.00"
+    ],
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "3000205"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "18.0-55.0 mm f/3.5-5.6"
+    ],
+    [
+     "Firmware and software",
+     "Nikon:FirmwareVersion",
+     "1.00"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "156"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "0114"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "Ver.1.00"
+    ],
+    [
+     "Counters",
+     "XMP-aux:ImageNumber",
+     "156"
+    ],
+    [
+     "Lens",
+     "XMP-aux:LensID",
+     "162"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DocumentID",
+     "5B5C8FE12502D95C276314F22B36AE34"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:OriginalDocumentID",
+     "5B5C8FE12502D95C276314F22B36AE34"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:InstanceID",
+     "xmp.iid:c2ec18fd-c3c8-44fb-bc38-7337ed425dad"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D40.jpg",
+   "make_model": "NIKON CORPORATION NIKON D40",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.00"
+    ],
+    [
+     "Person",
+     "IFD0:Artist",
+     "Phil Askey"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "6006078"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "1204"
+    ],
+    [
+     "Person",
+     "XMP-dc:Creator",
+     "Phil Askey"
+    ],
+    [
+     "Person",
+     "IPTC:By-line",
+     "Phil Askey"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D60.jpg",
+   "make_model": "NIKON CORPORATION NIKON D60",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:ProcessingSoftware",
+     "Windows Photo Editor 10.0.10011.16384"
+    ],
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Windows Photo Editor 10.0.10011.16384"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "6114551"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "10517"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "0076"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "Windows Photo Editor 10.0.10011.16384"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D610.jpg",
+   "make_model": "NIKON CORPORATION NIKON D610",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.00"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "3002603"
+    ],
+    [
+     "Firmware and software",
+     "Nikon:FirmwareVersion",
+     "1.00b"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "2221"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "4660"
+    ],
+    [
+     "Counters",
+     "XMP-aux:ImageNumber",
+     "4660"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D70.jpg",
+   "make_model": "NIKON CORPORATION NIKON D70",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Nikon Transfer 6.2.1 W"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "No= 00002539"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "5062"
+    ],
+    [
+     "Person",
+     "IPTC:By-line",
+     "Drew Noakes"
+    ],
+    [
+     "Person",
+     "IPTC:CopyrightNotice",
+     "http://drewnoakes.com"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D7000.jpg",
+   "make_model": "NIKON CORPORATION NIKON D7000",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.00"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "3003516"
+    ],
+    [
+     "Firmware and software",
+     "Nikon:FirmwareVersion",
+     "1.00d"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "1864"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "2652"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D750.jpg",
+   "make_model": "NIKON CORPORATION NIKON D750",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.00"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "3002598"
+    ],
+    [
+     "Firmware and software",
+     "Nikon:FirmwareVersion",
+     "1.00f"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "4536"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "0016"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "NIKON D750 Ver.1.00"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D810.jpg",
+   "make_model": "NIKON CORPORATION NIKON D810",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.00"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "3000311"
+    ],
+    [
+     "Firmware and software",
+     "Nikon:FirmwareVersion",
+     "1.00d"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "1336"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "8630"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "NIKON D810 Ver.1.00"
+    ]
+   ]
+  },
+  {
+   "file": "Nikon_D90.jpg",
+   "make_model": "NIKON CORPORATION NIKON D90",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.00"
+    ],
+    [
+     "Camera body",
+     "Nikon:SerialNumber",
+     "2188172"
+    ],
+    [
+     "Firmware and software",
+     "Nikon:FirmwareVersion",
+     "1.00i"
+    ],
+    [
+     "Counters",
+     "Nikon:ShutterCount",
+     "4044"
+    ],
+    [
+     "Counters",
+     "Nikon:FileNumber",
+     "0015"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_C40Z.jpg",
+   "make_model": "OLYMPUS OPTICAL CO.,LTD C40Z,D40Z",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "v553p-73"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_E-10.jpg",
+   "make_model": "OLYMPUS OPTICAL CO.,LTD E-10",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "42-0119"
+    ],
+    [
+     "Camera body",
+     "Olympus:CameraID",
+     "E-10"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "1013117"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_E-20.jpg",
+   "make_model": "OLYMPUS OPTICAL CO.,LTD E-20,E-20N,E-20P",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "29-1102"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "203001592"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_E-M1.jpg",
+   "make_model": "OLYMPUS IMAGING CORP. E-M1",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Version 1.0"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "OLYMPUS M.75mm F1.8"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "BHP200301"
+    ],
+    [
+     "Camera body",
+     "Olympus:InternalSerialNumber",
+     "4151307000218001"
+    ],
+    [
+     "Firmware and software",
+     "Olympus:BodyFirmwareVersion",
+     "1.004"
+    ],
+    [
+     "Lens",
+     "Olympus:LensSerialNumber",
+     "342011126"
+    ],
+    [
+     "Lens",
+     "Olympus:LensFirmwareVersion",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_E-M5.jpg",
+   "make_model": "OLYMPUS IMAGING CORP. E-M5",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Version 1.1"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "OLYMPUS M.12-50mm F3.5-6.3"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "BEK504808"
+    ],
+    [
+     "Camera body",
+     "Olympus:InternalSerialNumber",
+     "4138204013716001"
+    ],
+    [
+     "Firmware and software",
+     "Olympus:BodyFirmwareVersion",
+     "1.1"
+    ],
+    [
+     "Lens",
+     "Olympus:LensSerialNumber",
+     "ABP227709"
+    ],
+    [
+     "Lens",
+     "Olympus:LensFirmwareVersion",
+     "1.101"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_FE230-X790.jpg",
+   "make_model": "OLYMPUS IMAGING CORP. FE230/X790",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Version 1.0"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "Adobe Photoshop Lightroom"
+    ],
+    [
+     "Camera body",
+     "XMP-aux:SerialNumber",
+     "000K79K13272"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_S760.jpg",
+   "make_model": "OLYMPUS IMAGING CORP. u760,S760",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Version 1.0"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "C85519098"
+    ],
+    [
+     "Camera body",
+     "Olympus:InternalSerialNumber",
+     "0171703025132001"
+    ],
+    [
+     "Firmware and software",
+     "Olympus:BodyFirmwareVersion",
+     "1.002"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_SH-1.jpg",
+   "make_model": "OLYMPUS IMAGING CORP. SH-1",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Version 1.0"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "000JQ6201467"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_SP-100EE.jpg",
+   "make_model": "OLYMPUS IMAGING CORP. SP-100EE",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Version 1.0"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "000JQ0201431"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_SP-320.jpg",
+   "make_model": "OLYMPUS IMAGING CORP. SP320",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Version 1.0"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "000J76206192"
+    ],
+    [
+     "Firmware and software",
+     "Olympus:Firmware",
+     "e72"
+    ]
+   ]
+  },
+  {
+   "file": "Olympus_TG-850.jpg",
+   "make_model": "OLYMPUS IMAGING CORP. TG-850",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Version 1.0"
+    ],
+    [
+     "Camera body",
+     "Olympus:SerialNumber",
+     "000JPT201434"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_DMC-FZ18.jpg",
+   "make_model": "Panasonic DMC-FZ18",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.0"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.0.1.17"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(S06) 2007:06:21 no. 0122"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_DMC-GF7.jpg",
+   "make_model": "Panasonic DMC-GF7",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.0.2"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.0.2.0"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(X05) 2014:12:06 no. 0005"
+    ],
+    [
+     "Lens",
+     "Panasonic:LensSerialNumber",
+     "04LX2032042B"
+    ],
+    [
+     "Lens",
+     "Panasonic:LensFirmwareVersion",
+     "0.1.0.0"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_DMC-LC33_(Lumix).jpg",
+   "make_model": "Panasonic DMC-LC33",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver1.08"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0100"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_DMC-LX3_(Lumix).jpg",
+   "make_model": "Panasonic DMC-LX3",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.2.1"
+    ],
+    [
+     "Person",
+     "IFD0:Artist",
+     "Drew Noakes"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "787aac64fc90148b071d7c0fde766f4d"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.2.1.0"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(F34) 2010:01:20 no. 0316"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_DMC-TZ10.jpg",
+   "make_model": "Panasonic DMC-TZ10",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.0"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.0"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(F54) 2010:05:11 no. 0191"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_DMC-ZS7.jpg",
+   "make_model": "Panasonic DMC-ZS7",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.0"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.0"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(F51) 2010:04:05 no. 0742"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_FX7.jpg",
+   "make_model": "Panasonic DMC-FX7",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.6"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(F11) 2004:08:07 no. 0237"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_FZ20.jpg",
+   "make_model": "Panasonic DMC-FZ20",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.16"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(S04) 2004:08:08 no. 0427"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_FZ5.jpg",
+   "make_model": "Panasonic DMC-FZ5",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.0"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.2"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(S00) 2005:01:11 no. 0223"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_LZ2.jpg",
+   "make_model": "Panasonic DMC-LZ2",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.0"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.2"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(F00) 2005:01:14 no. 0053"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-GF2.jpg",
+   "make_model": "Panasonic DMC-GF2",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.0"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.0"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(F93) 2010:10:08 no. 0265"
+    ],
+    [
+     "Lens",
+     "Panasonic:LensSerialNumber",
+     "10JG6054244R"
+    ],
+    [
+     "Lens",
+     "Panasonic:LensFirmwareVersion",
+     "0.1.0.0"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-LX5.jpg",
+   "make_model": "Panasonic DMC-LX5",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.0"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.0"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(F34) 2010:06:11 no. 0098"
+    ]
+   ]
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-LX7.jpg",
+   "make_model": "Panasonic DMC-LX7",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver.1.0"
+    ],
+    [
+     "Person",
+     "IFD0:Artist",
+     "Drew Noakes"
+    ],
+    [
+     "Firmware and software",
+     "Panasonic:FirmwareVersion",
+     "0.1.0.0"
+    ],
+    [
+     "Camera body",
+     "Panasonic:InternalSerialNumber",
+     "(F11) 2013:11:09 no. 0158"
+    ]
+   ]
+  },
+  {
+   "file": "Pentax_645D.jpg",
+   "make_model": "PENTAX PENTAX 645D",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "645D Ver 1.00"
+    ],
+    [
+     "Firmware and software",
+     "Pentax:DSPFirmwareVersion",
+     "1.00.00.10"
+    ],
+    [
+     "Firmware and software",
+     "Pentax:CPUFirmwareVersion",
+     "1.00.00.10"
+    ],
+    [
+     "Counters",
+     "Pentax:ShutterCount",
+     "401"
+    ],
+    [
+     "Camera body",
+     "Pentax:InternalSerialNumber",
+     "9961"
+    ],
+    [
+     "Camera body",
+     "Pentax:SerialNumber",
+     "4082296"
+    ]
+   ]
+  },
+  {
+   "file": "Pentax_K-1_Mark_II.jpg",
+   "make_model": "RICOH IMAGING COMPANY, LTD. PENTAX K-1 Mark II",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "PENTAX K-1 Mark II Ver. 1.04"
+    ],
+    [
+     "Person",
+     "IFD0:Artist",
+     "Andrea Benedetti"
+    ],
+    [
+     "Person",
+     "IFD0:Copyright",
+     "Andrea Benedetti"
+    ],
+    [
+     "Firmware and software",
+     "Pentax:DSPFirmwareVersion",
+     "1.04.00.07"
+    ],
+    [
+     "Counters",
+     "Pentax:ShutterCount",
+     "5570"
+    ],
+    [
+     "Camera body",
+     "Pentax:InternalSerialNumber",
+     "2040540"
+    ],
+    [
+     "Camera body",
+     "Pentax:SerialNumber",
+     "7356770"
+    ]
+   ]
+  },
+  {
+   "file": "Pentax_Optio_330.jpg",
+   "make_model": "Asahi Optical Co.,Ltd PENTAX Optio 330",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver1.10"
+    ]
+   ]
+  },
+  {
+   "file": "Pentax_Optio_430.jpg",
+   "make_model": "Asahi Optical Co.,Ltd PENTAX Optio 430",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Ver1.00"
+    ]
+   ]
+  },
+  {
+   "file": "Pentax_QS1.jpg",
+   "make_model": "PENTAX PENTAX Q-S1",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "PENTAX Q-S1   Ver 1.00"
+    ],
+    [
+     "Camera body",
+     "ExifIFD:SerialNumber",
+     "2587411"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "02 STANDARD ZOOM"
+    ],
+    [
+     "Firmware and software",
+     "Pentax:DSPFirmwareVersion",
+     "1.00.00.00"
+    ],
+    [
+     "Counters",
+     "Pentax:ShutterCount",
+     "161"
+    ],
+    [
+     "Camera body",
+     "Pentax:InternalSerialNumber",
+     "72054"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "PENTAX Q-S1   Ver 1.00"
+    ],
+    [
+     "Lens",
+     "XMP-aux:LensID",
+     "21 2"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DocumentID",
+     "CAA01B91613E121532F467F58643E361"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:OriginalDocumentID",
+     "CAA01B91613E121532F467F58643E361"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:InstanceID",
+     "xmp.iid:77c9899b-c965-4f81-ad51-43c545125987"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_EK-GN120_(Galaxy_NX).jpg",
+   "make_model": "SAMSUNG EK-GN120",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "Adobe Photoshop CC (Windows)"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "Samsung 18-55 f/3.5-5.6 OIS"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensSerialNumber",
+     "174900526210"
+    ],
+    [
+     "Lens",
+     "XMP-aux:LensID",
+     "2"
+    ],
+    [
+     "Firmware and software",
+     "XMP-aux:Firmware",
+     "0.01"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DocumentID",
+     "xmp.did:713bbae5-bc4e-014b-92e7-ced8b92b528f"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:OriginalDocumentID",
+     "12F43C7D0296CE7638151AC523021CC0"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:InstanceID",
+     "xmp.iid:4ccd80f9-e268-a047-9638-4e0088450982"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DerivedFromInstanceID",
+     "xmp.iid:506ba10f-db73-224d-aae3-d52be0d9057f"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DerivedFromDocumentID",
+     "xmp.did:713bbae5-bc4e-014b-92e7-ced8b92b528f"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DerivedFromOriginalDocumentID",
+     "12F43C7D0296CE7638151AC523021CC0"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_GT-I9100_(Galaxy_SII).jpg",
+   "make_model": "SAMSUNG GT-I9100",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "I9100XWLPT"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "OCEE09"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_GT-I9300_(Galaxy_SIII).jpg",
+   "make_model": "SAMSUNG GT-I9300",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "I9300XXDLIH"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "GDFF03"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_GT-I9505_(Galaxy_S4).jpg",
+   "make_model": "SAMSUNG GT-I9505",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "I9505XXUGNG8"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_MX_mini.jpg",
+   "make_model": "SAMSUNG NX mini",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "FW Ver 01.00"
+    ],
+    [
+     "Person",
+     "IFD0:Copyright",
+     "Copyright 2014"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "NX-M 9mm F3.5"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_NV10.jpg",
+   "make_model": "SAMSUNG TECHWIN VLUU NV10, NV10",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "608013"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_NX1.jpg",
+   "make_model": "SAMSUNG NX1",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "1.01"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "NX 50-150mm F2.8 S"
+    ],
+    [
+     "Firmware and software",
+     "Samsung:FirmwareName",
+     "NX1_000000"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_NX3000.jpg",
+   "make_model": "SAMSUNG NX3000",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "FW Ver 01.00"
+    ],
+    [
+     "Person",
+     "IFD0:Copyright",
+     "Copyright 2014"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "NX 16-50mm F3.5-5.6 Power Zoom"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_S730.jpg",
+   "make_model": "Samsung Techwin <KENOX S730  / Samsung S730>",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "703121"
+    ],
+    [
+     "Person",
+     "IFD0:Copyright",
+     "COPYRIGHT, 2007"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-C101_(Galaxy_S4_Zoom).jpg",
+   "make_model": "SAMSUNG SM-C101",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "C101XXUAMFB"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "FCGF0A"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-C115_(Galaxy_K_Zoom).jpg",
+   "make_model": "SAMSUNG SM-C115",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "C115XXU1BNF1"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "D20FSHE06DA"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-G850F_(Galaxy_S5_Alpha).jpg",
+   "make_model": "SAMSUNG SM-G850F",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "G850FXXU2BNK1"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "G16LLHA00SM G16LLHG11SM"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-G900F_(Galaxy_S5).jpg",
+   "make_model": "SAMSUNG SM-G900F",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "G900FXXU1ANCE"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "F16QLHC04GB"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-G935L_(Galaxy_S7_Edge).jpg",
+   "make_model": "samsung SM-G935L",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "G935LKLU1APL1"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "C12LSII00SM C12LSJI01GM"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-G950F_(Galaxy_S8).jpg",
+   "make_model": "samsung SM-G950F",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "G950FXXU1AQL5"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "F12LLJA00VM F12LLKG01GM"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-J327T1.jpg",
+   "make_model": "samsung SM-J327T1",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "J327T1UVS4ASH2"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "M05LSJA00NM M05LSKB03NA"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-N900A_(Galaxy_Note_3).jpg",
+   "make_model": "SAMSUNG SAMSUNG-SM-N900A",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "N900AUCUCNC2"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "C13QSGJ02SB"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-N910F_(Galaxy_Note_4).jpg",
+   "make_model": "SAMSUNG SM-N910F",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "N910FXXU1ANK4"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_SM-N950F_(Note_8).jpg",
+   "make_model": "samsung SM-N950F",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "N950FXXU1AQI1"
+    ],
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "G12LLKA01VM G12LLKG06GM"
+    ]
+   ]
+  },
+  {
+   "file": "Samsung_WB1100F.jpg",
+   "make_model": "SAMSUNG SAMSUNG WB1100F/WB1101F/WB1102F",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "0.9403"
+    ],
+    [
+     "Person",
+     "IFD0:Copyright",
+     "Copyright 2014"
+    ]
+   ]
+  },
+  {
+   "file": "Sony_D5403_(Xperia_Z2).jpg",
+   "make_model": "Sony D6503",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "17.1.A.2.55_9_f300"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "17.1.A.2.55_9_f300"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DocumentID",
+     "49E7A4C1127E354470124A1976367875"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:OriginalDocumentID",
+     "49E7A4C1127E354470124A1976367875"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:InstanceID",
+     "xmp.iid:5ebbdebd-cde9-4049-b26f-bff59bb445aa"
+    ]
+   ]
+  },
+  {
+   "file": "Sony_D6603_(Xperia_Z3).jpg",
+   "make_model": "Sony D6603",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "23.0.A.2.105_6_f100000d"
+    ],
+    [
+     "Firmware and software",
+     "XMP-xmp:CreatorTool",
+     "23.0.A.2.105_6_f100000d"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:DocumentID",
+     "401C26931783A0D8D7E010297A9F0DE4"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:OriginalDocumentID",
+     "401C26931783A0D8D7E010297A9F0DE4"
+    ],
+    [
+     "Picture and document IDs",
+     "XMP-xmpMM:InstanceID",
+     "xmp.iid:186e4ba5-20c7-4661-8b94-fdd256b5c219"
+    ]
+   ]
+  },
+  {
+   "file": "Sony_DSC-G1.jpg",
+   "make_model": "SONY DSC-G1",
+   "identifiers": [
+    [
+     "Picture and document IDs",
+     "ExifIFD:ImageUniqueID",
+     "00000000000000000000000000000009"
+    ]
+   ]
+  },
+  {
+   "file": "Sony_DSC-H9.jpg",
+   "make_model": "SONY DSC-H9",
+   "identifiers": []
+  },
+  {
+   "file": "Sony_DSC-HX5V.jpg",
+   "make_model": "SONY DSC-HX5V",
+   "identifiers": []
+  },
+  {
+   "file": "Sony_DSC-P12.jpg",
+   "make_model": "SONY DSC-P12",
+   "identifiers": []
+  },
+  {
+   "file": "Sony_DSC-T5.jpg",
+   "make_model": "SONY DSC-T5",
+   "identifiers": []
+  },
+  {
+   "file": "Sony_Ericsson_C905c.jpg",
+   "make_model": "Sony Ericsson C905c",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "R1BA042     prg1205-9079_GENERIC_SI 00.00"
+    ]
+   ]
+  },
+  {
+   "file": "Sony_Ericsson_U10i.jpg",
+   "make_model": "Sony Ericsson U10i",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "R1CA008     prg1223-3004_GENERIC_RA d:179.1 f:53 h:50"
+    ]
+   ]
+  },
+  {
+   "file": "Sony_ILCE-5000_(A5000).jpg",
+   "make_model": "SONY ILCE-5000",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "ILCE-5000 v1.00"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "E PZ 16-50mm F3.5-5.6 OSS"
+    ],
+    [
+     "Counters",
+     "Sony:SequenceImageNumber",
+     "1"
+    ],
+    [
+     "Lens",
+     "Sony:LensFirmwareVersion",
+     "Ver.01.008"
+    ],
+    [
+     "Counters",
+     "Sony:ShutterCount",
+     "1464"
+    ],
+    [
+     "Counters",
+     "Sony:ShutterCount2",
+     "1464"
+    ],
+    [
+     "Camera body",
+     "Sony:InternalSerialNumber",
+     "0000bf0d"
+    ],
+    [
+     "Counters",
+     "Sony:ShutterCount3",
+     "1464"
+    ]
+   ]
+  },
+  {
+   "file": "Sony_ILCE-7M3_(A7M3).jpg",
+   "make_model": "SONY ILCE-7M3",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "ILCE-7M3 v3.00"
+    ],
+    [
+     "Person",
+     "IFD0:Artist",
+     "Patrick Sadowski"
+    ],
+    [
+     "Person",
+     "IFD0:Copyright",
+     "Patrick Sadowski"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "FE 24-105mm F4 G OSS"
+    ],
+    [
+     "Counters",
+     "Sony:SequenceImageNumber",
+     "1"
+    ],
+    [
+     "Lens",
+     "Sony:LensFirmwareVersion",
+     "Ver.01.003"
+    ],
+    [
+     "Counters",
+     "Sony:ShutterCount",
+     "285"
+    ],
+    [
+     "Counters",
+     "Sony:ShutterCount2",
+     "285"
+    ],
+    [
+     "Camera body",
+     "Sony:InternalSerialNumber",
+     "d8fe0000aa09"
+    ],
+    [
+     "Counters",
+     "Sony:ShutterCount3",
+     "285"
+    ]
+   ]
+  },
+  {
+   "file": "Sony_NEX-5N.jpg",
+   "make_model": "SONY NEX-5N",
+   "identifiers": [
+    [
+     "Firmware and software",
+     "IFD0:Software",
+     "NEX-5N v1.00"
+    ],
+    [
+     "Lens",
+     "ExifIFD:LensModel",
+     "E 24mm F1.8 ZA"
+    ],
+    [
+     "Lens",
+     "Sony:LensFirmwareVersion",
+     "Ver.41.049"
+    ],
+    [
+     "Counters",
+     "Sony:ShutterCount",
+     "5723156"
+    ],
+    [
+     "Counters",
+     "Sony:ShutterCount3",
+     "2488431957"
+    ]
+   ]
+  }
+ ]
+}

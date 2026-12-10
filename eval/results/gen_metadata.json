@@ -1,0 +1,1094 @@
+{
+ "evaluation": "gen_metadata",
+ "commit": "6df62c2",
+ "python": "3.14.6",
+ "platform": "Linux",
+ "seconds": 2.3,
+ "summary": {
+  "generator_files": 9,
+  "recipes_read": 8,
+  "unread": [
+   "inpaint_yosemite_inpaint_example.png"
+  ],
+  "with_input_images": {
+   "controlnet_controlnet_example.png": [
+    "input_scribble_example.png"
+   ],
+   "img2img_img2img_workflow.png": [
+    "example.png"
+   ],
+   "inpaint_inpaint_example.png": [
+    "yosemite_inpaint_example.png"
+   ]
+  },
+  "operations": {
+   "controlnet_controlnet_example.png": [
+    "control image (ControlNet)"
+   ],
+   "img2img_img2img_workflow.png": [
+    "image to image (VAE encode of a loaded image)"
+   ],
+   "inpaint_inpaint_example.png": [
+    "inpainting"
+   ],
+   "upscale_models_esrgan_example.png": [
+    "upscaling"
+   ]
+  },
+  "camera_photos": 102,
+  "camera_false_findings": []
+ },
+ "rows": [
+  {
+   "file": "controlnet_controlnet_example.png",
+   "tool": "ComfyUI",
+   "inputs": [
+    "input_scribble_example.png"
+   ],
+   "operations": [
+    "control image (ControlNet)"
+   ],
+   "models": [
+    "control_scribble.safetensors (control_net_name)",
+    "vae-ft-mse-840000-ema-pruned.safetensors (vae_name)",
+    "Anything-V3.0.ckpt (ckpt_name)"
+   ],
+   "severity": "generated",
+   "sources": [
+    "node graph in prompt and workflow"
+   ]
+  },
+  {
+   "file": "flux_dev_example.png",
+   "tool": "ComfyUI",
+   "inputs": [],
+   "operations": [],
+   "models": [
+    "ae.safetensors (vae_name)",
+    "flux1-dev.safetensors (unet_name)"
+   ],
+   "severity": "generated",
+   "sources": [
+    "node graph in prompt and workflow"
+   ]
+  },
+  {
+   "file": "hidream_hidream_full_example.png",
+   "tool": "ComfyUI",
+   "inputs": [],
+   "operations": [],
+   "models": [
+    "ae.safetensors (vae_name)",
+    "hidream_i1_full_fp16.safetensors (unet_name)"
+   ],
+   "severity": "generated",
+   "sources": [
+    "node graph in prompt and workflow"
+   ]
+  },
+  {
+   "file": "img2img_img2img_workflow.png",
+   "tool": "ComfyUI",
+   "inputs": [
+    "example.png"
+   ],
+   "operations": [
+    "image to image (VAE encode of a loaded image)"
+   ],
+   "models": [
+    "v1-5-pruned-emaonly.ckpt (ckpt_name)"
+   ],
+   "severity": "generated",
+   "sources": [
+    "node graph in prompt and workflow"
+   ]
+  },
+  {
+   "file": "inpaint_inpaint_example.png",
+   "tool": "ComfyUI",
+   "inputs": [
+    "yosemite_inpaint_example.png"
+   ],
+   "operations": [
+    "inpainting"
+   ],
+   "models": [
+    "512-inpainting-ema.safetensors (ckpt_name)"
+   ],
+   "severity": "generated",
+   "sources": [
+    "node graph in prompt and workflow"
+   ]
+  },
+  {
+   "file": "inpaint_yosemite_inpaint_example.png",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "sd3_sd3.5_simple_example.png",
+   "tool": "ComfyUI",
+   "inputs": [],
+   "operations": [],
+   "models": [
+    "sd3.5_large_fp8_scaled.safetensors (ckpt_name)"
+   ],
+   "severity": "generated",
+   "sources": [
+    "node graph in prompt and workflow"
+   ]
+  },
+  {
+   "file": "sdxl_sdxl_simple_example.png",
+   "tool": "ComfyUI",
+   "inputs": [],
+   "operations": [],
+   "models": [
+    "sd_xl_base_1.0.safetensors (ckpt_name)",
+    "sd_xl_refiner_1.0.safetensors (ckpt_name)"
+   ],
+   "severity": "generated",
+   "sources": [
+    "node graph in prompt and workflow"
+   ]
+  },
+  {
+   "file": "upscale_models_esrgan_example.png",
+   "tool": "ComfyUI",
+   "inputs": [],
+   "operations": [
+    "upscaling"
+   ],
+   "models": [
+    "v1-5-pruned-emaonly.ckpt (ckpt_name)",
+    "RealESRGAN_x2.pth (model_name)"
+   ],
+   "severity": "generated",
+   "sources": [
+    "node graph in prompt and workflow"
+   ]
+  },
+  {
+   "file": "Apple_iPhone_4S.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Apple_iPhone_5.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Apple_iPhone_6.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Apple_iPhone_6_plus.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS-1DS_(after_Noise_Ninja).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS-1D_Mark_III_(via_Adobe_Lightroom).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_1000D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_100D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_20D_(1).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_20D_(2).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_20D_(3).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_30D_(4).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_350D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_450D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_5D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_5D_Mark_II.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_5D_Mark_III.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_600D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_60D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_70D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_Kiss_X6i.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_REBEL_SL1.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Canon_EOS_REBEL_T2i.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "FujiFilm_FinePix4900Zoom.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "FujiFilm_FinePixS5500.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "FujiFilm_FinePix_F40fd.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "FujiFilm_FinePix_X100.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "FujiFilm_FinePix_XP60.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "FujiFilm_X10.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D100.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D300.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D3100.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D3300.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D40.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D60.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D610.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D70.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D7000.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D750.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D810.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Nikon_D90.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_C40Z.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_E-10.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_E-20.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_E-M1.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_E-M5.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_FE230-X790.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_S760.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_SH-1.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_SP-100EE.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_SP-320.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Olympus_TG-850.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_DMC-FZ18.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_DMC-GF7.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_DMC-LC33_(Lumix).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_DMC-LX3_(Lumix).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_DMC-TZ10.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_DMC-ZS7.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_FX7.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_FZ20.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_FZ5.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_LZ2.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-GF2.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-LX5.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-LX7.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Pentax_645D.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Pentax_K-1_Mark_II.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Pentax_Optio_330.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Pentax_Optio_430.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Pentax_QS1.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_EK-GN120_(Galaxy_NX).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_GT-I9100_(Galaxy_SII).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_GT-I9300_(Galaxy_SIII).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_GT-I9505_(Galaxy_S4).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_MX_mini.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_NV10.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_NX1.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_NX3000.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_S730.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-C101_(Galaxy_S4_Zoom).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-C115_(Galaxy_K_Zoom).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-G850F_(Galaxy_S5_Alpha).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-G900F_(Galaxy_S5).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-G935L_(Galaxy_S7_Edge).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-G950F_(Galaxy_S8).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-J327T1.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-N900A_(Galaxy_Note_3).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-N910F_(Galaxy_Note_4).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_SM-N950F_(Note_8).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Samsung_WB1100F.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_D5403_(Xperia_Z2).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_D6603_(Xperia_Z3).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_DSC-G1.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_DSC-H9.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_DSC-HX5V.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_DSC-P12.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_DSC-T5.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_Ericsson_C905c.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_Ericsson_U10i.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_ILCE-5000_(A5000).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_ILCE-7M3_(A7M3).jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  },
+  {
+   "file": "Sony_NEX-5N.jpg",
+   "tool": null,
+   "inputs": [],
+   "operations": [],
+   "models": [],
+   "severity": null,
+   "sources": []
+  }
+ ]
+}

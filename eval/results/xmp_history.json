@@ -1,0 +1,1114 @@
+{
+ "evaluation": "xmp_history",
+ "commit": "6df62c2",
+ "python": "3.14.6",
+ "platform": "Linux",
+ "seconds": 0.8,
+ "summary": {
+  "photos": 102,
+  "with_xmp": 26,
+  "with_history": 7,
+  "metadata_saves_only": 6,
+  "content_saves": 1,
+  "content_save_agents": [
+   "Adobe Photoshop CC (Windows)",
+   "Adobe Photoshop Camera Raw 8.2 (Windows)"
+  ],
+  "severity": {
+   "none": 90,
+   "metadata only": 9,
+   "edited": 3
+  },
+  "composite_or_generated": []
+ },
+ "rows": [
+  {
+   "file": "Apple_iPhone_4S.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Apple_iPhone_5.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Apple_iPhone_6.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Apple_iPhone_6_plus.jpg",
+   "packets": 1,
+   "creator_tool": "8.1",
+   "events": 2,
+   "scopes": {
+    "metadata": 2
+   },
+   "agents": [
+    "Adobe Photoshop Camera Raw 8.6",
+    "Adobe Photoshop Camera Raw 8.6 (Macintosh)"
+   ],
+   "severity": "metadata only",
+   "findings": [
+    "Metadata edits only"
+   ]
+  },
+  {
+   "file": "Canon_EOS-1DS_(after_Noise_Ninja).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS-1D_Mark_III_(via_Adobe_Lightroom).jpg",
+   "packets": 1,
+   "creator_tool": "Adobe Photoshop Lightroom",
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": "edited",
+   "findings": [
+    "Creator tool",
+    "Cropped",
+    "Modified later"
+   ]
+  },
+  {
+   "file": "Canon_EOS_1000D.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_100D.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_20D_(1).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_20D_(2).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_20D_(3).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_30D_(4).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_350D.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_450D.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_5D.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_5D_Mark_II.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_5D_Mark_III.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_600D.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_60D.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_70D.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_Kiss_X6i.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Canon_EOS_REBEL_SL1.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 2,
+   "scopes": {
+    "metadata": 2
+   },
+   "agents": [
+    "Adobe Photoshop Camera Raw 8.1",
+    "Adobe Photoshop Camera Raw 8.1 (Macintosh)"
+   ],
+   "severity": "metadata only",
+   "findings": [
+    "Metadata edits only"
+   ]
+  },
+  {
+   "file": "Canon_EOS_REBEL_T2i.jpg",
+   "packets": 1,
+   "creator_tool": "Microsoft Windows Photo Viewer 6.1.7600.16385",
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": "metadata only",
+   "findings": [
+    "Creator tool"
+   ]
+  },
+  {
+   "file": "FujiFilm_FinePix4900Zoom.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "FujiFilm_FinePixS5500.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "FujiFilm_FinePix_F40fd.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "FujiFilm_FinePix_X100.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "FujiFilm_FinePix_XP60.jpg",
+   "packets": 1,
+   "creator_tool": "Microsoft Windows Photo Viewer 6.1.7600.16385",
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": "metadata only",
+   "findings": [
+    "Creator tool"
+   ]
+  },
+  {
+   "file": "FujiFilm_X10.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D100.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D300.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D3100.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D3300.jpg",
+   "packets": 1,
+   "creator_tool": "Ver.1.00",
+   "events": 2,
+   "scopes": {
+    "metadata": 2
+   },
+   "agents": [
+    "Adobe Photoshop Camera Raw 8.2",
+    "Adobe Photoshop Camera Raw 8.4 (Macintosh)"
+   ],
+   "severity": "metadata only",
+   "findings": [
+    "Metadata edits only"
+   ]
+  },
+  {
+   "file": "Nikon_D40.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D60.jpg",
+   "packets": 1,
+   "creator_tool": "Windows Photo Editor 10.0.10011.16384",
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": "metadata only",
+   "findings": [
+    "Creator tool"
+   ]
+  },
+  {
+   "file": "Nikon_D610.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D70.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D7000.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D750.jpg",
+   "packets": 1,
+   "creator_tool": "NIKON D750 Ver.1.00",
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D810.jpg",
+   "packets": 1,
+   "creator_tool": "NIKON D810 Ver.1.00",
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Nikon_D90.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_C40Z.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_E-10.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_E-20.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_E-M1.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_E-M5.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_FE230-X790.jpg",
+   "packets": 1,
+   "creator_tool": "Adobe Photoshop Lightroom",
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": "edited",
+   "findings": [
+    "Creator tool",
+    "Camera Raw settings",
+    "Modified later"
+   ]
+  },
+  {
+   "file": "Olympus_S760.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_SH-1.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_SP-100EE.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_SP-320.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Olympus_TG-850.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_DMC-FZ18.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_DMC-GF7.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_DMC-LC33_(Lumix).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_DMC-LX3_(Lumix).jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_DMC-TZ10.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_DMC-ZS7.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_FX7.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_FZ20.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_FZ5.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_LZ2.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-GF2.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-LX5.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Panasonic_Lumix_DMC-LX7.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Pentax_645D.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Pentax_K-1_Mark_II.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Pentax_Optio_330.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Pentax_Optio_430.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Pentax_QS1.jpg",
+   "packets": 1,
+   "creator_tool": "PENTAX Q-S1   Ver 1.00",
+   "events": 2,
+   "scopes": {
+    "metadata": 2
+   },
+   "agents": [
+    "Adobe Photoshop Camera Raw 8.7",
+    "Adobe Photoshop Camera Raw 8.7.1 (Macintosh)"
+   ],
+   "severity": "metadata only",
+   "findings": [
+    "Metadata edits only"
+   ]
+  },
+  {
+   "file": "Samsung_EK-GN120_(Galaxy_NX).jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 7,
+   "scopes": {
+    "metadata": 1,
+    "unstated": 3,
+    "content": 3
+   },
+   "agents": [
+    "Adobe Photoshop CC (Windows)",
+    "Adobe Photoshop Camera Raw 8.2 (Windows)"
+   ],
+   "severity": "edited",
+   "findings": [
+    "Image saved by an editor",
+    "Developed from raw",
+    "Camera Raw settings",
+    "Modified later"
+   ]
+  },
+  {
+   "file": "Samsung_GT-I9100_(Galaxy_SII).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_GT-I9300_(Galaxy_SIII).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_GT-I9505_(Galaxy_S4).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_MX_mini.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_NV10.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_NX1.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_NX3000.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_S730.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-C101_(Galaxy_S4_Zoom).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-C115_(Galaxy_K_Zoom).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-G850F_(Galaxy_S5_Alpha).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-G900F_(Galaxy_S5).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-G935L_(Galaxy_S7_Edge).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-G950F_(Galaxy_S8).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-J327T1.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-N900A_(Galaxy_Note_3).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-N910F_(Galaxy_Note_4).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_SM-N950F_(Note_8).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Samsung_WB1100F.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_D5403_(Xperia_Z2).jpg",
+   "packets": 1,
+   "creator_tool": "17.1.A.2.55_9_f300",
+   "events": 2,
+   "scopes": {
+    "metadata": 2
+   },
+   "agents": [
+    "Adobe Photoshop Camera Raw 8.6",
+    "Adobe Photoshop Camera Raw 8.6 (Macintosh)"
+   ],
+   "severity": "metadata only",
+   "findings": [
+    "Metadata edits only"
+   ]
+  },
+  {
+   "file": "Sony_D6603_(Xperia_Z3).jpg",
+   "packets": 1,
+   "creator_tool": "23.0.A.2.105_6_f100000d",
+   "events": 2,
+   "scopes": {
+    "metadata": 2
+   },
+   "agents": [
+    "Adobe Photoshop Camera Raw 8.6",
+    "Adobe Photoshop Camera Raw 8.6 (Macintosh)"
+   ],
+   "severity": "metadata only",
+   "findings": [
+    "Metadata edits only"
+   ]
+  },
+  {
+   "file": "Sony_DSC-G1.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_DSC-H9.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_DSC-HX5V.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_DSC-P12.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_DSC-T5.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_Ericsson_C905c.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_Ericsson_U10i.jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_ILCE-5000_(A5000).jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_ILCE-7M3_(A7M3).jpg",
+   "packets": 1,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  },
+  {
+   "file": "Sony_NEX-5N.jpg",
+   "packets": 0,
+   "creator_tool": null,
+   "events": 0,
+   "scopes": {},
+   "agents": [],
+   "severity": null,
+   "findings": []
+  }
+ ]
+}
