@@ -170,7 +170,7 @@ def jpeg_end(data: bytes, pos: int = 0) -> int | None:
     if data[pos : pos + 2] != b"\xff\xd8":
         return None
     p = pos + 2
-    while p + 4 <= n:
+    while p + 2 <= n:  # an EOI in the last two bytes still ends it
         if data[p] != 0xFF:
             q = data.find(b"\xff", p)
             if q < 0:
@@ -186,6 +186,8 @@ def jpeg_end(data: bytes, pos: int = 0) -> int | None:
         if 0xD0 <= m <= 0xD7 or m == 0x01:
             p += 2
             continue
+        if p + 4 > n:
+            return None
         length = struct.unpack(">H", data[p + 2 : p + 4])[0]
         p += 2 + length
         if m == 0xDA:

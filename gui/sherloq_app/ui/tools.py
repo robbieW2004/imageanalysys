@@ -83,6 +83,8 @@ class ToolTree(QTreeWidget):
                 self.tr("Geolocation data"),
                 self.tr("XMP Edit History"),
                 self.tr("Generator Metadata"),
+                self.tr("Embedded Media"),
+                self.tr("Device Identifiers"),
             ]
         )
         tool_infos.append(
@@ -108,9 +110,18 @@ class ToolTree(QTreeWidget):
                     "Midjourney), also when hidden in the alpha or colour bits: prompt, seed, models, source images, "
                     "inpainting and face swaps"
                 ),
+                self.tr(
+                    "Every picture, depth map and video clip stored in the file (thumbnails, previews, MPF images, "
+                    "portrait originals, motion photo clips, Samsung and Photoshop data), each compared with the main "
+                    "picture: an untouched preview shows what a crop or retouch removed"
+                ),
+                self.tr(
+                    "Serial numbers of body, lens and accessories, shutter and file counters, owner and document IDs; "
+                    "links the pictures of a folder that share them and checks that counters follow capture times"
+                ),
             ]
         )
-        tool_progress.extend([3, 3, 3, 2, 3, 3])
+        tool_progress.extend([3, 3, 3, 2, 3, 3, 3, 3])
 
         # [2]
         group_names.append(self.tr("[Inspection]"))
