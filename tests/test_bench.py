@@ -87,7 +87,7 @@ def test_pipeline_with_perfect_and_real_detectors(tmp_path, monkeypatch):
 
     def imread(path, flag=None):  # remember the mask of the image being read
         img = orig_imread(path, flag) if flag is not None else orig_imread(path)
-        if "/images/" in path:
+        if "/images/" in path.replace("\\", "/"):  # Windows joins with backslashes
             item = items[os.path.splitext(os.path.basename(path))[0]]
             oracle.mask = np.zeros(img.shape[:2], np.float32)
             if item.mask:

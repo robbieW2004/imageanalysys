@@ -1,3 +1,4 @@
+import os
 import cv2 as cv
 import numpy as np
 
@@ -64,7 +65,7 @@ def test_compare_folder_skips_other_sizes(tmp_path):
     cv.imwrite(str(tmp_path / "other.png"), _plant(_scene(7), _camera(1)))
     cv.imwrite(str(tmp_path / "small.png"), _scene(8, (100, 100)))
     res = H.compare_folder(defects, shape, str(tmp_path))
-    assert [p.split("/")[-1] for p, _ in res] == ["same.png", "other.png"]
+    assert [os.path.basename(p) for p, _ in res] == ["same.png", "other.png"]
     assert res[0][1].p_value < 1e-6
 
 
