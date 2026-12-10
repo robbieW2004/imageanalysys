@@ -14,107 +14,11 @@ from PySide6.QtWidgets import (
 )
 
 from gui.sherloq_app.ui.icons import themed_icon
+from gui.sherloq_app.ui import registry
 from gui.sherloq_app.ui.tools import wait_for_workers, ToolTree
 from gui.sherloq_app.core.utility import modify_font, load_image
 
-# (group, tool) -> (module, widget class, MainWindow attributes passed in order).
-# Modules load on first use so startup does not import every tool's libraries.
-TOOLS = {
-    (0, 0): ("gui.sherloq_app.tools.general.original", "OriginalWidget", ('image',)),
-    (0, 1): ("gui.sherloq_app.tools.general.digest", "DigestWidget", ('filename', 'image')),
-    (0, 2): ("gui.sherloq_app.tools.general.editor", "EditorWidget", ()),
-    (0, 3): ("gui.sherloq_app.tools.general.reverse", "ReverseWidget", ()),
-    (0, 4): ("gui.sherloq_app.tools.general.donor", "DonorWidget", ('filename', 'image')),
-    (1, 0): ("gui.sherloq_app.tools.metadata.header", "HeaderWidget", ('filename',)),
-    (1, 1): ("gui.sherloq_app.tools.metadata.exif", "ExifWidget", ('filename',)),
-    (1, 2): ("gui.sherloq_app.tools.metadata.thumbnail", "ThumbWidget", ('filename', 'image')),
-    (1, 3): ("gui.sherloq_app.tools.metadata.location", "LocationWidget", ('filename',)),
-    (1, 4): ("gui.sherloq_app.tools.metadata.xmp", "XMPWidget", ('filename', 'image')),
-    (1, 5): ("gui.sherloq_app.tools.metadata.generator", "GeneratorWidget", ('filename', 'image')),
-    (1, 6): ("gui.sherloq_app.tools.metadata.embedded", "EmbeddedWidget", ('filename', 'image')),
-    (1, 7): ("gui.sherloq_app.tools.metadata.identifiers", "IdentifiersWidget", ('filename',)),
-    (2, 0): ("gui.sherloq_app.tools.inspection.magnifier", "MagnifierWidget", ('image',)),
-    (2, 1): ("gui.sherloq_app.tools.inspection.histogram", "HistWidget", ('image',)),
-    (2, 2): ("gui.sherloq_app.tools.inspection.adjust", "AdjustWidget", ('image',)),
-    (2, 3): ("gui.sherloq_app.tools.inspection.comparison", "ComparisonWidget", ('filename', 'image')),
-    (3, 0): ("gui.sherloq_app.tools.detail.gradient", "GradientWidget", ('image',)),
-    (3, 1): ("gui.sherloq_app.tools.detail.echo", "EchoWidget", ('image',)),
-    (3, 2): ("gui.sherloq_app.tools.detail.wavelets", "WaveletWidget", ('image',)),
-    (3, 3): ("gui.sherloq_app.tools.detail.frequency", "FrequencyWidget", ('image',)),
-    (4, 0): ("gui.sherloq_app.tools.colors.plots", "PlotsWidget", ('image',)),
-    (4, 1): ("gui.sherloq_app.tools.colors.space", "SpaceWidget", ('image',)),
-    (4, 2): ("gui.sherloq_app.tools.colors.pca", "PcaWidget", ('image',)),
-    (4, 3): ("gui.sherloq_app.tools.colors.stats", "StatsWidget", ('image',)),
-    (5, 0): ("gui.sherloq_app.tools.noise.noise", "NoiseWidget", ('image',)),
-    (5, 1): ("gui.sherloq_app.tools.noise.minmax", "MinMaxWidget", ('image',)),
-    (5, 2): ("gui.sherloq_app.tools.noise.planes", "PlanesWidget", ('image',)),
-    (5, 3): ("gui.sherloq_app.tools.noise.noise_estimmation", "NoiseWaveletBlockingWidget", ('filename', 'image')),
-    (5, 4): ("gui.sherloq_app.tools.noise.prnu", "PrnuWidget", ('filename', 'image')),
-    (5, 5): ("gui.sherloq_app.tools.noise.nlf", "NoiseLevelWidget", ('image',)),
-    (6, 0): ("gui.sherloq_app.tools.jpeg.quality", "QualityWidget", ('filename', 'image')),
-    (6, 1): ("gui.sherloq_app.tools.jpeg.ela", "ElaWidget", ('image',)),
-    (6, 2): ("gui.sherloq_app.tools.jpeg.multiple", "MultipleWidget", ('image', 'filename')),
-    (6, 3): ("gui.sherloq_app.tools.jpeg.ghostmmaps", "GhostmapWidget", ('filename', 'image')),
-    (6, 4): ("gui.sherloq_app.tools.jpeg.grid", "GridWidget", ('image',)),
-    (6, 5): ("gui.sherloq_app.tools.jpeg.compat", "CompatWidget", ('filename', 'image')),
-    (7, 0): ("gui.sherloq_app.tools.tampering.contrast", "ContrastWidget", ('image',)),
-    (7, 1): ("gui.sherloq_app.tools.tampering.cloning", "CloningWidget", ('image',)),
-    (7, 2): ("gui.sherloq_app.tools.tampering.splicing", "SplicingWidget", ('image', 'filename')),
-    (7, 3): ("gui.sherloq_app.tools.tampering.resampling", "ResamplingWidget", ('filename', 'image')),
-    (7, 4): ("gui.sherloq_app.tools.tampering.dense_cloning", "DenseCloningWidget", ('image',)),
-    (7, 5): ("gui.sherloq_app.tools.tampering.glyphs", "GlyphsWidget", ('image',)),
-    (7, 6): ("gui.sherloq_app.tools.tampering.textlines", "TextLinesWidget", ('image',)),
-    (7, 7): ("gui.sherloq_app.tools.tampering.halftone", "HalftoneWidget", ('filename', 'image')),
-    (8, 0): ("gui.sherloq_app.tools.various.trufor", "TruForWidget", ('filename', 'image')),
-    (9, 0): ("gui.sherloq_app.tools.various.median", "MedianWidget", ('image',)),
-    (9, 1): ("gui.sherloq_app.tools.various.illuminant", "IlluminantWidget", ('image',)),
-    (9, 2): ("gui.sherloq_app.tools.various.hotpixels", "HotPixelWidget", ('image', 'filename')),
-    (9, 3): ("gui.sherloq_app.tools.various.stereogram", "StereoWidget", ('image',)),
-    (9, 4): ("gui.sherloq_app.tools.various.geometry", "GeometryWidget", ('image', 'filename')),
-    (9, 5): ("gui.sherloq_app.tools.various.cfa", "CfaWidget", ('image',)),
-    (9, 6): ("gui.sherloq_app.tools.various.chromatic", "ChromaticWidget", ('image',)),
-    (9, 7): ("gui.sherloq_app.tools.various.spectrum", "SpectrumWidget", ('image', 'filename')),
-    (9, 8): ("gui.sherloq_app.tools.various.dimples", "DimplesWidget", ('image',)),
-    (9, 9): ("gui.sherloq_app.tools.various.lighting", "LightingWidget", ('image',)),
-    (9, 10): ("gui.sherloq_app.tools.various.heights", "HeightsWidget", ('image',)),
-    (9, 11): ("gui.sherloq_app.tools.various.eyes", "EyesWidget", ('image',)),
-    (9, 12): ("gui.sherloq_app.tools.various.plane", "PlaneWidget", ('filename', 'image')),
-    (9, 13): ("gui.sherloq_app.tools.various.lens", "LensWidget", ('image',)),
-    (9, 14): ("gui.sherloq_app.tools.various.blur", "BlurWidget", ('image',)),
-    (10, 0): ("gui.sherloq_app.tools.evidence.region", "RegionTestWidget", ('image',)),
-    (10, 1): ("gui.sherloq_app.tools.evidence.blind", "BlindSpotWidget", ('image',)),
-    (10, 2): ("gui.sherloq_app.tools.evidence.calibrated", "CalibratedWidget", ('filename', 'image')),
-    (10, 3): ("gui.sherloq_app.tools.evidence.history", "HistoryWidget", ('filename', 'image')),
-    (10, 4): ("gui.sherloq_app.tools.evidence.encoder", "EncoderWidget", ('filename',)),
-    (10, 5): ("gui.sherloq_app.tools.evidence.claims", "ClaimsWidget", ('filename', 'image')),
-    (10, 6): ("gui.sherloq_app.tools.evidence.credentials", "CredentialsWidget", ('filename',)),
-    (11, 0): ("gui.sherloq_app.tools.stego.hidden_data", "HiddenDataWidget", ('filename',)),
-    (11, 1): ("gui.sherloq_app.tools.stego.hidden_content", "HiddenContentWidget", ('filename', 'image')),
-    (11, 2): ("gui.sherloq_app.tools.stego.lsb", "LsbWidget", ('filename', 'image')),
-    (11, 3): ("gui.sherloq_app.tools.stego.extract", "ExtractWidget", ('filename', 'image')),
-    (11, 4): ("gui.sherloq_app.tools.stego.jpeg_stego", "JpegStegoWidget", ('filename', 'image')),
-    (11, 5): ("gui.sherloq_app.tools.stego.palette", "PaletteWidget", ('filename', 'image')),
-    (11, 6): ("gui.sherloq_app.tools.stego.trackdots", "TrackingDotsWidget", ('filename', 'image')),
-    (11, 7): ("gui.sherloq_app.tools.stego.watermark", "InvisibleWatermarkWidget", ('filename', 'image')),
-    (11, 8): ("gui.sherloq_app.tools.stego.pvd", "PVDWidget", ('filename', 'image')),
-    (11, 9): ("gui.sherloq_app.tools.stego.bpcs", "BPCSWidget", ('filename', 'image')),
-    (11, 10): ("gui.sherloq_app.tools.stego.text_stego", "TextStegoWidget", ('filename',)),
-    (11, 11): ("gui.sherloq_app.tools.stego.hidden_codes", "HiddenCodesWidget", ('filename', 'image')),
-    (11, 12): ("gui.sherloq_app.tools.stego.trained", "TrainedStegoWidget", ('filename', 'image')),
-    (12, 0): ("gui.sherloq_app.tools.hiding.methods", "HideCodeWidget", ('filename', 'image')),
-    (12, 1): ("gui.sherloq_app.tools.hiding.methods", "HideLsbWidget", ('filename', 'image')),
-    (12, 2): ("gui.sherloq_app.tools.hiding.methods", "HideKeyedWidget", ('filename', 'image')),
-    (12, 3): ("gui.sherloq_app.tools.hiding.methods", "HideImageWidget", ('filename', 'image')),
-    (12, 4): ("gui.sherloq_app.tools.hiding.methods", "HideFaintWidget", ('filename', 'image')),
-    (12, 5): ("gui.sherloq_app.tools.hiding.methods", "HideTextWidget", ('filename', 'image')),
-    (12, 6): ("gui.sherloq_app.tools.hiding.methods", "HideAppendWidget", ('filename', 'image')),
-    (12, 7): ("gui.sherloq_app.tools.hiding.methods", "HideClassicWidget", ('filename', 'image')),
-    (12, 8): ("gui.sherloq_app.tools.hiding.methods", "HideJpegWidget", ('filename', 'image')),
-    (12, 9): ("gui.sherloq_app.tools.hiding.methods", "HidePaletteWidget", ('filename', 'image')),
-    (12, 10): ("gui.sherloq_app.tools.hiding.methods", "HideDotsWidget", ('filename', 'image')),
-    (12, 11): ("gui.sherloq_app.tools.hiding.methods", "HideAdaptiveWidget", ('filename', 'image')),
-}
-HIDING_GROUP = 12
+HIDING_GROUP = registry.GROUPS.index(registry.HIDING)
 
 
 class MainWindow(QMainWindow):
@@ -411,21 +315,19 @@ class MainWindow(QMainWindow):
         if not item.data(0, Qt.UserRole):
             return
         group = item.data(0, Qt.UserRole + 1)
-        tool = item.data(0, Qt.UserRole + 2)
         for sub_window in self.mdi_area.subWindowList():
             if sub_window.windowTitle() == item.text(0):
                 sub_window.setFocus()
                 return
 
         try:
-            spec = TOOLS.get((group, tool))
+            spec = registry.find(item.data(0, Qt.UserRole + 3))
             if spec is None:
                 return
-            module, cls, args = spec
-            widget_class = getattr(importlib.import_module(module), cls)
+            widget_class = getattr(importlib.import_module(spec.module), spec.cls)
             QApplication.setOverrideCursor(Qt.WaitCursor)
             try:
-                tool_widget = widget_class(*(getattr(self, a) for a in args))
+                tool_widget = widget_class(*(getattr(self, a) for a in spec.inputs))
             finally:
                 QApplication.restoreOverrideCursor()
         except Exception as e:  # a missing or broken native library must not take Sherloq down

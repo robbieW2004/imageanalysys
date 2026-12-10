@@ -13,7 +13,6 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ.setdefault("QTWEBENGINE_DISABLE_SANDBOX", "1")
 
-NETWORK_TOOLS = {"Hex Editor", "Similarity Search"}
 NO_WINDOW = {"Original Image"}  # shown in the main view, not as a tool window
 
 
@@ -28,6 +27,7 @@ def _photo(path):
 
 @pytest.mark.skipif(os.environ.get("SHERLOQ_SKIP_SMOKE") == "1", reason="SHERLOQ_SKIP_SMOKE=1")
 def test_every_tool_opens(tmp_path, monkeypatch):
+    from PySide6.QtCore import QCoreApplication, QEvent
     from PySide6.QtWidgets import QApplication
 
     app = QApplication.instance() or QApplication([])
@@ -35,6 +35,7 @@ def test_every_tool_opens(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "excepthook", lambda t, v, tb: errors.append("".join(traceback.format_exception(t, v, tb))))
     import gui.sherloq_app.main as M
     from gui.sherloq_app.core.utility import load_image
+    from gui.sherloq_app.ui import registry
     from gui.sherloq_app.ui.tools import wait_for_workers
 
     win = M.MainWindow()
@@ -47,7 +48,7 @@ def test_every_tool_opens(tmp_path, monkeypatch):
         for ti in range(group.childCount()):
             item = group.child(ti)
             name = item.text(0)
-            if name in NETWORK_TOOLS or name in NO_WINDOW:
+            if registry.find(name).network or name in NO_WINDOW:
                 continue
             before, windows = len(errors), len(win.mdi_area.subWindowList())
             try:
@@ -62,6 +63,7 @@ def test_every_tool_opens(tmp_path, monkeypatch):
             else:
                 missing.append(name)
     win.mdi_area.closeAllSubWindows()
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
     app.processEvents()
     actions = win.hide_menu.actions()
     for a in actions:
@@ -69,12 +71,16 @@ def test_every_tool_opens(tmp_path, monkeypatch):
         app.processEvents()
     hide_opened = len(win.mdi_area.subWindowList())
     win.mdi_area.closeAllSubWindows()
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
     app.processEvents()
     assert wait_for_workers(120000)
     app.processEvents()
     win.deleteLater()
+    # destroy closed windows now: a web view still alive when Python exits
+    # crashes Qt WebEngine's teardown (segmentation fault after the last test)
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
     app.processEvents()
     assert not failed, "\n\n".join(failed)
     assert not missing, f"no window: {missing}"
-    assert opened >= 85
+    assert opened == sum(1 for t in registry.TOOLS if not t.network and t.name not in NO_WINDOW)
     assert hide_opened == len(actions) and not errors

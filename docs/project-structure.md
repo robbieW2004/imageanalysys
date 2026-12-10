@@ -75,6 +75,7 @@ gui/
       blur.py               Blur and sharpness: edge re-blur ratio blur width, unsharp mask rims, cell deviation maps
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
+      registry.py           Every tool as one ToolSpec: tree, loader and Hide menu read it
       mplimage.py           Large images on matplotlib axes (visible region only)
     tools/                  Feature widgets grouped by toolbox category
       general/

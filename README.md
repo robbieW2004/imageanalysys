@@ -324,6 +324,7 @@ The Python Qt application now lives in the importable `gui/sherloq_app` package:
 - `bench/`: forgery generator, benchmark runner and calibration command line.
 - `core/`: shared image-processing helpers such as JPEG utilities and file loading.
 - `ui/`: reusable Qt widgets, viewers, tables and the tool tree.
+- `ui/registry.py`: every tool as one `ToolSpec` (group, name, tooltip, module, widget class, inputs). The tool tree, the loader and the Hide menu read it, so adding a tool means writing its widget and appending one entry.
 - `tools/`: analysis widgets grouped by toolbox category (`general`, `metadata`, `inspection`, `detail`, `colors`, `noise`, `jpeg`, `tampering`, `various`).
 - `paths.py`: centralized access to icons, models and bundled native helpers so code no longer depends on launching from `gui`.
 
