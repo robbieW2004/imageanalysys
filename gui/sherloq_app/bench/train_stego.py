@@ -39,6 +39,7 @@ RATES = (0.1, 0.2, 0.4)
 METHODS = {"lsbm": "LSB matching", "hill": "Adaptive (HILL)"}
 TRAIN_TILES = 12
 FALSE_ALARM = 0.05
+TILE_COUNTS = (1, 2, 4, 8, 16, 32, 64)  # thresholds for the mean vote of this many tiles
 EXT = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp"}
 
 
@@ -132,7 +133,7 @@ def fit(rows: list[dict], method: str, seed: int = 0) -> stego_ml.Ensemble:
 def cross_validate(rows: list[dict], method: str, folds: int = 3) -> dict:
     """Out of fold mean tile votes of clean and stego images."""
     clean, stego, tiles = [], {rate: [] for rate in RATES}, []
-    versions = []
+    versions, per_image = [], []
     for f in range(folds):
         train = [r for r in rows if r["photo"] % folds != f]
         test = [r for r in rows if r["photo"] % folds == f]
@@ -141,23 +142,39 @@ def cross_validate(rows: list[dict], method: str, folds: int = 3) -> dict:
             v = model.votes(r["clean"])
             clean.append(float(v.mean()))
             tiles.extend(v.tolist())
+            per_image.append(v)
             versions.append(r["version"])
             for rate in RATES:
                 stego[rate].append(float(model.votes(r[(method, rate)]).mean()))
     return {"clean": np.array(clean), "stego": {k: np.array(v) for k, v in stego.items()},
-            "tiles": np.array(tiles), "versions": np.array(versions)}
+            "tiles": np.array(tiles), "versions": np.array(versions), "per_image": per_image}
+
+
+def thresholds_by_count(per_image: list[np.ndarray], seed: int = 0, draws: int = 20) -> dict[str, float]:
+    """Threshold for the mean vote of n tiles of one clean image, for every
+    n in TILE_COUNTS: random n tile subsets of each out of fold image keep
+    the correlation of tiles within a picture."""
+    rng = np.random.default_rng(seed)
+    out = {}
+    for n in TILE_COUNTS:
+        means = [float(rng.choice(v, min(n, len(v)), replace=False).mean()) for v in per_image for _ in range(draws)]
+        out[str(n)] = float(np.quantile(means, 1 - FALSE_ALARM))
+    return out
 
 
 def summary(cv_result: dict) -> dict:
     clean = cv_result["clean"]
+    by_count = thresholds_by_count(cv_result["per_image"])
+    meta = {"thresholds": by_count}
+    limits = np.array([stego_ml.threshold_for(meta, len(v)) for v in cv_result["per_image"]])
     thr = float(np.quantile(clean, 1 - FALSE_ALARM))
-    out = {"threshold": thr, "tile_threshold": float(np.quantile(cv_result["tiles"], 1 - FALSE_ALARM)),
-           "false_alarm": float((clean > thr).mean()), "clean_images": len(clean), "detection": {}}
+    out = {"threshold": thr, "thresholds": by_count, "tile_threshold": float(np.quantile(cv_result["tiles"], 1 - FALSE_ALARM)),
+           "false_alarm": float((clean > limits).mean()), "clean_images": len(clean), "detection": {}}
     for rate, s in cv_result["stego"].items():
-        per = {"all": float((s > thr).mean())}
+        per = {"all": float((s > limits).mean())}
         for version in sorted(set(cv_result["versions"])):
             sel = cv_result["versions"] == version
-            per[version] = float((s[sel] > thr).mean())
+            per[version] = float((s[sel] > limits[sel]).mean())
         out["detection"][str(rate)] = per
     return out
 

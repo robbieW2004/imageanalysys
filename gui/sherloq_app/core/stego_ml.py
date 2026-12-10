@@ -253,11 +253,23 @@ MODELS = {"LSB matching": "stego_lsbm.npz", "Adaptive (HILL)": "stego_hill.npz"}
 class Verdict:
     name: str
     score: float  # mean vote over the tiles
-    threshold: float  # calibrated on clean photos (meta "threshold")
+    threshold: float  # for this many tiles, calibrated on clean photos
     flagged: bool
     votes: np.ndarray  # per tile
     tile_threshold: float
     meta: dict
+
+
+def threshold_for(meta: dict, tiles: int) -> float:
+    """Decision threshold on the mean vote of ``tiles`` tiles: fewer tiles
+    vary more, so they need a higher threshold for the same false alarms.
+    Interpolated in log tile count between the calibrated counts."""
+    table = meta.get("thresholds")
+    if not table:
+        return float(meta.get("threshold", 0.5))
+    counts = np.array(sorted(int(k) for k in table))
+    values = np.array([table[str(c)] for c in counts])
+    return float(np.interp(np.log(max(tiles, 1)), np.log(counts), values))
 
 
 def load_models(directory: str | Path = MODEL_DIR) -> dict[str, Ensemble]:
@@ -282,6 +294,6 @@ def analyse(image: np.ndarray, models: dict[str, Ensemble] | None = None, max_ti
     for name, model in models.items():
         votes = model.votes(feats)
         score = float(votes.mean())
-        thr = float(model.meta.get("threshold", 0.5))
+        thr = threshold_for(model.meta, len(grid))
         verdicts.append(Verdict(name, score, thr, score > thr, votes, float(model.meta.get("tile_threshold", 0.5)), model.meta))
     return verdicts, grid
