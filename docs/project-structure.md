@@ -69,13 +69,16 @@ gui/
       daylight.py           Scene light from the exposure settings against the sun elevation at the claimed time and place
       xmp_history.py        XMP edit history: saves and changed parts, document ancestors, retouch areas, IPTC source type
       gen_metadata.py       Generator metadata: A1111, ComfyUI, InvokeAI, NovelAI, Midjourney recipes, stealth pnginfo
+      embedded.py           Embedded previews, MPF images, depth maps, motion photo clips, appended media; compared with the main picture
+      identifiers.py        Serial numbers, counters, owner and document IDs; links and counter order across a folder
+      stego_ml.py           Trained steganalysis: SPAM and colour residual features, FLD ensemble
       blur.py               Blur and sharpness: edge re-blur ratio blur width, unsharp mask rims, cell deviation maps
     bench/                  Forgery generator and benchmark (python -m gui.sherloq_app.bench)
     ui/                     Reusable Qt widgets, viewers and tool tree
       mplimage.py           Large images on matplotlib axes (visible region only)
     tools/                  Feature widgets grouped by toolbox category
       general/
-      metadata/             Header, EXIF, thumbnail, geolocation, XMP edit history, generator metadata
+      metadata/             Header, EXIF, thumbnail, geolocation, XMP edit history, generator metadata, embedded media, device identifiers
       inspection/
       detail/
       colors/

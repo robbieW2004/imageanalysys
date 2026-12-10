@@ -9,6 +9,18 @@ neighbouring noise values a little. Machine learned steganalysis measures
 thousands of those statistics and learns from examples how embedding moves
 them.
 
+* Colour residual features (what the shipped models use): seven high pass
+  residuals of the SRM family (J. Fridrich and J. Kodovsky, "Rich models
+  for steganalysis of digital images", IEEE TIFS 7(3), 2012): first,
+  second and third order differences, the 3x3 and 5x5 "KB" and "KV"
+  kernels, each rounded and truncated at 2, and the joint histogram of the
+  red, green and blue residual at the same pixel (125 values per kernel,
+  875 in all). Camera colour is interpolated from a mosaic, so the three
+  residuals of a pixel are strongly tied; embedding changes each colour
+  value independently and loosens that tie, which the joint histogram sees
+  far better than single channel statistics (the idea behind the colour
+  rich models of M. Goljan, J. Fridrich and R. Cogranne, "Rich model for
+  steganalysis of color images", IEEE WIFS 2014).
 * Spatial features: SPAM (T. Pevny, P. Bas, J. Fridrich, "Steganalysis by
   subtractive pixel adjacency matrix", IEEE TIFS 5(2), 2010): second order
   Markov transition probabilities of neighbouring pixel differences,
@@ -20,8 +32,10 @@ them.
   random subset of the features and a bootstrap sample of the training
   images, vote.
 
-Models are trained by ``gui/sherloq_app/bench/train_stego.py`` on images
-made by Sherloq's own hiders and stored as small npz files in gui/models.
+Models are trained by ``python -m gui.sherloq_app.bench.train_stego`` on
+camera photos with simulated LSB matching and HILL adaptive embedding (the
+schemes of Sherloq's own hiders) and stored as small npz files in
+gui/models, with a decision threshold calibrated on held out clean photos.
 
 No Qt dependency.
 """
@@ -32,9 +46,13 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import cv2 as cv
 import numpy as np
 
 SPAM_T = 3
+COLOR_T = 2
+TILE = 256
+MAX_TILES = 64
 MODEL_DIR = Path(__file__).resolve().parents[2] / "models"
 
 
@@ -74,6 +92,67 @@ def spatial_features(image: np.ndarray) -> np.ndarray:
     return np.mean([spam(img[:, :, k]) for k in range(min(3, img.shape[2]))], axis=0)
 
 
+def _k(rows, div=1.0):
+    return np.array(rows, np.float32) / div
+
+
+# SRM residual kernels (correlation form)
+KERNELS = {
+    "1st horizontal": _k([[0, 0, 0], [0, -1, 1], [0, 0, 0]]),
+    "1st vertical": _k([[0, 0, 0], [0, -1, 0], [0, 1, 0]]),
+    "2nd horizontal": _k([[0, 0, 0], [1, -2, 1], [0, 0, 0]]),
+    "2nd vertical": _k([[0, 1, 0], [0, -2, 0], [0, 1, 0]]),
+    "KB 3x3": _k([[-1, 2, -1], [2, -4, 2], [-1, 2, -1]], 4),
+    "3rd horizontal": _k([[0] * 5, [0] * 5, [0, 1, -3, 3, -1], [0] * 5, [0] * 5], 3),
+    "KV 5x5": _k([[-1, 2, -2, 2, -1], [2, -6, 8, -6, 2], [-2, 8, -12, 8, -2], [2, -6, 8, -6, 2], [-1, 2, -2, 2, -1]], 12),
+}
+
+
+def color_features(image: np.ndarray, T: int = COLOR_T) -> np.ndarray:
+    """Joint (B, G, R) histogram of each truncated residual: 7 x 125 values."""
+    x = np.asarray(image)[:, :, :3].astype(np.float32)
+    n = 2 * T + 1
+    out = []
+    for k in KERNELS.values():
+        r = [
+            np.clip(np.round(cv.filter2D(x[:, :, c], -1, k, borderType=cv.BORDER_REFLECT)[2:-2, 2:-2]), -T, T).astype(np.int64) + T
+            for c in range(3)
+        ]
+        h = np.bincount(((r[0] * n + r[1]) * n + r[2]).ravel(), minlength=n**3).astype(np.float64)
+        out.append(h / max(h.sum(), 1.0))
+    return np.concatenate(out)
+
+
+def is_color(image: np.ndarray) -> bool:
+    img = np.asarray(image)
+    if img.ndim != 3 or img.shape[2] < 3:
+        return False
+    sample = img[:: max(1, img.shape[0] // 64), :: max(1, img.shape[1] // 64), :3].astype(np.int16)
+    return bool(np.any(sample[:, :, 0] != sample[:, :, 1]) or np.any(sample[:, :, 1] != sample[:, :, 2]))
+
+
+def tile_grid(shape, tile: int = TILE, max_tiles: int = MAX_TILES) -> list[tuple[int, int, int]]:
+    """Up to ``max_tiles`` (y, x, size) squares spread evenly over the image."""
+    h, w = shape[:2]
+    size = min(tile, h, w)
+    ny, nx = max(1, h // size), max(1, w // size)
+    while ny * nx > max_tiles:
+        if ny >= nx:
+            ny -= 1
+        else:
+            nx -= 1
+    ys = np.linspace(0, h - size, ny).round().astype(int) if ny > 1 else [(h - size) // 2]
+    xs = np.linspace(0, w - size, nx).round().astype(int) if nx > 1 else [(w - size) // 2]
+    return [(int(y), int(x), size) for y in ys for x in xs]
+
+
+def tile_features(image: np.ndarray, grid=None) -> tuple[np.ndarray, list[tuple[int, int, int]]]:
+    img = np.asarray(image)
+    grid = grid or tile_grid(img.shape)
+    feats = np.array([color_features(img[y : y + s, x : x + s]) for y, x, s in grid], np.float32)
+    return feats, grid
+
+
 # -------------------------------------------------------------- classifier
 @dataclass
 class Ensemble:
@@ -84,6 +163,7 @@ class Ensemble:
     weights: np.ndarray  # (L, d_sub)
     thresholds: np.ndarray  # (L,)
     meta: dict = field(default_factory=dict)
+    scales: np.ndarray | None = None  # (L,) spread of each learner's training projections
 
     @classmethod
     def fit(
@@ -99,24 +179,37 @@ class Ensemble:
         subsets = np.zeros((learners, d_sub), np.int32)
         weights = np.zeros((learners, d_sub))
         thresholds = np.zeros(learners)
+        scales = np.ones(learners)
         for k in range(learners):
             sub = np.sort(rng.choice(d, d_sub, replace=False))
             boot = rng.integers(0, n, n)
             c, s = cover[boot][:, sub], stego[boot][:, sub]
             w, t = _fld(c, s)
             subsets[k], weights[k], thresholds[k] = sub, w, t
-        return cls(subsets, weights, thresholds, dict(meta or {}))
+            spread = np.std(np.concatenate([c @ w, s @ w]))
+            scales[k] = spread if spread > 0 else 1.0
+        return cls(subsets, weights, thresholds, dict(meta or {}), scales)
+
+    def _projections(self, features: np.ndarray) -> np.ndarray:
+        x = np.atleast_2d(np.asarray(features, np.float64))
+        return np.einsum("nld,ld->nl", x[:, self.subsets], self.weights)
 
     def votes(self, features: np.ndarray) -> np.ndarray:
         """Share of the base learners that call each row stego (0 to 1)."""
-        x = np.atleast_2d(np.asarray(features, np.float64))
-        proj = np.einsum("nld,ld->nl", x[:, self.subsets], self.weights)
-        return (proj > self.thresholds[None]).mean(axis=1)
+        return (self._projections(features) > self.thresholds[None]).mean(axis=1)
+
+    def score(self, features: np.ndarray) -> np.ndarray:
+        """Mean margin of the base learners, each in units of the spread of
+        its training projections: a continuous version of the vote, above 0
+        leaning stego. Decisions use thresholds calibrated on clean images."""
+        scales = self.scales if self.scales is not None else np.ones(len(self.thresholds))
+        return ((self._projections(features) - self.thresholds[None]) / scales[None]).mean(axis=1)
 
     def save(self, path: str | Path) -> None:
         np.savez_compressed(
             path, subsets=self.subsets.astype(np.int16), weights=self.weights.astype(np.float32),
             thresholds=self.thresholds, meta=np.array(json.dumps(self.meta)),
+            scales=self.scales if self.scales is not None else np.ones(len(self.thresholds)),
         )
 
     @classmethod
@@ -124,7 +217,7 @@ class Ensemble:
         with np.load(path, allow_pickle=False) as z:
             return cls(
                 z["subsets"].astype(np.int64), z["weights"].astype(np.float64), z["thresholds"],
-                json.loads(str(z["meta"])),
+                json.loads(str(z["meta"])), z["scales"] if "scales" in z.files else None,
             )
 
 
@@ -150,3 +243,45 @@ def _fld(cover: np.ndarray, stego: np.ndarray) -> tuple[np.ndarray, float]:
     s0, s1 = np.sort(p0), np.sort(p1)
     err = (len(s0) - np.searchsorted(s0, cand, "right")) + np.searchsorted(s1, cand, "right")
     return w, float(cand[int(np.argmin(err))])
+
+
+# ---------------------------------------------------------------- analysis
+MODELS = {"LSB matching": "stego_lsbm.npz", "Adaptive (HILL)": "stego_hill.npz"}
+
+
+@dataclass
+class Verdict:
+    name: str
+    score: float  # mean vote over the tiles
+    threshold: float  # calibrated on clean photos (meta "threshold")
+    flagged: bool
+    votes: np.ndarray  # per tile
+    tile_threshold: float
+    meta: dict
+
+
+def load_models(directory: str | Path = MODEL_DIR) -> dict[str, Ensemble]:
+    out = {}
+    for name, file in MODELS.items():
+        path = Path(directory) / file
+        if path.exists():
+            out[name] = Ensemble.load(path)
+    return out
+
+
+def analyse(image: np.ndarray, models: dict[str, Ensemble] | None = None, max_tiles: int = MAX_TILES):
+    """Score up to ``max_tiles`` tiles of a colour image with every model.
+    Returns (verdicts, grid); an empty list when the image is grey or
+    smaller than 64 pixels."""
+    img = np.asarray(image)
+    models = load_models() if models is None else models
+    if not is_color(img) or min(img.shape[:2]) < 64:
+        return [], []
+    feats, grid = tile_features(img[:, :, :3], tile_grid(img.shape, TILE, max_tiles))
+    verdicts = []
+    for name, model in models.items():
+        votes = model.votes(feats)
+        score = float(votes.mean())
+        thr = float(model.meta.get("threshold", 0.5))
+        verdicts.append(Verdict(name, score, thr, score > thr, votes, float(model.meta.get("tile_threshold", 0.5)), model.meta))
+    return verdicts, grid

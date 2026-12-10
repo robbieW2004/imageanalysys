@@ -100,6 +100,7 @@ TOOLS = {
     (11, 9): ("gui.sherloq_app.tools.stego.bpcs", "BPCSWidget", ('filename', 'image')),
     (11, 10): ("gui.sherloq_app.tools.stego.text_stego", "TextStegoWidget", ('filename',)),
     (11, 11): ("gui.sherloq_app.tools.stego.hidden_codes", "HiddenCodesWidget", ('filename', 'image')),
+    (11, 12): ("gui.sherloq_app.tools.stego.trained", "TrainedStegoWidget", ('filename', 'image')),
     (12, 0): ("gui.sherloq_app.tools.hiding.methods", "HideCodeWidget", ('filename', 'image')),
     (12, 1): ("gui.sherloq_app.tools.hiding.methods", "HideLsbWidget", ('filename', 'image')),
     (12, 2): ("gui.sherloq_app.tools.hiding.methods", "HideKeyedWidget", ('filename', 'image')),

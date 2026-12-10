@@ -396,6 +396,7 @@ class ToolTree(QTreeWidget):
                 self.tr("BPCS Steganalysis"),
                 self.tr("Text Steganography"),
                 self.tr("Hidden Codes"),
+                self.tr("Trained Steganalysis"),
             ]
         )
         tool_infos.append(
@@ -412,9 +413,10 @@ class ToolTree(QTreeWidget):
                 self.tr("Detect and read data hidden in the noisy blocks of every bit plane (BPCS)"),
                 self.tr("Find and decode text hidden in the file's text fields: invisible Unicode, zero width encoders, whitespace, homoglyphs"),
                 self.tr("Find and decode QR codes and barcodes hidden in bit planes, alpha, palette parity or low contrast"),
+                self.tr("Machine learned detector for LSB matching and content adaptive hiding, which leave no simple statistical trace"),
             ]
         )
-        tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
+        tool_progress.extend([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3])
 
         # [12]
         group_names.append(self.tr("[Hiding]"))
