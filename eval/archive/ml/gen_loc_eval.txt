@@ -1,0 +1,13 @@
+fold 0
+fold 1
+fold 2
+jpg90 flux      votes det 0.18 auc 0.88 | con_votes det 0.44 auc 0.88 | con_spec det 0.00 auc 0.47
+jpg90 hidream   votes det 0.32 auc 0.91 | con_votes det 0.57 auc 0.91 | con_spec det 0.01 auc 0.54
+jpg90 sd35      votes det 0.35 auc 0.84 | con_votes det 0.51 auc 0.84 | con_spec det 0.01 auc 0.61
+jpg90 sdxl      votes det 0.31 auc 0.90 | con_votes det 0.65 auc 0.90 | con_spec det 0.03 auc 0.47
+jpg90 yosemite  votes det 0.01 auc 0.77 | con_votes det 0.31 auc 0.77 | con_spec det 0.00 auc 0.58
+png flux      votes det 1.00 auc 0.99 | con_votes det 0.97 auc 0.99 | con_spec det 0.00 auc 0.42
+png hidream   votes det 1.00 auc 0.98 | con_votes det 0.97 auc 0.98 | con_spec det 0.00 auc 0.50
+png sd35      votes det 0.43 auc 0.91 | con_votes det 0.59 auc 0.91 | con_spec det 0.01 auc 0.70
+png sdxl      votes det 0.00 auc 0.64 | con_votes det 0.00 auc 0.64 | con_spec det 0.00 auc 0.63
+png yosemite  votes det 0.00 auc 0.82 | con_votes det 0.23 auc 0.82 | con_spec det 0.00 auc 0.55
