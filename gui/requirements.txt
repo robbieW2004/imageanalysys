@@ -1,3 +1,6 @@
+# Core dependencies, the same as [project.dependencies] in pyproject.toml.
+# Optional tools: pip install -e ".[noiseprint]" (Composite Splicing, PyTorch),
+# ".[ml]" (Median Filtering, XGBoost), ".[trufor]" or ".[all]".
 cryptography>=46,<52
 h5py>=3.16,<4
 joblib>=1.6,<2
@@ -11,5 +14,3 @@ rawpy>=0.28,<1
 scikit-learn>=1.9,<2
 scipy>=1.18,<2
 sewar>=0.4.10,<0.5
-torch>=2.15,<3
-xgboost>=3.4,<4

@@ -1,7 +1,6 @@
 import os
 import shutil
 import sys
-import rawpy
 from time import time
 
 import cv2 as cv
@@ -237,6 +236,8 @@ def load_image(parent, filename=None):
             return nothing
     ext = os.path.splitext(filename)[1][1:].lower()
     if ext in raw_exts:
+        import rawpy  # about half a second to import: only for raw files
+
         with rawpy.imread(filename) as raw:
             image = cv.cvtColor(
                 raw.postprocess(

@@ -18,7 +18,7 @@ from matplotlib.backends.backend_qt5agg import FigureCanvas
 from matplotlib.figure import Figure
 
 from gui.sherloq_app.ui.tools import ToolWidget
-from gui.sherloq_app.core.utility import compute_hist, count_colors, modify_font, ParamSlider, color_by_value
+from gui.sherloq_app.core.utility import compute_hist, count_colors, modify_font, ParamSlider
 
 
 class HistWidget(ToolWidget):

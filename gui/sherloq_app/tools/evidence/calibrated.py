@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
 
 from gui.sherloq_app.bench.detectors import DETECTORS
 from gui.sherloq_app.core import calibration as cal
-from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
+from gui.sherloq_app.ui.tools import ToolWidget, disable_if_missing, keep_alive
 
 DEFAULT_TOOLS = {"ela", "wavelet_noise", "minmax", "jpeg_ghost", "noiseprint"}
 
@@ -90,6 +90,7 @@ class CalibratedWidget(ToolWidget):
             item.setToolTip(det.rule)
             item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
             item.setCheckState(Qt.Checked if name in DEFAULT_TOOLS else Qt.Unchecked)
+            disable_if_missing(item, det)
             self.tool_list.addItem(item)
         self.tool_list.setMaximumHeight(140)
         self.run_button = QPushButton("Calibrate")

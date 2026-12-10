@@ -31,7 +31,6 @@ from PIL import Image
 
 from gui.sherloq_app.core import prnu
 from gui.sherloq_app.core import prnu_cluster
-from gui.sherloq_app.core.utility import norm_mat
 from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
 from gui.sherloq_app.ui.viewer import ImageViewer
 

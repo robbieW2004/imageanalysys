@@ -1,4 +1,3 @@
-from itertools import compress
 from os.path import splitext
 from time import time
 

@@ -111,7 +111,11 @@ def region_test(
     """
     from gui.sherloq_app.bench.detectors import DETECTORS
 
-    names = list(detectors) if detectors is not None else list(DETECTORS)
+    if detectors is None:  # every detector whose optional modules are installed
+        from gui.sherloq_app import optional
+
+        detectors = [n for n, d in DETECTORS.items() if not optional.missing(d.needs)]
+    names = list(detectors)
     mask = np.asarray(mask, bool)
     results, maps = [], {}
     for name in names:

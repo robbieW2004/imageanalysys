@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
 
 from gui.sherloq_app.bench.detectors import DETECTORS
 from gui.sherloq_app.core import detectability as dt
-from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
+from gui.sherloq_app.ui.tools import ToolWidget, disable_if_missing, keep_alive
 from gui.sherloq_app.ui.viewer import DynamicView
 
 EDIT_LABELS = {
@@ -109,6 +109,7 @@ class BlindSpotWidget(ToolWidget):
             item.setToolTip(det.rule)
             item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
             item.setCheckState(Qt.Checked if name in FAST else Qt.Unchecked)
+            disable_if_missing(item, det)
             self.tool_list.addItem(item)
         self.tool_list.setMaximumHeight(130)
         self.run_button = QPushButton("Map Blind Spots")

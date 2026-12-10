@@ -8,3 +8,7 @@
 __pycache__/
 
 pyrightconfig.json
+
+# packaging
+build/
+*.egg-info/

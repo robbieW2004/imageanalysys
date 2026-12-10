@@ -14,8 +14,9 @@ from PySide6.QtWidgets import (
 )
 
 from gui.sherloq_app.ui.icons import themed_icon
+from gui.sherloq_app import optional
 from gui.sherloq_app.ui import registry
-from gui.sherloq_app.ui.tools import wait_for_workers, ToolTree
+from gui.sherloq_app.ui.tools import MissingDependencyWidget, ToolTree, wait_for_workers
 from gui.sherloq_app.core.utility import modify_font, load_image
 
 HIDING_GROUP = registry.GROUPS.index(registry.HIDING)
@@ -324,12 +325,18 @@ class MainWindow(QMainWindow):
             spec = registry.find(item.data(0, Qt.UserRole + 3))
             if spec is None:
                 return
-            widget_class = getattr(importlib.import_module(spec.module), spec.cls)
-            QApplication.setOverrideCursor(Qt.WaitCursor)
-            try:
-                tool_widget = widget_class(*(getattr(self, a) for a in spec.inputs))
-            finally:
-                QApplication.restoreOverrideCursor()
+            lacking = optional.missing(spec.needs)
+            if lacking:
+                tool_widget = MissingDependencyWidget(spec.name, lacking)
+            else:
+                widget_class = getattr(importlib.import_module(spec.module), spec.cls)
+                QApplication.setOverrideCursor(Qt.WaitCursor)
+                try:
+                    tool_widget = widget_class(*(getattr(self, a) for a in spec.inputs))
+                finally:
+                    QApplication.restoreOverrideCursor()
+        except ModuleNotFoundError as e:  # a dependency missing from the environment
+            tool_widget = MissingDependencyWidget(item.text(0), [e.name or str(e)])
         except Exception as e:  # a missing or broken native library must not take Sherloq down
             QMessageBox.critical(
                 self,
@@ -378,7 +385,7 @@ class MainWindow(QMainWindow):
 
 def main():
     application = QApplication(sys.argv)
-    mainwindow = MainWindow()
+    _window = MainWindow()  # a reference keeps the window alive while the loop runs
     sys.exit(application.exec())
 
 

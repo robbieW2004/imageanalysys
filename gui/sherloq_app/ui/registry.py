@@ -35,6 +35,7 @@ class ToolSpec:
     inputs: tuple = ()  # MainWindow attributes passed to cls, in order
     progress: int = 3  # 0 = to do, 1 = debug, 2 = working, 3 = complete
     network: bool = False  # loads a web page when opened
+    needs: tuple = ()  # optional modules (see optional.py); missing ones get an install hint
 
 
 P = "gui.sherloq_app.tools."
@@ -377,6 +378,7 @@ TOOLS = (
         P + "tampering.splicing",
         "SplicingWidget",
         ("image", "filename"),
+        needs=("torch",),
     ),
     ToolSpec(
         "Tampering",
@@ -428,6 +430,7 @@ TOOLS = (
         "TruForWidget",
         ("filename", "image"),
         progress=2,
+        needs=("torch", "timm", "tqdm", "yacs"),
     ),
     # Various
     ToolSpec(
@@ -438,6 +441,7 @@ TOOLS = (
         "MedianWidget",
         ("image",),
         progress=2,
+        needs=("xgboost",),
     ),
     ToolSpec(
         "Various",

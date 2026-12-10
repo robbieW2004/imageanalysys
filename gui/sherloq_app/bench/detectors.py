@@ -30,6 +30,7 @@ class Detector:
     tool: str
     rule: str
     run: Callable[[np.ndarray], tuple[np.ndarray, float]]
+    needs: tuple = ()  # optional modules (gui/sherloq_app/optional.py)
 
 
 def _gray(img: np.ndarray) -> np.ndarray:
@@ -254,10 +255,10 @@ DETECTORS: dict[str, Detector] = {
     for d in [
         Detector("ela", "Error Level Analysis", "8x8 mean of the quality 75 ELA response", ela),
         Detector("wavelet_noise", "Wavelet Blocking", "|log noise level - median| per block", wavelet_noise),
-        Detector("noiseprint", "Composite Splicing", "Noiseprint blind heat map as is", noiseprint),
+        Detector("noiseprint", "Composite Splicing", "Noiseprint blind heat map as is", noiseprint, ("torch",)),
         Detector("jpeg_ghost", "JPEG Ghost Maps", "distance of each block's ghost quality from the dominant one", jpeg_ghost),
         Detector("minmax", "Min/Max Deviation", "|local density of strict extrema - median|, 32x32 window", minmax),
-        Detector("median_filter", "Median Filtering", "block probability, flat blocks zeroed; image score = max", median_filter),
+        Detector("median_filter", "Median Filtering", "block probability, flat blocks zeroed; image score = max", median_filter, ("xgboost",)),
         Detector("copy_move", "Copy-Move Forgery", "disks at clustered keypoints; image score = clustered matches", copy_move),
         Detector("illuminant", "Illuminant Map", "cell light colour angle to its neighbours (grey pixels); image score = 99th percentile", illuminant),
         Detector("cfa", "CFA Traces", "probability a 32 x 32 block lacks the demosaicing trace (0 when the image has none); image score = robust peak", cfa_traces),

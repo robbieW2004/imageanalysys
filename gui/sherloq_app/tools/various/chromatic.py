@@ -8,7 +8,6 @@ block, fits one radial model and shows each block's departure from it."""
 
 from __future__ import annotations
 
-import numpy as np
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QSpinBox, QVBoxLayout
 

@@ -34,7 +34,7 @@ from PySide6.QtWidgets import (
 from gui.sherloq_app.bench.detectors import DETECTORS
 from gui.sherloq_app.core import region_test as rt
 from gui.sherloq_app.tools.various.geometry import AnnotationView, _pen
-from gui.sherloq_app.ui.tools import ToolWidget, keep_alive
+from gui.sherloq_app.ui.tools import ToolWidget, disable_if_missing, keep_alive
 
 REGION_COLOR = QColor(255, 60, 60)
 REGION_FILL = QColor(255, 60, 60, 50)
@@ -124,6 +124,7 @@ class RegionTestWidget(ToolWidget):
             item.setToolTip(det.rule)
             item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
             item.setCheckState(Qt.Checked)
+            disable_if_missing(item, det)
             self.tool_list.addItem(item)
         self.tool_list.setMaximumHeight(140)
         self.run_button = QPushButton("Run Test")

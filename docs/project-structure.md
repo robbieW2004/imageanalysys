@@ -6,11 +6,14 @@ top-level folders under `gui`.
 
 ```text
 sherloq.py                  Compatibility launcher from the repository root
+pyproject.toml              Dependencies, optional extras (noiseprint, ml, trufor, all, dev), ruff and pytest settings
+.github/workflows/ci.yml    Ruff and the test suite on Ubuntu and Windows, core dependencies only
 gui/
   sherloq_app/              Sherloq Qt application package
     main.py                 QApplication entry point and main window
     examine.py              Command line examination without the GUI
     paths.py                Centralized paths for icons, models and bundled tools
+    optional.py             Optional modules, their extras and install hints
     core/                   Shared image-processing and utility helpers
       forensics.py          Tool algorithms shared by widgets and the benchmark
       prnu.py               Sensor noise fingerprints, PCE matching, localization

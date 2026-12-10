@@ -1,6 +1,6 @@
 """Tests for the exposure against sun elevation check."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 import numpy as np
 from PIL import Image

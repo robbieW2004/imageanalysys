@@ -1,6 +1,7 @@
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QTreeWidget, QTreeWidgetItem, QWidget
+from PySide6.QtWidgets import QLabel, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
 
+from gui.sherloq_app import optional
 from gui.sherloq_app.core.utility import modify_font
 from gui.sherloq_app.ui import registry
 from gui.sherloq_app.ui.icons import themed_icon
@@ -36,6 +37,34 @@ class ToolWidget(QWidget):
 
     def __init__(self, parent=None):
         super(ToolWidget, self).__init__(parent)
+
+
+def disable_if_missing(item, detector):
+    """Grey out and uncheck a detector list item whose optional modules are missing."""
+    lacking = optional.missing(detector.needs)
+    if lacking:
+        item.setCheckState(Qt.Unchecked)
+        item.setFlags(item.flags() & ~Qt.ItemIsEnabled)
+        item.setToolTip(f"{', '.join(lacking)} is not installed. Install with:\n{optional.install_hint(lacking)}")
+    return not lacking
+
+
+class MissingDependencyWidget(ToolWidget):
+    """Shown in place of a tool whose optional modules are not installed."""
+
+    def __init__(self, tool, modules, parent=None):
+        super().__init__(parent)
+        self.modules = list(modules)
+        label = QLabel(
+            f"{tool} needs {', '.join(self.modules)}, which is not installed.\n\n"
+            f"Install it with:\n{optional.install_hint(self.modules)}\n\n"
+            "then restart Sherloq."
+        )
+        label.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        label.setWordWrap(True)
+        layout = QVBoxLayout(self)
+        layout.addWidget(label)
+        layout.addStretch()
 
 
 class ToolTree(QTreeWidget):

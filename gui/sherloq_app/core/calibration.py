@@ -167,8 +167,12 @@ class Calibrated:
 def calibrate(image: np.ndarray, reference: Reference, detectors: list[str] | None = None) -> list[Calibrated]:
     from gui.sherloq_app.bench.detectors import DETECTORS
 
+    from gui.sherloq_app import optional
+
+    if not detectors:  # every calibrated detector whose optional modules are installed
+        detectors = [d for d in reference.scores if d in DETECTORS and not optional.missing(DETECTORS[d].needs)]
     out = []
-    for d in detectors or list(reference.scores):
+    for d in detectors:
         ref = np.asarray(reference.scores[d], np.float64)
         ref = ref[np.isfinite(ref)]
         score = float(DETECTORS[d].run(image)[1])

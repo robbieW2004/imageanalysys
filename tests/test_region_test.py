@@ -1,7 +1,6 @@
 import numpy as np
 import pytest
 
-from gui.sherloq_app.bench import forge
 from gui.sherloq_app.core import region_test as rt
 
 

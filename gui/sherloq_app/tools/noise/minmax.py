@@ -2,14 +2,12 @@ from time import time
 
 import cv2 as cv
 import numpy as np
-from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
     QComboBox,
     QSpinBox,
     QPushButton,
-    QProgressDialog,
     QLabel,
 )
 

@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sherloq"
+version = "0.1.0.dev0"
+description = "An open source digital image forensic toolset"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+# Core: every tool except Composite Splicing (noiseprint), Median Filtering (ml)
+# and TruFor (trufor). Keep gui/requirements.txt in step (tests/test_packaging.py).
+dependencies = [
+    "cryptography>=46,<52",
+    "h5py>=3.16,<4",
+    "joblib>=1.6,<2",
+    "matplotlib>=3.11,<4",
+    "numpy>=2.5,<3",
+    "opencv-contrib-python-headless>=5.1,<6",
+    "pillow>=13,<14",
+    "pyside6>=6.12,<7",
+    "PyWavelets>=1.10,<2",
+    "rawpy>=0.28,<1",
+    "scikit-learn>=1.9,<2",
+    "scipy>=1.18,<2",
+    "sewar>=0.4.10,<0.5",
+]
+
+[project.optional-dependencies]
+noiseprint = ["torch>=2.15,<3"]
+ml = ["xgboost>=3.4,<4"]
+trufor = ["torch>=2.15,<3", "timm>=1.0.31,<2", "tqdm>=4.70,<5", "yacs>=0.1.8"]
+all = ["sherloq[noiseprint,ml,trufor]"]
+dev = ["pytest>=8", "ruff>=0.15", "scikit-image>=0.25"]  # scikit-image: test images
+
+[project.scripts]
+sherloq = "gui.sherloq_app.main:main"
+sherloq-examine = "gui.sherloq_app.examine:main"
+
+[project.urls]
+Source = "https://github.com/GuidoBartoli/sherloq"
+
+[tool.setuptools.packages.find]
+include = ["gui", "gui.*"]
+exclude = ["gui.TruFor_main*"]
+
+[tool.setuptools.package-data]
+gui = [
+    "icons/**/*",
+    "models/*",
+    "pyexiftool/**/*",
+    "butteraugli/**/*",
+    "ssimulacra/**/*",
+]
+"gui.noiseprint" = ["**/*.npz", "**/*.pth", "**/*.txt"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.pyc", "__pycache__/*", ".gitignore"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["eval/archive", "gui/TruFor_main", "gui/noiseprint", "gui/pyexiftool"]
+
+[tool.ruff.lint]
+# pyflakes and syntax errors: the checks CI enforces
+select = ["E9", "F"]

@@ -225,19 +225,26 @@ The pinned releases (OpenCV 5.1, PySide6 6.12, PyTorch 2.15, Pillow 13, NumPy 2.
 ## [3/4] Install dependencies
 
 ```console
-$ uv pip install -r gui/requirements.txt
+$ uv pip install -e .
 ```
 
-Noiseprint (used by Composite Splicing) runs on PyTorch. On Linux the default PyTorch wheel also downloads several GB of CUDA libraries; if you have no NVIDIA GPU, install the CPU build first:
+This installs the core dependencies from `pyproject.toml` (the same list as `gui/requirements.txt`). Every tool works with them except three, which need an optional extra:
+
+| Extra | Tools | Installs |
+|---|---|---|
+| `noiseprint` | Composite Splicing, the Noiseprint option of Calibrated Scores, Blind Spots and Region Test | PyTorch |
+| `ml` | Median Filtering and its detector option | XGBoost |
+| `trufor` | TruFor (also needs the TruFor folder, see the tool) | PyTorch, timm, tqdm, yacs |
+| `all` | all of the above | |
+
+```console
+$ uv pip install -e ".[all]"
+```
+
+A tool whose extra is missing opens with the install command instead of failing, and its detector option is greyed out. On Linux the default PyTorch wheel also downloads several GB of CUDA libraries; if you have no NVIDIA GPU, install the CPU build before the extra:
 
 ```console
 $ uv pip install torch --index-url https://download.pytorch.org/whl/cpu
-```
-
-Some experimental AI-backed tools need additional packages. Install them only if you plan to use those tools:
-
-```console
-$ uv pip install -r gui/requirements_ai_solutions.txt
 ```
 
 ## [4/4] Launch program
@@ -279,9 +286,12 @@ Run this command from the terminal: `sudo apt install -y libxcb-cursor-dev`
 ## Running tests
 
 ```console
-$ uv pip install pytest
+$ uv pip install -e ".[dev]"
 $ python -m pytest tests
+$ ruff check .
 ```
+
+Tests that need an optional extra skip when it is missing.
 
 # Benchmarking the tools
 
@@ -336,14 +346,10 @@ See [docs/project-structure.md](docs/project-structure.md) for a contributor-ori
 When a new version is released, update the local working copy with Git or by downloading the latest source, then refresh the environment from the Sherloq root folder:
 
 ```console
-$ uv pip install --upgrade -r gui/requirements.txt
+$ uv pip install --upgrade -e ".[all]"
 ```
 
-If you installed the optional AI dependencies, refresh them too:
-
-```console
-$ uv pip install --upgrade -r gui/requirements_ai_solutions.txt
-```
+Leave out `[all]` (or name only the extras you use) if you installed the core set.
 
 # Recommended Resources for Getting Started
 - Paper with practical examples and thoughtful analysis for techniques that have since been implemented in Sherloq: "A Picture's Worth: Digital Image Analysis and Forensics" ([Neal Krawetz](https://www.hackerfactor.com/)) [[paper](http://blackhat.com/presentations/bh-dc-08/Krawetz/Whitepaper/bh-dc-08-krawetz-WP.pdf)]

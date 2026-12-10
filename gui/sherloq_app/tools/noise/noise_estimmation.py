@@ -14,8 +14,6 @@ from gui.sherloq_app.ui.viewer import ImageViewer
 from gui.sherloq_app.core import forensics
 
 #algorithm necessary imports
-import numpy as np
-import pywt
 import cv2
 
 class NoiseWaveletBlockingWidget(ToolWidget):

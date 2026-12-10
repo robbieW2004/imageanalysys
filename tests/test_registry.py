@@ -59,3 +59,29 @@ def test_tree_and_menu_follow_registry():
     ]
     assert tree.version == "2.67f"
     win.deleteLater()
+
+
+def test_missing_optional_module_opens_install_hint(monkeypatch):
+    from PySide6.QtCore import QCoreApplication, QEvent, Qt
+    from PySide6.QtWidgets import QApplication, QLabel
+
+    app = QApplication.instance() or QApplication([])
+    from gui.sherloq_app import optional
+    from gui.sherloq_app.main import MainWindow
+    from gui.sherloq_app.ui.tools import MissingDependencyWidget
+
+    monkeypatch.setattr(optional, "missing", lambda modules: [m for m in modules if m == "torch"])
+    win = MainWindow()
+    win.tree_widget.setEnabled(True)
+    item = win.tree_widget.findItems("Composite Splicing", Qt.MatchFixedString | Qt.MatchRecursive)[0]
+    win.open_tool(item, None)
+    (sub,) = win.mdi_area.subWindowList()
+    widget = sub.widget()
+    assert isinstance(widget, MissingDependencyWidget) and widget.modules == ["torch"]
+    text = widget.findChild(QLabel).text()
+    assert "pip install torch" in text and ".[noiseprint]" in text
+    win.mdi_area.closeAllSubWindows()
+    win.deleteLater()
+    QCoreApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+    app.processEvents()
+
