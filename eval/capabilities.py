@@ -47,12 +47,21 @@ def render() -> str:
         lines.append(f"| {label} | {kinds.get(kind, 0)} | {meaning} |")
     lines.append("")
     if bench:
+        runs = "; ".join(
+            f"{r['images']} images from {r['photos']} camera photos {r['setup']} "
+            f"(`eval/results/{name}.md`, commit {r['commit']})"
+            for name, r in bench["runs"].items()
+        )
         lines += [
-            f"Benchmark numbers: {bench['images']} forged and pristine images made from {bench['photos']} "
-            f"camera photos (PNG, JPEG 95 and JPEG 80), `{bench['source']}` at commit {bench['commit']}; "
-            "full tables in `eval/results/benchmark.md`. Pixel AUC measures how well the map separates "
+            f"Benchmark numbers come from `{bench['source']}`, forged and pristine images saved as PNG, "
+            f"JPEG 95 and JPEG 80: {runs}. Pixel AUC measures how well the map separates "
             "edited from untouched pixels, image AUC how well the tool's score separates edited from "
-            "untouched images; 0.5 is chance, 1.0 is perfect.",
+            "untouched images; 0.5 is chance, 1.0 is perfect. A detector that gives no result on an image "
+            "(it finds none of the trace it reads, or no copied region for the copy move detectors) "
+            "scores 0.5 there; the share of images with a result is "
+            "given when it is below 95%. Shrinking a photo erases the traces of camera hardware (demosaicing, "
+            "the camera encoder's JPEG grid, lens aberration), so the detectors that read them were also run "
+            "on native resolution crops.",
             "",
         ]
     for group in registry.GROUPS:

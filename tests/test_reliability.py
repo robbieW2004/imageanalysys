@@ -39,25 +39,37 @@ def test_benchmark_numbers_cover_detectors():
     data = reliability.benchmark()
     if not data:
         pytest.skip("no gui/sherloq_app/data/benchmark.json yet")
-    for name, det in DETECTORS.items():
-        if name in data["detectors"]:
-            assert "Forgery benchmark" in reliability.benchmark_note(det.tool)
-    assert {d["tool"] for d in data["detectors"].values()} <= {t.name for t in registry.TOOLS}
+    assert "benchmark" in data["runs"]
+    for run in data["runs"].values():
+        for name, det in run["detectors"].items():
+            assert det["tool"] == DETECTORS[name].tool
+            assert "Forgery benchmark" in reliability.benchmark_note(det["tool"])
+            assert det["answered"] is not None
+    assert {d["tool"] for r in data["runs"].values() for d in r["detectors"].values()} <= {
+        t.name for t in registry.TOOLS
+    }
 
 
 def test_benchmark_note_format(monkeypatch):
-    fake = {
-        "images": 10,
-        "photos": 2,
-        "detectors": {
-            "blur": {"tool": "Blur & Sharpness", "label": "blur", "pixel_auc": 0.61, "best_type": "splice",
-                     "best_pixel_auc": 0.8, "image_auc": 0.52},
-        },
-    }
+    def det(**kw):
+        return {"tool": "Blur & Sharpness", "label": "", "pixel_auc": 0.61, "best_type": "splice",
+                "best_pixel_auc": 0.8, "image_auc": 0.52, "answered": 1.0, **kw}
+
+    fake = {"runs": {
+        "benchmark": {"setup": "shrunk to 1024 px", "images": 10, "photos": 2,
+                      "detectors": {"blur": det(label="blur"), "sharpen": det(label="sharpen", answered=0.0)}},
+        "benchmark_crop": {"setup": "cropped to 2048 px at native resolution", "images": 10, "photos": 2,
+                           "detectors": {"blur": det(answered=0.4, best_type="double_jpeg")}},
+    }}
     monkeypatch.setattr(reliability, "benchmark", lambda: fake)
     note = reliability.benchmark_note("Blur & Sharpness")
-    assert note == ("Forgery benchmark, 10 images from 2 camera photos (AUC 0.5 is chance): "
-                    "blur: pixel AUC 0.61 (best 0.80 on splice), image AUC 0.52.")
+    assert note == (
+        "Forgery benchmark, 10 images from 2 camera photos shrunk to 1024 px (AUC 0.5 is chance): "
+        "blur: pixel AUC 0.61 (best 0.80 on splice), image AUC 0.52; sharpen: no result on any image. "
+        "Forgery benchmark, 10 images from 2 camera photos cropped to 2048 px at native resolution "
+        "(AUC 0.5 is chance): pixel AUC 0.61 (best 0.80 on double jpeg), image AUC 0.52, "
+        "a result on 40% of the images."
+    )
     assert reliability.benchmark_note("Original Image") == ""
 
 

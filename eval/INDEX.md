@@ -52,6 +52,18 @@ Status:
 | Adaptive Hiding (STC) | archived | `pa_eval.py`, `stc_t.py`, `ml/real_eval.py` | `pa_eval.txt`, `ml/real_eval_summary.txt` |
 | Print Tracking Dots | archived | `dots_eval.py` | `dots_eval.txt` |
 
+## Forgery benchmark
+
+| Run | Status | Script | Saved output |
+|---|---|---|---|
+| Every detector, 36 camera photos shrunk to 1024 px, 1152 images (6668 s on 4 cores) | maintained | `eval/eval_benchmark.py DATA` | `eval/results/benchmark.json`, `benchmark.md`, `benchmark_rows.csv.gz` |
+| Detectors of camera traces and JPEG history, 2048 px native resolution centre crops of the same photos, 1152 images | maintained | `eval/eval_benchmark.py DATA --crop 2048 --detectors cfa,chromatic,dimples,jpeg_compat,double_quant,jpeg_grid,jpeg_ghost` | `eval/results/benchmark_crop.json`, `benchmark_crop.md`, `benchmark_crop_rows.csv.gz` |
+
+Both feed `gui/sherloq_app/data/benchmark.json` (the numbers in the tool
+tree); `--app-data` rebuilds it from the saved results and `--rows FILE`
+rebuilds the results from a saved rows file. The archived benchmark of the
+original detectors (below) is superseded by these runs.
+
 ## Other evaluations in the archive
 
 | Subject | Scripts | Saved output |
@@ -85,3 +97,4 @@ Run a maintained evaluation with the dataset root built by
 `eval/fetch_datasets.py`:
 
     python eval/eval_xmp_history.py DATA
+    python eval/eval_benchmark.py DATA --jobs 4

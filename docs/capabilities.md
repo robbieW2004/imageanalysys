@@ -17,6 +17,8 @@ tool opens. Where the numbers come from: `eval/INDEX.md`.
 | Hides data | 12 | Hides data in the image; the round trip is checked with Sherloq's own detector |
 | External | 2 | Opens an external program or web service |
 
+Benchmark numbers come from `eval/eval_benchmark.py`, forged and pristine images saved as PNG, JPEG 95 and JPEG 80: 1152 images from 36 camera photos shrunk to 1024 px (`eval/results/benchmark.md`, commit 47e9be1). Pixel AUC measures how well the map separates edited from untouched pixels, image AUC how well the tool's score separates edited from untouched images; 0.5 is chance, 1.0 is perfect. A detector that gives no result on an image (it finds none of the trace it reads, or no copied region for the copy move detectors) scores 0.5 there; the share of images with a result is given when it is below 95%. Shrinking a photo erases the traces of camera hardware (demosaicing, the camera encoder's JPEG grid, lens aberration), so the detectors that read them were also run on native resolution crops.
+
 ## General
 
 | Tool | Label | What was measured | Source |
@@ -72,32 +74,32 @@ tool opens. Where the numbers come from: `eval/INDEX.md`.
 | Tool | Label | What was measured | Source |
 |---|---|---|---|
 | Signal Separation | Visual aid | Shows the image another way for you to judge; makes no finding of its own. |  |
-| Min/Max Deviation | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
+| Min/Max Deviation | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.64 (best 0.83 on noise), image AUC 0.51. | [eval_benchmark.py](../eval/eval_benchmark.py) |
 | Bit Plane Values | Visual aid | Shows the image another way for you to judge; makes no finding of its own. |  |
-| Wavelet Blocking | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
+| Wavelet Blocking | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.61 (best 0.72 on sharpen), image AUC 0.50. | [eval_benchmark.py](../eval/eval_benchmark.py) |
 | PRNU Identification | Not measured | Tests cover synthetic fingerprints only; no measurement on real cameras is kept. |  |
-| Noise Level Function | Measured | On 102 untouched camera JPEGs 45% got at least one candidate region (1.4% of the image on average); a blurred 512 px patch was found in 53%. A save below quality 95 removes the noise it reads. | [nlf_eval.py](../eval/archive/nlf_eval.py) |
+| Noise Level Function | Measured | On 102 untouched camera JPEGs 45% got at least one candidate region (1.4% of the image on average); a blurred 512 px patch was found in 53%. A save below quality 95 removes the noise it reads. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.59 (best 0.69 on blur), image AUC 0.55. | [nlf_eval.py](../eval/archive/nlf_eval.py), [eval_benchmark.py](../eval/eval_benchmark.py) |
 
 ## JPEG
 
 | Tool | Label | What was measured | Source |
 |---|---|---|---|
 | Quality Estimation | Reads file data | Quantization tables are read exactly; the quality is the closest standard table. |  |
-| Error Level Analysis | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
-| Multiple Compression | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
-| JPEG Ghost Maps | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
-| JPEG Grid Map | Benchmarked | A final save on the same grid at moderate quality overwrites the evidence. |  |
-| JPEG Compatibility | Measured | On 102 camera photos edited and saved losslessly after a quality 80 JPEG, pasted, cloned and blurred squares were marked in 94%, 88% and 82% (82%, 73%, 22% straight from the camera); 3 of 102 clean photos had a false block. For lossless files only. | [jc_eval.py](../eval/archive/jc_eval.py) |
+| Error Level Analysis | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.56 (best 0.80 on noise), image AUC 0.51. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| Multiple Compression | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.52 (best 0.84 on double jpeg), image AUC 0.51, a result on 27% of the images. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| JPEG Ghost Maps | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.51 (best 0.70 on double jpeg), image AUC 0.52, a result on 76% of the images. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| JPEG Grid Map | Benchmarked | A final save on the same grid at moderate quality overwrites the evidence. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.55 (best 0.67 on blur), image AUC 0.52, a result on 69% of the images. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| JPEG Compatibility | Measured | On 102 camera photos edited and saved losslessly after a quality 80 JPEG, pasted, cloned and blurred squares were marked in 94%, 88% and 82% (82%, 73%, 22% straight from the camera); 3 of 102 clean photos had a false block. For lossless files only. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.52 (best 0.73 on double jpeg), image AUC 0.53, a result on 9% of the images. | [jc_eval.py](../eval/archive/jc_eval.py), [eval_benchmark.py](../eval/eval_benchmark.py) |
 
 ## Tampering
 
 | Tool | Label | What was measured | Source |
 |---|---|---|---|
 | Contrast Enhancement | Not measured | Makes findings that have not been measured; treat them as leads. |  |
-| Copy-Move Forgery | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
-| Composite Splicing | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
+| Copy-Move Forgery | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.53 (best 0.73 on copy move), image AUC 0.52, a result on 22% of the images. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| Composite Splicing | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.67 (best 0.83 on noise), image AUC 0.54. | [eval_benchmark.py](../eval/eval_benchmark.py) |
 | Image Resampling | Not measured | Makes findings that have not been measured; treat them as leads. |  |
-| Dense Copy-Move | Measured | On 102 camera photos with one planted clone, 30 of 33 unscaled textured clones of 96 px or more were found, 46 of 72 over all sizes and rotations; 5 of 102 clean photos showed a false pair. | [cm_eval2.py](../eval/archive/cm_eval2.py) |
+| Dense Copy-Move | Measured | On 102 camera photos with one planted clone, 30 of 33 unscaled textured clones of 96 px or more were found, 46 of 72 over all sizes and rotations; 5 of 102 clean photos showed a false pair. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.53 (best 0.80 on copy move), image AUC 0.54, a result on 15% of the images. | [cm_eval2.py](../eval/archive/cm_eval2.py), [eval_benchmark.py](../eval/eval_benchmark.py) |
 | Glyph Clones | Measured in simulation | Simulated pages: 0 false pairs in 48 clean pages, 44 of 48 pasted characters found lossless, 8 to 10 of 12 after JPEG 90. 3 of 34 camera photos showed a false pair. | [gl_eval.py](../eval/archive/gl_eval.py) |
 | Text Lines | Measured in simulation | Simulated pages: 0 false words of 5623 scanned; a word moved 1.5 px found 10 of 10 (28 of 30 when printed and photographed), a 1 degree tilt 10 of 10 (27 of 30). | [tl_eval.py](../eval/archive/tl_eval.py) |
 | Halftone Screen | Measured in simulation | 36 photos printed in simulation with a 160 px region changed: pasted from the unprinted photo found 32, cut from another print 25, smoothed 30; 1 of 36 untouched pages falsely marked. | [ht_eval.py](../eval/archive/ht_eval.py) |
@@ -112,21 +114,21 @@ tool opens. Where the numbers come from: `eval/INDEX.md`.
 
 | Tool | Label | What was measured | Source |
 |---|---|---|---|
-| Median Filtering | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
-| Illuminant Map | Benchmarked | Surface colours move the estimates too; test a suspicious object with Region Test. |  |
+| Median Filtering | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.49 (best 0.69 on blur), image AUC 0.51. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| Illuminant Map | Benchmarked | Surface colours move the estimates too; test a suspicious object with Region Test. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.55 (best 0.66 on relight), image AUC 0.51. | [eval_benchmark.py](../eval/eval_benchmark.py) |
 | Dead/Hot Pixels | Not measured | The chance level of shared positions is a Poisson test; matching itself is not measured. |  |
 | Stereogram Decoder | Visual aid | Shows the image another way for you to judge; makes no finding of its own. |  |
 | Shadows & Perspective | Measured in simulation | Simulation with 1 px click noise: focal length within 2% (median); a corner crop keeping 75% of the frame flagged in 72% of scenes, 2 of 199 uncropped scenes falsely. | [in_eval.py](../eval/archive/in_eval.py) |
-| CFA Traces | Benchmarked | JPEG below about quality 95 and resizing erase the trace from the whole image. |  |
-| Chromatic Aberration | Benchmarked | Many cameras correct the aberration before saving. |  |
-| Spectral Fingerprint | Benchmarked | Scored on the forgery benchmark made from camera photos. |  |
-| JPEG Dimples | Benchmarked | Many phones never make dimples; resizing erases them. |  |
+| CFA Traces | Benchmarked | JPEG below about quality 95 and resizing erase the trace from the whole image. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): no result on any image. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| Chromatic Aberration | Benchmarked | Many cameras correct the aberration before saving. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.50 (best 0.52 on splice), image AUC 0.49, a result on 7% of the images. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| Spectral Fingerprint | Benchmarked | Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): pixel AUC 0.55 (best 0.60 on splice), image AUC 0.52. | [eval_benchmark.py](../eval/eval_benchmark.py) |
+| JPEG Dimples | Benchmarked | Many phones never make dimples; resizing erases them. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): no result on any image. | [eval_benchmark.py](../eval/eval_benchmark.py) |
 | Light Direction | Measured in simulation | Rendered spheres with texture, highlights, JPEG and 2 px click jitter: median error 4 degrees, 90% under 11. | [lt_eval.py](../eval/archive/lt_eval.py) |
 | Object Heights | Measured in simulation | Simulated camera with 1 px click noise: heights within 3 cm; a person pasted 35% too large reads 2.34 m. | [test_heights.py](../tests/test_heights.py) |
 | Eye Highlights | Measured in simulation | Simulated eyes with a 20 px iris: median error 3 degrees facing the camera, 8 with varied gaze; 20 degrees or more for 10 px eyes. | not preserved |
 | Plane Rectification | Measured in simulation | Simulation with 1 px click noise: distances within 0.15%; a box pasted 5 or 10 degrees off the perspective flagged in 55% or 84% of scenes, none of 300 genuine ones. | [pl_eval.py](../eval/archive/pl_eval.py) |
 | Lens Distortion | Measured in simulation | Simulated photos: 3 of 500 genuine edges flagged; an edge from an undistorted photo found in 78 to 92 of 100. Phones and many cameras correct distortion in the camera. | [ld_eval.py](../eval/archive/ld_eval.py) |
-| Blur & Sharpness | Benchmarked | It localizes; its image level score does not decide whether a photo is edited. |  |
+| Blur & Sharpness | Benchmarked | It localizes; its image level score does not decide whether a photo is edited. Forgery benchmark, 1152 images from 36 camera photos shrunk to 1024 px (AUC 0.5 is chance): blur: pixel AUC 0.60 (best 0.75 on splice), image AUC 0.51; sharpen: pixel AUC 0.53 (best 0.67 on sharpen), image AUC 0.49. | [eval_benchmark.py](../eval/eval_benchmark.py) |
 
 ## Evidence
 

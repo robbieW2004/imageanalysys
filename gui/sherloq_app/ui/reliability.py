@@ -4,7 +4,8 @@ Every tool has a kind (what sort of evidence it gives) and, where it was
 measured, the key numbers and where they come from. Tools that feed the
 forgery benchmark (bench/detectors.py, a Detector whose ``tool`` is the
 tool's name) get the benchmark numbers from data/benchmark.json, which
-eval/eval_benchmark.py writes. A tool without an entry here is labelled
+eval/eval_benchmark.py writes: one set per benchmark run (photos shrunk to
+1024 px, and native resolution crops for the detectors of camera traces). A tool without an entry here is labelled
 "Not measured", so adding a tool never needs this file.
 """
 
@@ -310,27 +311,35 @@ def benchmark() -> dict:
         return {}
 
 
-def benchmark_note(tool: str) -> str:
-    """The forgery benchmark result of the detectors behind ``tool``."""
-    data = benchmark()
-    parts = []
-    for det in data.get("detectors", {}).values():
-        if det["tool"] != tool or det.get("pixel_auc") is None:
-            continue
+def _detector_line(det: dict) -> str:
+    if det.get("answered") == 0:
+        line = "no result on any image"
+    else:
         line = f"pixel AUC {det['pixel_auc']:.2f}"
         if det.get("best_type"):
             line += f" (best {det['best_pixel_auc']:.2f} on {det['best_type'].replace('_', ' ')})"
         if det.get("image_auc") is not None:
             line += f", image AUC {det['image_auc']:.2f}"
-        if det.get("label"):
-            line = f"{det['label']}: {line}"
-        parts.append(line)
-    if not parts:
-        return ""
-    return (
-        f"Forgery benchmark, {data['images']} images from {data['photos']} camera photos "
-        f"(AUC 0.5 is chance): {'; '.join(parts)}."
-    )
+        if det.get("answered") is not None and det["answered"] < 0.95:
+            line += f", a result on {det['answered']:.0%} of the images"
+    return f"{det['label']}: {line}" if det.get("label") else line
+
+
+def benchmark_note(tool: str) -> str:
+    """The forgery benchmark results of the detectors behind ``tool``, one sentence per run."""
+    sentences = []
+    for run in benchmark().get("runs", {}).values():
+        parts = [
+            _detector_line(det)
+            for det in run["detectors"].values()
+            if det["tool"] == tool and det.get("pixel_auc") is not None
+        ]
+        if parts:
+            sentences.append(
+                f"Forgery benchmark, {run['images']} images from {run['photos']} camera photos "
+                f"{run['setup']} (AUC 0.5 is chance): {'; '.join(parts)}."
+            )
+    return " ".join(sentences)
 
 
 def describe(tool: str) -> tuple[str, str]:

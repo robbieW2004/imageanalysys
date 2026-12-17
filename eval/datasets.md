@@ -31,6 +31,7 @@ Rebuilt by the scripts named (except where the origin was not recorded) from the
 | Folder | Made by | Content |
 |---|---|---|
 | `bench_data`, `bench_relight`, `bench_blur` | `python -m gui.sherloq_app.bench generate` from `bench_src` or a subset of `cam/real` | forgeries with ground truth masks: splice, copy move, resample, median, contrast, noise, double JPEG, relight, blur, sharpen; PNG, JPEG 80, 90 and 95 |
+| benchmark work folder (temporary unless `--work`) | `eval/eval_benchmark.py` | 36 photos spread evenly over `cam/real`, shrunk to 1024 px or (`--crop 2048`) centre cropped at native resolution on a 16 px grid; one pristine copy and one forgery of each of the ten types per format (PNG, JPEG 95, JPEG 80), generator seed 0 |
 | `calib_ref` | not recorded (26 JPEGs read by `eval/archive/calib_e2e.py`) | clean reference photos for the Calibrated Scores end to end check |
 | `embfp` | `eval/archive/emb_fp.py` | side by side views of Embedded Media false positives |
 | `c2pa_work` | `eval/archive/c2pa_work/make_c2pa.py`, `make_formats.py` | files signed with C2PA manifests, tampered variants |

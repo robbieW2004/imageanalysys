@@ -1,0 +1,184 @@
+{
+ "source": "eval/eval_benchmark.py",
+ "runs": {
+  "benchmark": {
+   "setup": "shrunk to 1024 px",
+   "commit": "47e9be1",
+   "images": 1152,
+   "photos": 36,
+   "detectors": {
+    "ela": {
+     "tool": "Error Level Analysis",
+     "label": "",
+     "pixel_auc": 0.564,
+     "best_type": "noise",
+     "best_pixel_auc": 0.801,
+     "image_auc": 0.506,
+     "answered": 1.0
+    },
+    "wavelet_noise": {
+     "tool": "Wavelet Blocking",
+     "label": "",
+     "pixel_auc": 0.61,
+     "best_type": "sharpen",
+     "best_pixel_auc": 0.721,
+     "image_auc": 0.502,
+     "answered": 1.0
+    },
+    "noiseprint": {
+     "tool": "Composite Splicing",
+     "label": "",
+     "pixel_auc": 0.667,
+     "best_type": "noise",
+     "best_pixel_auc": 0.827,
+     "image_auc": 0.539,
+     "answered": 1.0
+    },
+    "jpeg_ghost": {
+     "tool": "JPEG Ghost Maps",
+     "label": "",
+     "pixel_auc": 0.513,
+     "best_type": "double_jpeg",
+     "best_pixel_auc": 0.697,
+     "image_auc": 0.521,
+     "answered": 0.763
+    },
+    "minmax": {
+     "tool": "Min/Max Deviation",
+     "label": "",
+     "pixel_auc": 0.643,
+     "best_type": "noise",
+     "best_pixel_auc": 0.826,
+     "image_auc": 0.514,
+     "answered": 1.0
+    },
+    "median_filter": {
+     "tool": "Median Filtering",
+     "label": "",
+     "pixel_auc": 0.492,
+     "best_type": "blur",
+     "best_pixel_auc": 0.695,
+     "image_auc": 0.512,
+     "answered": 1.0
+    },
+    "copy_move": {
+     "tool": "Copy-Move Forgery",
+     "label": "",
+     "pixel_auc": 0.525,
+     "best_type": "copy_move",
+     "best_pixel_auc": 0.733,
+     "image_auc": 0.522,
+     "answered": 0.217
+    },
+    "illuminant": {
+     "tool": "Illuminant Map",
+     "label": "",
+     "pixel_auc": 0.546,
+     "best_type": "relight",
+     "best_pixel_auc": 0.658,
+     "image_auc": 0.508,
+     "answered": 1.0
+    },
+    "cfa": {
+     "tool": "CFA Traces",
+     "label": "",
+     "pixel_auc": 0.5,
+     "best_type": "splice",
+     "best_pixel_auc": 0.5,
+     "image_auc": 0.5,
+     "answered": 0.0
+    },
+    "chromatic": {
+     "tool": "Chromatic Aberration",
+     "label": "",
+     "pixel_auc": 0.504,
+     "best_type": "splice",
+     "best_pixel_auc": 0.518,
+     "image_auc": 0.494,
+     "answered": 0.072
+    },
+    "spectral": {
+     "tool": "Spectral Fingerprint",
+     "label": "",
+     "pixel_auc": 0.547,
+     "best_type": "splice",
+     "best_pixel_auc": 0.602,
+     "image_auc": 0.515,
+     "answered": 1.0
+    },
+    "dimples": {
+     "tool": "JPEG Dimples",
+     "label": "",
+     "pixel_auc": 0.5,
+     "best_type": "splice",
+     "best_pixel_auc": 0.5,
+     "image_auc": 0.5,
+     "answered": 0.0
+    },
+    "jpeg_grid": {
+     "tool": "JPEG Grid Map",
+     "label": "",
+     "pixel_auc": 0.546,
+     "best_type": "blur",
+     "best_pixel_auc": 0.665,
+     "image_auc": 0.515,
+     "answered": 0.688
+    },
+    "dense_copy_move": {
+     "tool": "Dense Copy-Move",
+     "label": "",
+     "pixel_auc": 0.533,
+     "best_type": "copy_move",
+     "best_pixel_auc": 0.802,
+     "image_auc": 0.541,
+     "answered": 0.151
+    },
+    "jpeg_compat": {
+     "tool": "JPEG Compatibility",
+     "label": "",
+     "pixel_auc": 0.516,
+     "best_type": "double_jpeg",
+     "best_pixel_auc": 0.726,
+     "image_auc": 0.525,
+     "answered": 0.089
+    },
+    "nlf": {
+     "tool": "Noise Level Function",
+     "label": "",
+     "pixel_auc": 0.595,
+     "best_type": "blur",
+     "best_pixel_auc": 0.695,
+     "image_auc": 0.551,
+     "answered": 1.0
+    },
+    "blur": {
+     "tool": "Blur & Sharpness",
+     "label": "blur",
+     "pixel_auc": 0.599,
+     "best_type": "splice",
+     "best_pixel_auc": 0.753,
+     "image_auc": 0.513,
+     "answered": 1.0
+    },
+    "sharpen": {
+     "tool": "Blur & Sharpness",
+     "label": "sharpen",
+     "pixel_auc": 0.528,
+     "best_type": "sharpen",
+     "best_pixel_auc": 0.669,
+     "image_auc": 0.494,
+     "answered": 1.0
+    },
+    "double_quant": {
+     "tool": "Multiple Compression",
+     "label": "",
+     "pixel_auc": 0.524,
+     "best_type": "double_jpeg",
+     "best_pixel_auc": 0.838,
+     "image_auc": 0.507,
+     "answered": 0.274
+    }
+   }
+  }
+ }
+}

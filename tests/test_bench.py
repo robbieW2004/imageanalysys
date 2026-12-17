@@ -29,6 +29,16 @@ def test_operations_change_only_masked_pixels(kind):
     assert changed[mask].mean() > 0.3
 
 
+def test_crop_keeps_native_pixels_on_a_16_px_grid():
+    img = np.arange(3000 * 2000 * 3, dtype=np.uint32).reshape(3000, 2000, 3).astype(np.uint8)
+    out = forge.crop(img, 1024)
+    assert out.shape == (1024, 1024, 3)
+    y, x = (3000 - 1024) // 2 // 16 * 16, (2000 - 1024) // 2 // 16 * 16
+    assert y % 16 == 0 and x % 16 == 0
+    assert np.array_equal(out, img[y : y + 1024, x : x + 1024])
+    assert forge.crop(img[:500], 1024).shape == (500, 1024, 3)
+
+
 def test_double_jpeg_keeps_region_uncompressed():
     img = _photo(1)
     out, mask, params = forge.double_jpeg(img, np.random.default_rng(0))

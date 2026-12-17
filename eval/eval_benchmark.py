@@ -1,6 +1,6 @@
 """Forgery benchmark of every detector on the camera photos.
 
-  python eval/eval_benchmark.py DATA [--photos 36] [--jobs 4] [--work DIR] [--detectors a,b]
+  python eval/eval_benchmark.py DATA [--photos 36] [--jobs 4] [--work DIR] [--detectors a,b] [--crop 2048]
 
 Takes ``--photos`` camera photos spread evenly over DATA/cam/real (built by
 eval/fetch_datasets.py), downscales them to 1024 px, makes one pristine copy
@@ -12,7 +12,13 @@ Writes eval/results/benchmark.json (the summary tables), benchmark.md (the
 same as Markdown) and benchmark_rows.csv.gz (one row per image and detector),
 and, for a run of every detector, gui/sherloq_app/data/benchmark.json: the
 overall numbers the tool tree shows (ui/reliability.py).
-``--app-data`` only rebuilds that file from eval/results/benchmark.json.
+``--app-data`` only rebuilds that file from the saved results.
+
+Shrinking erases the traces of camera hardware (the demosaicing pattern, the
+camera encoder's JPEG dimples, lens aberration), so the detectors that read
+them abstain on nearly every image. ``--crop 2048`` runs the benchmark on
+native resolution centre crops instead and writes benchmark_crop.*; the app
+shows both runs.
 """
 
 from __future__ import annotations
@@ -34,6 +40,7 @@ from common import RESULTS, ROOT, camera_photos, save  # noqa: E402
 QUALITIES = [None, 95, 80]
 APP_DATA = ROOT / "gui" / "sherloq_app" / "data" / "benchmark.json"
 MAX_SIZE = 1024
+RUNS = {"benchmark": "shrunk to 1024 px", "benchmark_crop": "cropped to {} px at native resolution"}
 
 
 def _worker_init():
@@ -74,14 +81,11 @@ def _jsonable(summary: dict) -> dict:
     return out
 
 
-def write_app_data(results_file=RESULTS / "benchmark.json") -> None:
-    """Overall pixel AUC, best forgery type and image AUC per detector, for the UI."""
-    import json
+def _app_run(saved: dict) -> dict:
     from collections import Counter
 
     from gui.sherloq_app.bench.detectors import DETECTORS
 
-    saved = json.loads(results_file.read_text())
     s = saved["summary"]
     tools = Counter(DETECTORS[n].tool for n in s["detectors"])
 
@@ -99,14 +103,27 @@ def write_app_data(results_file=RESULTS / "benchmark.json") -> None:
             "best_type": best,
             "best_pixel_auc": types.get(best),
             "image_auc": mean(s["image_auc"][n]["all"]),
+            "answered": s.get("answered", {}).get(n),
         }
-    app = {
-        "source": "eval/eval_benchmark.py",
+    return {
+        "setup": s["setup"],
         "commit": saved["commit"],
         "images": s["images"],
         "photos": len(s["photos"]),
         "detectors": detectors,
     }
+
+
+def write_app_data() -> None:
+    """Overall pixel AUC, best forgery type, image AUC and answered share per detector and run, for the UI."""
+    import json
+
+    runs = {}
+    for name in RUNS:
+        path = RESULTS / f"{name}.json"
+        if path.exists():
+            runs[name] = _app_run(json.loads(path.read_text()))
+    app = {"source": "eval/eval_benchmark.py", "runs": runs}
     APP_DATA.parent.mkdir(parents=True, exist_ok=True)
     APP_DATA.write_text(json.dumps(app, indent=1) + "\n")
     print(f"-> {APP_DATA.relative_to(ROOT)}")
@@ -120,6 +137,8 @@ def main(argv=None):
     p.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     p.add_argument("--work", help="folder for the generated images (default: a temporary folder)")
     p.add_argument("--detectors", help="comma separated detector names (default: all installed)")
+    p.add_argument("--crop", type=int, help="native resolution centre crops of this size instead of shrinking")
+    p.add_argument("--rows", help="rebuild the results from a saved rows file (.csv or .csv.gz) instead of running")
     a = p.parse_args(argv)
     if a.app_data:
         return write_app_data()
@@ -132,17 +151,30 @@ def main(argv=None):
     from multiprocessing import get_context
 
     from gui.sherloq_app import optional
-    from gui.sherloq_app.bench import forge, runner
+    from gui.sherloq_app.bench import forge
     from gui.sherloq_app.bench.detectors import DETECTORS
 
     photos = camera_photos(__import__("pathlib").Path(a.data))
     step = len(photos) / a.photos
     chosen = [photos[int(i * step)] for i in range(min(a.photos, len(photos)))]
     names = a.detectors.split(",") if a.detectors else [n for n, d in DETECTORS.items() if not optional.missing(d.needs)]
-    skipped = [n for n in DETECTORS if n not in names]
+    run = dict(
+        name="benchmark_crop" if a.crop else "benchmark",
+        setup=RUNS["benchmark_crop"].format(a.crop) if a.crop else RUNS["benchmark"],
+        size=a.crop or MAX_SIZE,
+        jobs=a.jobs,
+        photos=[f.name for f in chosen],
+    )
+    # the shrunk run of every detector feeds the app; a crop run feeds it for any detector set
+    write_app = bool(a.crop) or not a.detectors
+    if a.rows:
+        rows = _read_rows(a.rows)
+        names = list(dict.fromkeys(r["detector"] for r in rows))
+        return _finish(rows, names, run, None, write_app)
 
     work = a.work or tempfile.mkdtemp(prefix="sherloq_bench_")
-    sources = [(f.stem, forge.fit(cv.imread(str(f), cv.IMREAD_COLOR), MAX_SIZE)) for f in chosen]
+    shape = (lambda img: forge.crop(img, a.crop)) if a.crop else (lambda img: forge.fit(img, MAX_SIZE))
+    sources = [(f.stem, shape(cv.imread(str(f), cv.IMREAD_COLOR))) for f in chosen]
     items = forge.generate(sources, work, QUALITIES, list(forge.OPERATIONS), seed=0)
     print(f"{len(items)} images from {len(sources)} photos in {work}; {len(names)} detectors", file=sys.stderr)
 
@@ -157,29 +189,61 @@ def main(argv=None):
     print(file=sys.stderr)
     order = {it.id: i for i, it in enumerate(items)}
     rows.sort(key=lambda r: (order[r["id"]], names.index(r["detector"])))
+    _finish(rows, names, run, started, write_app)
+    if not a.work:
+        shutil.rmtree(work, ignore_errors=True)
 
+
+def _read_rows(path: str) -> list[dict]:
+    from gui.sherloq_app.bench import runner
+
+    if not path.endswith(".gz"):
+        return runner.read_csv(path)
+    with tempfile.TemporaryDirectory() as tmp:
+        plain = os.path.join(tmp, "rows.csv")
+        with gzip.open(path, "rb") as g, open(plain, "wb") as f:
+            shutil.copyfileobj(g, f)
+        return runner.read_csv(plain)
+
+
+def _finish(rows, names, run, started, write_app=True) -> None:
+    from gui.sherloq_app.bench import runner
+    from gui.sherloq_app.bench.detectors import DETECTORS
+
+    name = run["name"]
     summary = runner.summarize(rows)
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / "benchmark.md").write_text(runner.markdown(summary))
-    csv_path = RESULTS / "benchmark_rows.csv"
+    (RESULTS / f"{name}.md").write_text(runner.markdown(summary))
+    csv_path = RESULTS / f"{name}_rows.csv"
     runner.write_csv(rows, str(csv_path))
-    with open(csv_path, "rb") as f, gzip.open(str(csv_path) + ".gz", "wb", mtime=0) as g:
+    # GzipFile (not gzip.open) takes mtime; 0 keeps the file byte identical between runs
+    with open(csv_path, "rb") as f, gzip.GzipFile(str(csv_path) + ".gz", "wb", mtime=0) as g:
         shutil.copyfileobj(f, g)
     csv_path.unlink()
     out = _jsonable(summary)
     out.update(
-        photos=[f.name for f in chosen],
-        max_size=MAX_SIZE,
-        jobs=a.jobs,
-        skipped_detectors=skipped,
+        setup=run["setup"],
+        photos=run["photos"],
+        max_size=run["size"],
+        jobs=run["jobs"],
+        detectors=names,
+        skipped_detectors=[n for n in DETECTORS if n not in names],
+        answered=answered(rows, names),
         error_examples=sorted({r["error"] for r in summary["errors"]})[:10],
     )
-    save("benchmark", out, None, started)
-    if not a.detectors:
+    save(name, out, None, started)
+    if write_app:
         write_app_data()
-    print(f"-> {(RESULTS / 'benchmark.md').relative_to(ROOT)}, {(RESULTS / 'benchmark_rows.csv.gz').relative_to(ROOT)}")
-    if not a.work:
-        shutil.rmtree(work, ignore_errors=True)
+    print(f"-> {(RESULTS / f'{name}.md').relative_to(ROOT)}, {(RESULTS / f'{name}_rows.csv.gz').relative_to(ROOT)}")
+
+
+def answered(rows: list[dict], names: list[str]) -> dict:
+    """Share of images on which each detector gave a result (an image score other than 0)."""
+    out = {}
+    for n in names:
+        scores = [r["image_score"] for r in rows if r["detector"] == n and not r.get("error")]
+        out[n] = round(sum(1 for v in scores if v) / len(scores), 3) if scores else None
+    return out
 
 
 if __name__ == "__main__":

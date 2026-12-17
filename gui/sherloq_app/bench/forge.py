@@ -255,6 +255,18 @@ def fit(img: np.ndarray, max_size: int) -> np.ndarray:
     return img
 
 
+def crop(img: np.ndarray, size: int) -> np.ndarray:
+    """Centre crop of at most ``size`` px a side, without resampling.
+
+    The offset is a multiple of 16, so the colour filter array phase and the
+    camera's JPEG grid (8 px, 16 px with chroma subsampling) stay where they were.
+    """
+    h, w = img.shape[:2]
+    ch, cw = min(h, size), min(w, size)
+    y, x = (h - ch) // 2 // 16 * 16, (w - cw) // 2 // 16 * 16
+    return img[y : y + ch, x : x + cw].copy()
+
+
 def generate(
     sources: list[tuple[str, np.ndarray]],
     out_dir: str,
