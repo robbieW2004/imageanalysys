@@ -357,15 +357,25 @@ def detect_keypoints(gray: np.ndarray, algorithm: int = 0, response: int = 10, m
     return list(compress(kpts, strongest)), desc[strongest], total
 
 
+MATCH_CHUNK = 2048
+
+
 def match_keypoints(desc, matching: float) -> list:
     """All descriptor pairs within Hamming distance ``matching`` (self matches removed)."""
     if desc is None or len(desc) == 0:
         return []
     matcher = cv.BFMatcher(cv.NORM_HAMMING, crossCheck=True)
-    found = matcher.radiusMatch(desc, desc, matching)
-    if found is None:
-        return []
-    return [m for sub in found for m in sub if m.queryIdx != m.trainIdx]
+    # radiusMatch holds a queries x descriptors distance matrix: in one call a
+    # blurred photo with 28k keypoints needed 6 GB, so query in chunks
+    out = []
+    for start in range(0, len(desc), MATCH_CHUNK):
+        found = matcher.radiusMatch(desc[start : start + MATCH_CHUNK], desc, matching)
+        for sub in found or ():
+            for m in sub:
+                q = m.queryIdx + start
+                if q != m.trainIdx:
+                    out.append(cv.DMatch(q, m.trainIdx, m.imgIdx, m.distance))
+    return out
 
 
 def cluster_matches(

@@ -81,6 +81,7 @@ def main(argv=None):
     started = time.time()
 
     import cv2 as cv
+    from concurrent.futures import ProcessPoolExecutor, as_completed
     from multiprocessing import get_context
 
     from gui.sherloq_app import optional
@@ -99,9 +100,11 @@ def main(argv=None):
     print(f"{len(items)} images from {len(sources)} photos in {work}; {len(names)} detectors", file=sys.stderr)
 
     rows = []
-    with get_context("spawn").Pool(a.jobs, initializer=_worker_init) as pool:
-        for k, r in enumerate(pool.imap_unordered(_run, [(work, it, names) for it in items]), 1):
-            rows += r
+    # a worker that dies (out of memory) raises BrokenProcessPool instead of hanging
+    with ProcessPoolExecutor(a.jobs, mp_context=get_context("spawn"), initializer=_worker_init) as pool:
+        futures = [pool.submit(_run, (work, it, names)) for it in items]
+        for k, fut in enumerate(as_completed(futures), 1):
+            rows += fut.result()
             if k % 20 == 0 or k == len(items):
                 print(f"\r[{k}/{len(items)}] {time.time() - started:.0f} s", end="", file=sys.stderr, flush=True)
     print(file=sys.stderr)
