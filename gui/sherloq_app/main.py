@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
 
 from gui.sherloq_app.ui.icons import themed_icon
 from gui.sherloq_app import optional
-from gui.sherloq_app.ui import registry
+from gui.sherloq_app.ui import registry, reliability
 from gui.sherloq_app.ui.tools import MissingDependencyWidget, ToolTree, wait_for_workers
 from gui.sherloq_app.core.utility import modify_font, load_image
 
@@ -142,6 +142,11 @@ class MainWindow(QMainWindow):
         about_action.setObjectName("about_action")
         about_action.setIcon(themed_icon("sherloq_alpha.png"))
 
+        reliability_action = QAction(self.tr("&Reliability Labels..."), self)
+        reliability_action.setToolTip(self.tr("What the coloured markers in the tool tree mean"))
+        reliability_action.triggered.connect(self.show_reliability)
+        reliability_action.setObjectName("reliability_action")
+
         about_qt_action = QAction(self.tr("About &Qt"), self)
         about_qt_action.setToolTip(self.tr("Information about the Qt Framework"))
         about_qt_action.triggered.connect(QApplication.aboutQt)
@@ -193,6 +198,8 @@ class MainWindow(QMainWindow):
         help_menu.addSeparator()
         help_menu.addAction(about_action)
         help_menu.addAction(about_qt_action)
+        help_menu.addSeparator()
+        help_menu.addAction(reliability_action)
 
         main_toolbar = self.addToolBar(self.tr("&Toolbar"))
         main_toolbar.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
@@ -345,6 +352,8 @@ class MainWindow(QMainWindow):
             )
             return
         tool_widget.info_message.connect(self.show_message)
+        label, text = reliability.describe(item.text(0))
+        self.show_message(f"{item.text(0)}: {label}. {text}")
 
         sub_window = QMdiSubWindow()
         sub_window.setWidget(tool_widget)
@@ -378,6 +387,19 @@ class MainWindow(QMainWindow):
         message += '<p>license: <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPLv3</a></p>'
         message += '<p>libraries: <a href="https://opencv.org/">OpenCV</a> <a href="https://exiftool.org/">ExifTool</a> <a href="https://pytorch.org/">PyTorch</a></p>'
         QMessageBox.about(self, self.tr("About"), message)
+
+    def show_reliability(self):
+        rows = "".join(
+            f'<tr><td><span style="color:{colour}">&#9679;</span> <b>{label}</b></td><td>{meaning}</td></tr>'
+            for label, meaning, colour in reliability.KINDS.values()
+        )
+        message = (
+            "<p>The dot before each tool says what kind of evidence it gives. "
+            "Its tooltip and the status bar show the measured numbers.</p>"
+            f"<table cellspacing=6>{rows}</table>"
+            "<p>Sources: docs/capabilities.md and eval/INDEX.md.</p>"
+        )
+        QMessageBox.information(self, self.tr("Reliability Labels"), message)
 
     def show_message(self, message):
         self.statusBar().showMessage(message, 10000)

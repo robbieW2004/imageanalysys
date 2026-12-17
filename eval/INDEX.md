@@ -1,6 +1,8 @@
-# Where the README numbers come from
+# Where the measured numbers come from
 
-Every README tool entry that states measured results, with the archived
+Every tool entry in `docs/tools.md` that states measured results (summarized,
+with the same source, in `gui/sherloq_app/ui/reliability.py` and the generated
+`docs/capabilities.md`), with the archived
 scripts (`eval/archive/`) that produced them and the files their output was
 saved in. Datasets: `eval/datasets.md`.
 
@@ -15,7 +17,7 @@ Status:
 
 ## Measured tool entries
 
-| README entry | Status | Scripts | Saved output |
+| Tool | Status | Scripts | Saved output |
 |---|---|---|---|
 | Donor Search | archived | `pv_eval.py` | `pv_eval_15.txt`, `pv_eval_15b.txt` |
 | XMP Edit History | maintained | `eval/eval_xmp_history.py` | `eval/results/xmp_history.json` |
@@ -76,7 +78,7 @@ Status:
 All four measurements that had no script are now maintained evaluations or
 tests. Still to port from the archive into maintained scripts (portable
 paths, results saved under `eval/results/`): first the entries marked
-script only, whose numbers exist nowhere but in the README, then the
+script only, whose numbers exist nowhere but in `docs/tools.md`, then the
 archived ones, newest first.
 
 Run a maintained evaluation with the dataset root built by

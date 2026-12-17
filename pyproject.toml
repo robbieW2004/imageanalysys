@@ -55,6 +55,7 @@ gui = [
     "ssimulacra/**/*",
 ]
 "gui.noiseprint" = ["**/*.npz", "**/*.pth", "**/*.txt"]
+"gui.sherloq_app" = ["data/*.json"]
 
 [tool.setuptools.exclude-package-data]
 "*" = ["*.pyc", "__pycache__/*", ".gitignore"]

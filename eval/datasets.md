@@ -1,6 +1,6 @@
 # Evaluation datasets
 
-The measured numbers in the README come from three external image sets
+The measured numbers in `docs/tools.md` come from three external image sets
 and from sets derived from them by scripts. None of the images are stored
 in this repository; `eval/datasets.json` lists every file with its source
 path and SHA256, and

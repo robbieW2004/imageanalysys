@@ -1,9 +1,10 @@
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QLabel, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
 
 from gui.sherloq_app import optional
 from gui.sherloq_app.core.utility import modify_font
-from gui.sherloq_app.ui import registry
+from gui.sherloq_app.ui import registry, reliability
 from gui.sherloq_app.ui.icons import themed_icon
 
 
@@ -67,6 +68,24 @@ class MissingDependencyWidget(ToolWidget):
         layout.addStretch()
 
 
+_KIND_ICONS: dict = {}
+
+
+def kind_icon(kind):
+    """A coloured dot for a reliability kind (ui/reliability.py)."""
+    if kind not in _KIND_ICONS:
+        pixmap = QPixmap(16, 16)
+        pixmap.fill(Qt.transparent)
+        painter = QPainter(pixmap)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor(reliability.KINDS[kind][2]))
+        painter.drawEllipse(4, 4, 8, 8)
+        painter.end()
+        _KIND_ICONS[kind] = QIcon(pixmap)
+    return _KIND_ICONS[kind]
+
+
 class ToolTree(QTreeWidget):
     """Tool tree built from ui/registry.py; each item stores its ToolSpec name."""
 
@@ -87,7 +106,9 @@ class ToolTree(QTreeWidget):
                 tool_item.setData(0, Qt.UserRole + 1, i)
                 tool_item.setData(0, Qt.UserRole + 2, j)
                 tool_item.setData(0, Qt.UserRole + 3, spec.name)
-                tool_item.setToolTip(0, self.tr(spec.info))
+                label, text = reliability.describe(spec.name)
+                tool_item.setToolTip(0, f"{self.tr(spec.info)}\n\n{label}: {text}")
+                tool_item.setIcon(0, kind_icon(reliability.get(spec.name).kind))
                 if spec.progress == 0:
                     modify_font(tool_item, italic=True)
             self.addTopLevelItem(group_item)

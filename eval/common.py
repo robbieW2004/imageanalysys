@@ -2,7 +2,7 @@
 
 Every evaluation takes the dataset root built by eval/fetch_datasets.py,
 prints a short summary and writes its full results to eval/results/<name>.json
-so the README numbers can be checked against a file in the repository.
+so the documented numbers can be checked against a file in the repository.
 """
 
 from __future__ import annotations
