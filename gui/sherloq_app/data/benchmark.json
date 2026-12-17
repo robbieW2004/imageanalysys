@@ -179,6 +179,77 @@
      "answered": 0.274
     }
    }
+  },
+  "benchmark_crop": {
+   "setup": "cropped to 2048 px at native resolution",
+   "commit": "6cd3cd6",
+   "images": 1152,
+   "photos": 36,
+   "detectors": {
+    "cfa": {
+     "tool": "CFA Traces",
+     "label": "",
+     "pixel_auc": 0.513,
+     "best_type": "splice",
+     "best_pixel_auc": 0.527,
+     "image_auc": 0.497,
+     "answered": 0.069
+    },
+    "chromatic": {
+     "tool": "Chromatic Aberration",
+     "label": "",
+     "pixel_auc": 0.5,
+     "best_type": "splice",
+     "best_pixel_auc": 0.5,
+     "image_auc": 0.5,
+     "answered": 0.0
+    },
+    "dimples": {
+     "tool": "JPEG Dimples",
+     "label": "",
+     "pixel_auc": 0.527,
+     "best_type": "blur",
+     "best_pixel_auc": 0.561,
+     "image_auc": 0.5,
+     "answered": 0.137
+    },
+    "jpeg_compat": {
+     "tool": "JPEG Compatibility",
+     "label": "",
+     "pixel_auc": 0.563,
+     "best_type": "double_jpeg",
+     "best_pixel_auc": 0.712,
+     "image_auc": 0.662,
+     "answered": 0.302
+    },
+    "double_quant": {
+     "tool": "Multiple Compression",
+     "label": "",
+     "pixel_auc": 0.539,
+     "best_type": "double_jpeg",
+     "best_pixel_auc": 0.812,
+     "image_auc": 0.513,
+     "answered": 0.35
+    },
+    "jpeg_grid": {
+     "tool": "JPEG Grid Map",
+     "label": "",
+     "pixel_auc": 0.658,
+     "best_type": "blur",
+     "best_pixel_auc": 0.91,
+     "image_auc": 0.592,
+     "answered": 1.0
+    },
+    "jpeg_ghost": {
+     "tool": "JPEG Ghost Maps",
+     "label": "",
+     "pixel_auc": 0.52,
+     "best_type": "double_jpeg",
+     "best_pixel_auc": 0.704,
+     "image_auc": 0.528,
+     "answered": 0.602
+    }
+   }
   }
  }
 }

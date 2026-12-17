@@ -163,10 +163,21 @@ TOOLS = {
         "frame flagged in 72% of scenes, 2 of 199 uncropped scenes falsely.",
         A + "in_eval.py",
     ),
-    "CFA Traces": R("benchmark", "JPEG below about quality 95 and resizing erase the trace from the whole image."),
-    "Chromatic Aberration": R("benchmark", "Many cameras correct the aberration before saving."),
+    "CFA Traces": R(
+        "unmeasured",
+        "The forgery benchmark cannot exercise it: its camera JPEGs keep almost no demosaicing trace even at native "
+        "resolution, and JPEG below about quality 95 or resizing erases it. Needs uncompressed photos to evaluate.",
+    ),
+    "Chromatic Aberration": R(
+        "unmeasured",
+        "The forgery benchmark cannot exercise it: centre crops hold too little lens aberration and shrinking "
+        "erases it. Many cameras correct the aberration before saving.",
+    ),
     "Spectral Fingerprint": R("benchmark"),
-    "JPEG Dimples": R("benchmark", "Many phones never make dimples; resizing erases them."),
+    "JPEG Dimples": R(
+        "unmeasured",
+        "Too few benchmark images carry dimples to measure it. Many phones never make dimples; resizing erases them.",
+    ),
     "Light Direction": R(
         "simulated",
         "Rendered spheres with texture, highlights, JPEG and 2 px click jitter: median error 4 degrees, 90% under 11.",
